@@ -1,32 +1,22 @@
-Rosetta replaces Basic for Erlang. Erlang had no representer of its own, so the track used Basic.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Erlang representer
 
-- Line breaks no longer make a difference.
-- Rosetta renames every name the solution defines, and Basic renamed none.
-- `-export` lists now make a difference. Basic dropped them.
-- Strings, atoms and numbers are read as their values, so `'ok'` and `ok`, and `16#FF` and `255`, are the same.
-- Spaces inside a string now make a difference.
-- Every Erlang solution will get a new representation.
+Erlang had no representer of its own, so the track used Basic. These are the Erlang-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Line breaks no longer make a difference.** For example, `f(X) -> X * 2.` on one line and the same function with its body on a line of its own used to get different representations, and now share one.
+- **Rosetta renames every name the solution defines.** Basic renamed none. Rosetta renames the module, functions, variables, records and their fields, types and macros. A predefined macro such as `?MODULE` keeps its name, and so does `_`. For example, `-record(p, {n}).` with `f(#p{n = N}) -> N.` and `-record(q, {m}).` with `f(#q{m = M}) -> M.` now share a representation.
+- **`-behavior` and `-behaviour` are the same.** For example, `-behavior(gen_server).` and `-behaviour(gen_server).` now share a representation.
+- **`-export` lists now make a difference.** Rosetta keeps `-export` and `-export_type`, because they aren't imports. Basic dropped them, as it dropped `-import`, `-include` and `-include_lib`. For example, a module with `-export([f/1]).` and the same module with `-export([f/1, g/1]).` used to share a representation, and now get different ones.
+- **Spaces inside a string now make a difference.** For example, in the golden isogram solutions, `-define(EXCLUSIONS, " -").` and `-define(EXCLUSIONS, " - ").` used to share a representation, and now get different ones.
+- **Every Erlang solution will get a new representation**, because Erlang's version goes from Basic's 5 to 6.
 
-- Line breaks make no difference. Basic kept them.
-  `f(X) -> X * 2.` on one line and the same function with its body on a line of its own were two representations. Now they're one.
-- Rosetta renames the module, functions, variables, records and their fields, types and macros. A predefined macro such as `?MODULE` keeps its name, and so does `_`.
-  `-record(p, {n}).` with `f(#p{n = N}) -> N.` and `-record(q, {m}).` with `f(#q{m = M}) -> M.` were two representations. Now they're one.
-- `-behavior` and `-behaviour` share a representation.
-  `-behavior(gen_server).` and `-behaviour(gen_server).` were two representations. Now they're one.
+## Global changes
 
-## Solutions that no longer share a representation
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Rosetta keeps `-export` and `-export_type`, because they aren't imports. Basic dropped them, as it dropped `-import`, `-include` and `-include_lib`.
-  A module with `-export([f/1]).` and the same module with `-export([f/1, g/1]).` were one representation. Now they're two.
-- Rosetta keeps the spaces inside a string.
-  In the golden isogram solutions, `-define(EXCLUSIONS, " -").` and `-define(EXCLUSIONS, " - ").` were one representation. Now they're two.
-
-## Other changes
-
-- Every Erlang solution will get a new representation, because Erlang's version goes from Basic's 5 to 6.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

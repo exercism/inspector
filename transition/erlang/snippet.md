@@ -1,2 +1,10 @@
-Rosetta replaces `exercism/snippet-extractor` for Erlang.
-[The README](../README.md#snippet) lists the differences that apply to every language, and Erlang's snippet has no others.
+# How Rosetta differs from the original snippet extractor for Erlang
+
+There are no Erlang-specific changes.
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.
