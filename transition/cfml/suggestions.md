@@ -1,6 +1,6 @@
 # Suggestions for CFML
 
-[`transition/cfml/representer.md`](../../../transition/cfml/representer.md) says how Rosetta treats CFML differently from Basic, which CFML used before.
+[`transition/cfml/representer.md`](./representer.md) says how Rosetta treats CFML differently from Basic, which CFML used before.
 These are changes that could improve it.
 None of them is made, because a change to CFML's own behaviour needs the maintainers to decide it.
 
