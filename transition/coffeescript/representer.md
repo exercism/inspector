@@ -1,36 +1,31 @@
-Rosetta replaces Basic, the token-based representation that CoffeeScript used before, because CoffeeScript had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original CoffeeScript representer
 
-- Line breaks, indentation, trailing commas and `;` make no difference.
-- The operator and boolean words share a representation with their symbols, such as `and` and `&&`, or `yes` and `true`.
-- `@` and `this`, and `::` and `.prototype.`, share a representation.
-- Calls and objects without brackets share a representation with the bracketed forms.
-- A condition or loop written after its statement shares a representation with the block form.
-- An assignment that only loads a module, such as `Leap = require './leap'`, counts as an import.
+CoffeeScript had no representer of its own, so it used Basic, the token-based representation.
+These are the CoffeeScript-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Line breaks, indentation, trailing commas and `;` between statements no longer matter.** For example, `f = (x) -> x * 2` and the same function with `x * 2` on the next line used to get different representations, and now share one.
+- **The operator words and boolean words are the same as their symbols and values.** For example, `a and b` and `a && b` now share a representation, and so do `yes` and `true`.
+- **`@` and `this` are the same, and so are `::` and `.prototype.`.** For example, `@count` and `this.count` now share a representation, and so do `Array::sum = -> 1` and `Array.prototype.sum = -> 1`.
+- **A call without brackets, and an object without braces, are the same as the bracketed forms.** For example, `g x, y` and `g(x, y)` now share a representation, and so do `g a: 1, b: 2` and `g({a: 1, b: 2})`.
+- **A condition or loop written after its statement is the same as the block form.** For example, `g() if a` and `if a then g()` now share a representation. `unless` and `until` stay apart from `if` and `while`.
+- **The `...` of a splat can go before or after it.** For example, `g(...a)` and `g(a...)` now share a representation.
+- **An assignment that only loads a module counts as an import.** For example, `Leap = require './leap'` followed by `f = -> 1`, and `f = -> 1` on its own, now share a representation.
 
-- Line breaks, indentation, trailing commas and `;` between statements make no difference.
-  `f = (x) -> x * 2` and the same function with `x * 2` on the next line were two representations. Now they're one.
-- The operator words and boolean words share a representation with their symbols and values.
-  `a and b` and `a && b` were two representations. Now they're one. So were `yes` and `true`.
-- `@` shares a representation with `this`, and `::` with `.prototype.`.
-  `@count` and `this.count` were two representations. Now they're one. So were `Array::sum = -> 1` and `Array.prototype.sum = -> 1`.
-- A call without brackets, and an object without braces, share a representation with the bracketed forms.
-  `g x, y` and `g(x, y)` were two representations. Now they're one. So were `g a: 1, b: 2` and `g({a: 1, b: 2})`.
-- A condition or loop after its statement shares a representation with the block form. `unless` and `until` stay apart from `if` and `while`.
-  `g() if a` and `if a then g()` were two representations. Now they're one.
-- The `...` of a splat can go before or after it.
-  `g(...a)` and `g(a...)` were two representations. Now they're one.
-- An assignment that only loads a module makes no difference, like any other import.
-  `Leap = require './leap'` followed by `f = -> 1`, and `f = -> 1` on its own, were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
 CoffeeScript's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 
 - Quote style: `'you'` → `"you"`, `'''you'''` → `"you"`, and `"""you"""` → `"you"`.
-- An escape and the character it stands for: `"A"` → `"A"`, and `'it\'s'` → `"it's"`.
+- An escape and the character it stands for: `"\x41"` → `"A"`, `"\u0041"` → `"A"`, `"\u{41}"` → `"A"`, and `'it\'s'` → `"it's"`.
 - Number spelling: `1_000` → `1000`, `0x1F` → `31`, `0o17` → `15`, `0b11` → `3`, `.5` → `0.5`, `1.0` → `1` and `1e3` → `1000`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`, and `(x for x in xs)` → `x for x in xs`.
 - The operator words: `a and b` → `a && b`, `a or b` → `a || b`, `a is b` → `a == b`, `a isnt b` → `a != b`, and `not a` → `!a`.

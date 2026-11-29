@@ -1,4 +1,11 @@
-Rosetta replaces `exercism/snippet-extractor` for CoffeeScript.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for CoffeeScript
 
-- CoffeeScript's snippet has only the README's differences. Snippet-extractor had no rules for CoffeeScript, so it kept `#` comments and `###` block comments. Now the snippet leaves out both.
+CoffeeScript has no changes of its own.
+The original snippet extractor had no rules for CoffeeScript, so the global changes below apply to it. For example, it used to keep `#` comments and `###` block comments, and the snippet now leaves out both.
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.
