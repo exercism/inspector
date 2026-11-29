@@ -35,6 +35,14 @@ class JavaAnnalynsInfiltrationAnalysisTest < Minitest::Test
       analyse("public static boolean canFastAttack(boolean knightIsAwake) { return true != knightIsAwake; }")
   end
 
+  def test_brackets_around_an_and_inside_an_or
+    assert_equal ["java.annalyns-infiltration.some_parentheses_are_redundant"],
+      analyse("public static boolean canSpy(boolean k, boolean a, boolean p) { return k || (a && p); }")
+    assert_equal ["java.annalyns-infiltration.some_parentheses_are_redundant"],
+      analyse("public static boolean canSpy(boolean k, boolean a, boolean p) { return (a && p) || k; }")
+    assert_empty analyse("public static boolean canSpy(boolean k, boolean a, boolean p) { return k && (a || p); }")
+  end
+
   private
   def analyse(body) = comments("annalyns-infiltration", "class AnnalynsInfiltration {\n#{body}\n}\n")
 end
