@@ -13,7 +13,7 @@ module Rosetta::Languages::Go::Analysis
     guard_extra_variable!
 
     guard_avoids! "rune({{_}}[{{_}}]) == rune({{_}}[{{_}}])", "rune({{_}}[{{_}}]) != rune({{_}}[{{_}}])",
-                  comment: "go.hamming.comparing_bytes_disguised_as_runes", type: :informative
+                  comment: "go.hamming.comparing_bytes_disguised_as_runes", type: :actionable
     guard_avoids! "{{x}} += 1", "{{x}} = {{x}} + 1", "{{x}} = 1 + {{x}}", comment: "go.hamming.use_increase_operator"
     guard_avoids! "return", in: "Distance", comment: "go.hamming.use_of_naked_returns"
     guard_avoids! "strings.Split({{...}})", comment: "go.hamming.strings_split_used"
@@ -45,9 +45,9 @@ module Rosetta::Languages::Go::Analysis
     #   if a[i] != b[i] { ... }                             compares bytes
     def check_for_bytes_and_runes!
       if range_loops.any? { |loop| compares_rune_with_byte?(loop) }
-        informative!("go.hamming.mixture_of_runes_and_bytes")
+        actionable!("go.hamming.mixture_of_runes_and_bytes")
       elsif range_loops.any? { |loop| indexes_by_rune_index?(loop) }
-        informative!("go.hamming.rune_index_used_with_bytes")
+        actionable!("go.hamming.rune_index_used_with_bytes")
       elsif compares_bytes?
         informative!("go.hamming.comparing_bytes")
       end
@@ -56,7 +56,7 @@ module Rosetta::Languages::Go::Analysis
     # for _, r := range a { ... byte(r) ... }
     def check_for_lossy_conversion!
       lossy = range_loops.any? { |loop| loop["value"] && contains?(loop["body"], "byte({{value}})", bindings: loop) }
-      informative!("go.hamming.lossy_rune_to_byte_conversion") if lossy
+      actionable!("go.hamming.lossy_rune_to_byte_conversion") if lossy
     end
 
     # for i, r := range a { if string(r) != string(b[i]) { ... } }

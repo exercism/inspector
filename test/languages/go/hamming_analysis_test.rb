@@ -26,25 +26,25 @@ class GoHammingAnalysisTest < Minitest::Test
   def test_bytes_disguised_as_runes
     body = loop("for i := 0; i < len(a); i++ {", "rune(a[i]) != rune(b[i])")
     assert_equal ["go.hamming.comparing_bytes_disguised_as_runes"], analyse(body)
-    assert_equal ["informative"], types(body)
+    assert_equal ["actionable"], types(body)
   end
 
   def test_a_rune_compared_with_a_byte
     body = loop("for i, r := range a {", "r != rune(b[i])")
     assert_equal ["go.hamming.mixture_of_runes_and_bytes"], analyse(body)
-    assert_equal ["informative"], types(body)
+    assert_equal ["actionable"], types(body)
   end
 
   def test_a_rune_index_used_for_bytes
     body = loop("for i := range a {", "a[i] != b[i]")
     assert_equal ["go.hamming.rune_index_used_with_bytes"], analyse(body)
-    assert_equal ["informative"], types(body)
+    assert_equal ["actionable"], types(body)
   end
 
   def test_a_rune_converted_to_a_byte
     body = loop("for i, r := range []rune(a) {\n\t_ = i\n}\nfor _, r := range a {", "byte(r) != 0")
     assert_equal ["go.hamming.lossy_rune_to_byte_conversion"], analyse(body)
-    assert_equal ["informative"], types(body)
+    assert_equal ["actionable"], types(body)
   end
 
   def test_conversions_to_strings
