@@ -1,6 +1,6 @@
 # Suggestions for Elm
 
-[`transition/elm/representer.md`](../../../transition/elm/representer.md) says how Rosetta differs from the old Elm representer.
+[`representer.md`](./representer.md) says how Rosetta differs from the old Elm representer.
 These are changes that could improve it.
 None of them is made, because a change to Elm's own behaviour needs the maintainers to decide it.
 
