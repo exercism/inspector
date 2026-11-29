@@ -1,6 +1,12 @@
 Rosetta replaces Basic, the token-based representation that CFML used before, because CFML had no representer of its own.
 [The README](../README.md#representer) lists the differences that apply to every language.
 
+- The case of names, keywords and operators makes no difference.
+- Line breaks, indentation, a final `;` and empty statements make no difference.
+- Each word operator, such as `EQ` or `AND`, shares a representation with its symbol.
+- `{a = 1}` and `{a: 1}`, `elseif` and `else if`, and `#a#` and `a` share a representation.
+- Rosetta renames the variables set on the `this`, `variables` and `local` scopes.
+
 ## Solutions that now share a representation
 
 - The names of variables set on the `this`, `variables` and `local` scopes make no difference, as with functions, parameters, local variables, and the variables of `for ... in` loops, closures and `catch`. Built-in functions, named arguments, attributes and types keep their names.
