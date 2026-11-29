@@ -1,6 +1,6 @@
 # Suggestions for D
 
-[`transition/d/representer.md`](../../../transition/d/representer.md) says how Rosetta treats D differently from Basic, which the track used before.
+[`representer.md`](./representer.md) says how Rosetta treats D differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is in Rosetta yet, because a change to D's own behaviour needs a human to decide it.
 The counts come from the 127 golden solutions.
