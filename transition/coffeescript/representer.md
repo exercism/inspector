@@ -25,7 +25,7 @@ Additionally, there are several global changes that apply (see the [transition R
 CoffeeScript's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 
 - Quote style: `'you'` → `"you"`, `'''you'''` → `"you"`, and `"""you"""` → `"you"`.
-- An escape and the character it stands for: `"\x41"` → `"A"`, `"\u0041"` → `"A"`, `"\u{41}"` → `"A"`, and `'it\'s'` → `"it's"`.
+- An escaped quote and the quote itself: `'it\'s'` → `"it's"`.
 - Number spelling: `1_000` → `1000`, `0x1F` → `31`, `0o17` → `15`, `0b11` → `3`, `.5` → `0.5`, `1.0` → `1` and `1e3` → `1000`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`, and `(x for x in xs)` → `x for x in xs`.
 - The operator words: `a and b` → `a && b`, `a or b` → `a || b`, `a is b` → `a == b`, `a isnt b` → `a != b`, and `not a` → `!a`.
