@@ -32,9 +32,45 @@ module Rosetta::Engine
       analysis.comments
     end
 
-    # The checks turned on by the exercise's guard declarations, such as
-    # Ruby's `guard_explicit_return!`, each with its arguments.
-    def self.guards = @guards ||= []
+    class << self
+      # The checks turned on by the exercise's guard declarations, each
+      # with its arguments. A guard names a check and runs it before `call`.
+      def guards = @guards ||= []
+
+      # A comment if any of the codes appears, in the named functions or,
+      # with no `in:`, anywhere in the solution.
+      #   guard_avoids! "Enum.{{_}}({{...}})", in: "count", comment: "elixir.bird-count.no_enum", type: :essential
+      def guard_avoids!(*codes, comment:, type: :actionable, **where)
+        guards << [:check_avoids!, codes, where[:in], comment, type]
+      end
+
+      # A comment if none of the codes appears in one of the named functions,
+      # or, with no `in:`, anywhere in the solution.
+      #   guard_requires! "File.open({{_}}, [:write])", in: "open_log", comment: "elixir.newsletter.open_log_uses_option_write"
+      def guard_requires!(*codes, comment:, type: :actionable, **where)
+        guards << [:check_requires!, codes, where[:in], comment, type]
+      end
+
+      # A comment for each helper that the named function doesn't call. The
+      # comment gets `method` and `helper` as params.
+      #   guard_reuses! "preparation_time_in_minutes", in: "total_time_in_minutes"
+      def guard_reuses!(*helpers, comment: reuse_comment, type: :actionable, **where)
+        guards << [:check_reuses!, helpers, where.fetch(:in), comment, type]
+      end
+
+      # A comment if the number appears as a literal inside a function, where
+      # the exercise expects a named constant. The comment gets `number`.
+      #   guard_constant_for! 221
+      def guard_constant_for!(number, comment: constant_comment, type: :actionable, **where)
+        guards << [:check_constant_for!, number, where[:in], comment, type]
+      end
+
+      # The language's comment keys for guard_reuses! and
+      # guard_constant_for!, such as "ruby.general.reuse_method". Each
+      # language's Common defines them.
+      def reuse_comment = raise(NotImplementedError, "#{self} has no reuse_comment")
+      def constant_comment = raise(NotImplementedError, "#{self} has no constant_comment")
+    end
 
     def call = nil
 
@@ -45,6 +81,56 @@ module Rosetta::Engine
     def self.language = Rosetta::Engine.language_module(self)::Common::Spec
 
     private
+    ### Guard checks ###
+
+    def check_avoids!(codes, names, key, type)
+      comment!(type, key) if scopes(names).any? { |scope| contains?(scope, *codes) }
+    end
+
+    def check_requires!(codes, names, key, type)
+      found = scopes(names)
+      comment!(type, key) if found.any? && found.any? { |scope| !contains?(scope, *codes) }
+    end
+
+    def check_reuses!(helpers, name, key, type)
+      function = function_named(name)
+      return unless function
+
+      helpers.each do |helper|
+        next if leaves(function).any? { |leaf| leaf.text == helper }
+
+        comment!(type, key, method: name, helper:)
+      end
+    end
+
+    def check_constant_for!(number, names, key, type)
+      used = scopes(names, functions: true).any? { |scope| leaves(scope).any? { |leaf| leaf.text == number.to_s } }
+      comment!(type, key, number:) if used
+    end
+
+    # The named functions that the solution defines, or the whole tree if
+    # there are no names. With `functions: true` and no names, every function.
+    def scopes(names, functions: false)
+      return Array(names).filter_map { |name| function_named(name) } if names
+      return all_functions if functions
+
+      [tree]
+    end
+
+    # Each language's Common finds its functions, because each language
+    # defines them differently.
+    def all_functions = raise(NotImplementedError, "#{self.class} has no all_functions")
+    def function_named(name) = all_functions.find { |function| function_name(function) == name }
+    def function_name(_function) = raise(NotImplementedError, "#{self.class} has no function_name")
+
+    def leaves(node)
+      found = []
+      node&.each_descendant { |descendant| found << descendant if descendant.leaf? }
+      found
+    end
+
+    def comment!(type, key, **params) = send(:"#{type}!", key, **params)
+
     ### Ending the analysis ###
 
     # Add a comment of this type, such as `actionable!("ruby.leap.std_lib")`.

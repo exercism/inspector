@@ -11,11 +11,8 @@ module Rosetta::Languages::Ruby::Analysis
       def guard_leftover_scaffolding! = guards << [:check_for_leftover_scaffolding!]
       def guard_self_before_method_call! = guards << [:check_for_self_before_method_call!]
 
-      # guard_reuses! "preparation_time_in_minutes", in: "total_time_in_minutes"
-      def guard_reuses!(helper, **where) = guards << [:check_reuses!, helper, where.fetch(:in)]
-
-      # guard_constant_for! 221, or with `in:` to look in one method only.
-      def guard_constant_for!(number, **where) = guards << [:check_constant_for!, number, where[:in]]
+      def reuse_comment = "ruby.general.reuse_method"
+      def constant_comment = "ruby.general.magic_number"
     end
 
     private
@@ -24,7 +21,7 @@ module Rosetta::Languages::Ruby::Analysis
     # Ruby returns a method's last value, so a `return` there isn't needed.
     # With no methods given, it checks every method.
     def check_for_explicit_return!(*methods)
-      methods = all_methods if methods.empty?
+      methods = all_functions if methods.empty?
       actionable!("ruby.general.explicit_return") if methods.any? { |method| explicit_return?(method) }
     end
 
@@ -49,40 +46,15 @@ module Rosetta::Languages::Ruby::Analysis
       informative!("ruby.general.self_before_method_call") if calls > setters
     end
 
-    # A method that works something out again, when an earlier method
-    # already does it: `layers * 2 + actual` in place of
-    # `preparation_time_in_minutes(layers) + actual`.
-    def check_reuses!(helper, method_name)
-      method = method_named(method_name)
-      return unless method
-      return if leaves(body(method)).any? { |leaf| leaf.text == helper }
-
-      actionable!("ruby.general.reuse_method", method: method_name, helper:)
-    end
-
-    # A number the exercise expects to be named, such as 221 cars per hour.
-    # Only numbers inside methods count, so `CARS_PER_HOUR = 221` is fine.
-    def check_constant_for!(number, method_name)
-      methods = method_name ? [method_named(method_name)].compact : all_methods
-      used = methods.any? { |method| leaves(body(method)).any? { |leaf| leaf.text == number.to_s } }
-      actionable!("ruby.general.magic_number", number:) if used
-    end
-
     ### Questions ###
 
-    def all_methods
+    def all_functions
       found = []
       tree.each_descendant { |node| found << node if %w[method singleton_method].include?(node.type) }
       found
     end
 
-    def method_named(name) = all_methods.find { |method| method.children.first&.text == name }
-
-    def leaves(node)
-      found = []
-      node&.each_descendant { |descendant| found << descendant if descendant.leaf? }
-      found
-    end
+    def function_name(method) = method.children.first&.text
 
     def has_module?(name) = !find_module(name).nil?
     def has_method?(module_name, name) = !find_method(module_name, name).nil?

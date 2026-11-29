@@ -29,6 +29,25 @@ module ToyLanguage
     def call = nil
   end
 
+  class Declared < Rosetta::Engine::ExerciseAnalysis
+    def self.reuse_comment = "toy.reuse"
+    def self.constant_comment = "toy.constant"
+
+    guard_avoids! "puts({{...}})", in: "greet", comment: "toy.no_puts"
+    guard_requires! "{{_}}.upcase", in: "shout", comment: "toy.upcase", type: :essential
+    guard_reuses! "greet", in: "shout"
+    guard_constant_for! 42
+
+    private
+    def all_functions
+      found = []
+      tree.each_descendant { |node| found << node if node.type == "method" }
+      found
+    end
+
+    def function_name(method) = method.children.first.text
+  end
+
   class Guarded < Rosetta::Engine::ExerciseAnalysis
     guards << [:informative!, "toy.guard"]
 
@@ -77,6 +96,15 @@ class ExerciseAnalysisTest < Minitest::Test
     assert_empty analyse("def greet\nend")
   end
 
+  def test_declared_guards
+    good = "def greet(n)\n  n\nend\ndef shout(n)\n  greet(n).upcase\nend"
+    assert_empty declared(good)
+    assert_equal ["toy.no_puts"], declared("def greet(n)\n  puts(n)\nend")
+    assert_equal ["toy.reuse", "toy.upcase"], declared("def shout(n)\n  n\nend")
+    assert_equal(["toy.constant"], declared("def greet(n)\n  n + 42\nend\nX = 42"))
+    assert_empty declared("X = 42")
+  end
+
   def test_guards_run_before_call
     comments = ToyLanguage::Guarded.(parse("x = 1"), "x = 1")
     assert_equal(%w[toy.guard toy.call], comments.map { |comment| comment[:comment] })
@@ -87,6 +115,7 @@ class ExerciseAnalysisTest < Minitest::Test
   end
 
   private
+  def declared(source) = ToyLanguage::Declared.(parse(source), source).map { |comment| comment[:comment] }
   def parse(source) = Rosetta::Engine::Grammar["ruby"].parse(source)
   def analyse(source) = ToyLanguage::Greeting.(parse(source), source)
   def keys(source) = analyse(source).map { |comment| comment[:comment] }
