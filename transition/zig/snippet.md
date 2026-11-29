@@ -2,7 +2,7 @@
 
 These are the Zig-specific changes:
 
-- **The snippet keeps a `const std = @import` line after the first other statement.** The original snippet extractor left out every line that started with `const std = @import`, wherever it was. The snippet now skips it only at the top of the file. For example, the snippet for this file used to leave out `const std = @import("std");`, and now keeps it:
+- **The snippet keeps a `const std = @import` line after the first other statement.** The original snippet extractor left out every line that started with `const std = @import`, wherever it was. The snippet now skips it only at the top of the file, and keeps the rest of the code as it was written. For example, the snippet for this file used to leave out `const std = @import("std");`, and now keeps it:
   ```zig
   const limit = 10;
   const std = @import("std");
