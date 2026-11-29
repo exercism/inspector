@@ -2,7 +2,7 @@
 
 These are the PHP-specific changes:
 
-- **The snippet skips a `declare` statement at the top of the file**, as well as the `<?php` tag and the `namespace` and `use` statements. The original snippet extractor stopped at `declare`. For example, the snippet for this file used to start at `declare(strict_types=1);`, and now starts at `function isLeap(int $year): bool`:
+- **The snippet skips a `declare` statement at the top of the file**, as well as the `<?php` tag and the `namespace` and `use` statements. The original snippet extractor stopped at `declare`. For example, the snippet for this file used to start at `declare(strict_types=1);`, and now starts at `function isLeap(int $year): bool`. Like the `namespace` and `use` lines, `declare` only sets up the file, so the snippet starts at the student's own code:
   ```php
   <?php
 
@@ -24,7 +24,7 @@ These are the PHP-specific changes:
 
   function f() { return 1; }
   ```
-- **For a namespace written with braces, the snippet leaves out the closing `}`.** The original snippet extractor kept it. For example, the snippet for this file used to end with `}`, and now is only `    function f() { return 1; }`:
+- **For a namespace written with braces, the snippet leaves out the closing `}`.** The original snippet extractor kept it. For example, the snippet for this file used to end with `}`, and now is only `    function f() { return 1; }`. The snippet already skips the `namespace App {` line, so the `}` that closes it would stand on its own:
   ```php
   <?php
 
