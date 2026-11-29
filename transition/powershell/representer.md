@@ -1,29 +1,24 @@
-Rosetta replaces Basic, the token-based representation that PowerShell used before, because PowerShell had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original PowerShell representer
 
-- The names of functions, parameters, variables, classes and enums chosen by the student make no difference.
-- The case of names and keywords makes no difference, because PowerShell ignores it.
-- Line breaks, `;` and backtick line continuations make no difference.
-- A bare word passed to a command, and a bare hash key, share a representation with the same string in quotes.
-- `using` statements make no difference.
+PowerShell had no representer of its own, so it used Basic, which splits the code into tokens and renames nothing.
+These are the PowerShell-specific changes:
 
-## Solutions that now share a representation
+- **The names chosen by the student no longer matter.** Rosetta renames functions and the commands that call them, parameters and the command parameters that pass them (`-Year`), the variables assigned to or used in `foreach`, classes and their properties and methods, and enums and their members. A variable with a scope, such as `$global:total`, is renamed as one name with its scope. For example, `function Get-Leap([int]$Year) { return $Year % 4 -eq 0 }` and `function Test-Leap([int]$y) { return $y % 4 -eq 0 }` used to get different representations, and now share one. The same goes for `F -Year 1` and `F -y 1`, each calling a function with a parameter of that name.
+- **The case of names and keywords no longer matters**, because PowerShell ignores it. Strings, bare words passed to a command and hash keys keep their case. For example, `Return $X.Length` and `return $x.length` now share a representation, and so do `Write-Host 'hi'` and `write-host 'hi'`, and `[INT]` and `[int]`. `Write-Host "Hi"` and `Write-Host "hi"` are still different.
+- **Line breaks, `;` and backtick line continuations no longer matter.** For example, `$x = 1; $x` on one line and `$x = 1` and `$x` on two lines now share a representation.
+- **`using` statements no longer matter.** This covers `using namespace`, `using module` and `using assembly`. For example, `using namespace System.Text` followed by `function F { 1 }` now shares a representation with `function F { 1 }` on its own.
+- **Strings written in different ways are the same.** A bare word passed to a command, as in `Write-Host hello`, and a bare hash key, as in `@{ a = 1 }`, count as strings too. A string that holds variables or `$(...)` keeps them. For example, `'it''s'` and `"it's"` now share a representation, and so do `Write-Host hello` and `Write-Host 'hello'`, and a here-string holding `hi` and `'hi'`.
+- **Numbers written in different ways are the same.** For example, `1.50` and `1.5` now share a representation, and so do `0x1F` and `31`. An integer, a double and a decimal (`1.5d`) are still different.
+- **Brackets around a command or an assignment still count**, because `(Get-Date).Year` needs them and `($x = 1)` writes out its value. Other brackets that only group no longer matter, so `($a * $b) / $c` and `$a * $b / $c` now share a representation.
 
-- The names defined by the solution make no difference. These are functions and the commands that call them, parameters and the command parameters that pass them (`-Year`), the variables assigned to or used in `foreach`, classes and their properties and methods, and enums and their members. A variable with a scope, such as `$global:total`, is renamed as one name with its scope.
-  `function Get-Leap([int]$Year) { return $Year % 4 -eq 0 }` and `function Test-Leap([int]$y) { return $y % 4 -eq 0 }` were two representations. Now they're one.
-  `F -Year 1` and `F -y 1`, each calling a function with a parameter of that name, were two representations. Now they're one.
-- The case of names and keywords makes no difference, because PowerShell ignores it. Strings, bare words passed to a command and hash keys keep their case.
-  `Return $X.Length` and `return $x.length` were two representations. Now they're one, and so are `Write-Host 'hi'` and `write-host 'hi'`, and `[INT]` and `[int]`. `Write-Host "Hi"` and `Write-Host "hi"` are still two.
-- Line breaks, a `;` after a statement and a backtick that continues a line make no difference.
-  `$x = 1; $x` on one line and `$x = 1` and `$x` on two lines were two representations. Now they're one.
-- `using namespace`, `using module` and `using assembly` make no difference, as imports.
-  `using namespace System.Text` followed by `function F { 1 }`, and `function F { 1 }` on its own, were two representations. Now they're one.
-- Each string is written as its value. A bare word passed to a command, as in `Write-Host hello`, and a bare hash key, as in `@{ a = 1 }`, are strings too. A string that holds variables or `$(...)` keeps them, with the text between them written as values.
-  `'it''s'` and `"it's"` were two representations. Now they're one, and so are `Write-Host hello` and `Write-Host 'hello'`, and a here-string holding `hi` and `'hi'`.
-- Each number is written as its value. An integer, a double and a decimal (`1.5d`) stay apart.
-  `1.50` and `1.5` were two representations. Now they're one, and so are `0x1F` and `31`.
-- Brackets that only group make no difference. Brackets around a command or an assignment stay, because `(Get-Date).Year` needs them and `($x = 1)` writes out its value.
-  `($a * $b) / $c` and `$a * $b / $c` were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

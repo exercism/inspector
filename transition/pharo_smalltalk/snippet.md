@@ -1,5 +1,11 @@
-Rosetta replaces `exercism/snippet-extractor` for Pharo Smalltalk.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Pharo
 
-- Pharo Smalltalk's snippet has no differences of its own. Snippet-extractor had no rules for Pharo Smalltalk, so it showed the first 15 lines unchanged. Now the snippet leaves out every `"..."` comment, as the README describes, and keeps the rest.
-  For a file that starts with the comment `"A comment"` above its `Class {` header, the snippet started at `"A comment"`. Now it starts at `Class {`.
+The original snippet extractor had no rules for Pharo, so it showed the first 15 lines of each solution unchanged.
+For Pharo, Rosetta makes only the global changes below. For example, the snippet for a file that starts with the comment `"A comment"` above its `Class {` header used to start at `"A comment"`, and now starts at `Class {`.
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

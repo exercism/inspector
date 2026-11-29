@@ -1,13 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for Perl.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Perl
 
-- The snippet leaves out every block of POD, wherever it is.
-- The snippet skips a whole statement at the top of the file, such as an `our @EXPORT_OK` list over several lines.
+These are the Perl-specific changes:
 
-## What the snippet leaves out
-
-- The snippet leaves out every block of POD. Snippet-extractor kept it.
-  For this file, the snippet started at `=head1 NAME`. Now it starts at `sub is_leap_year {`:
+- **The snippet leaves out every block of POD.** The original snippet extractor kept it. For example, the snippet for this file used to start at `=head1 NAME`, and now starts at `sub is_leap_year {`:
   ```perl
   package Leap;
 
@@ -22,8 +17,7 @@ Rosetta replaces `exercism/snippet-extractor` for Perl.
     return $year % 4 == 0;
   }
   ```
-- The snippet skips the whole of a statement at the top of the file, such as an `our @EXPORT_OK` list over several lines. Snippet-extractor skipped only the line that starts the statement, so it showed the rest of the list.
-  For this file, the snippet started at `  is_leap_year` and `>;`. Now it starts at `sub is_leap_year {`:
+- **The snippet skips the whole of a statement at the top of the file**, such as an `our @EXPORT_OK` list over several lines. The original snippet extractor skipped only the statement's first line, so it showed the rest of the list. For example, the snippet for this file used to start at `  is_leap_year`, and now starts at `sub is_leap_year {`:
   ```perl
   package Leap;
   use Exporter qw<import>;
@@ -36,3 +30,10 @@ Rosetta replaces `exercism/snippet-extractor` for Perl.
     return $year % 4 == 0;
   }
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

@@ -1,29 +1,24 @@
-Rosetta replaces Basic, the token-based representation that Pharo Smalltalk used before, because Pharo Smalltalk had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Pharo representer
 
-- The names of classes, variables, methods, parameters and temporaries chosen by the student make no difference.
-- A symbol with the same name as a method gets the same placeholder as the method.
-- Line breaks, extra `.` between statements and a trailing `,` in a class header make no difference.
-- A symbol in quotes and the same symbol without them, and the spellings of a literal array, share a representation.
-- Each number is written as its value, so `16rFF` and `255` share a representation.
+Pharo had no representer of its own, so it used Basic, which splits the code into tokens and renames nothing.
+These are the Pharo-specific changes:
 
-## Solutions that now share a representation
+- **The names chosen by the student no longer matter.** Rosetta renames the classes and traits named in a `Class { }` or `Trait { }` header, the variables declared there, the selectors of the methods (a keyword selector such as `at:put:` is one name), and the parameters and temporaries of methods and blocks. Names not defined by the solution keep their names, such as `Object`, `inject:into:` and `asUppercase`, and so do the class named in an `Extension { }` header and binary selectors such as `+`. For example, `TwoFer >> who: name [ ^ 'One for ', name ]` and `TwoFer >> who: aName [ ^ 'One for ', aName ]` used to get different representations, and now share one.
+- **A symbol gets the same placeholder as a method with the same name.** For example, `TwoFer >> move [ ^ #move ]` and `TwoFer >> go [ ^ #go ]` now share a representation.
+- **Line breaks and extra `.` between statements no longer matter.** For example, `who: name [ | t | t := name. ^ t ]` on one line and the same method over four lines now share a representation, and so do `self foo.. ^ 1.` and `self foo. ^ 1`.
+- **A trailing `,` in a class header or method category no longer matters.** For example, a class header that ends with `#category : #'Exercise@TwoFer',` now shares a representation with one that ends with `#category : #'Exercise@TwoFer'`.
+- **A symbol in quotes is the same as the symbol without them.** For example, `^ #'foo'` and `^ #foo` now share a representation.
+- **The spellings of a literal array are the same.** A word in a literal array is the same as the word as a symbol, and a nested array is the same with or without its `#`. For example, `^ #(foo at:put: +)` and `^ #(#foo #at:put: #+)` now share a representation, and so do `^ #((1 2))` and `^ #(#(1 2))`.
+- **Numbers written in different ways are the same.** For example, `^ 16rFF` and `^ 255` now share a representation, and so do `^ 1.50` and `^ 1.5`. `1` and `1.0` are still different. A number with an exponent and no point, such as `1e10`, and a scaled decimal, such as `1.5s2`, keep their text.
 
-- The names defined by the solution make no difference. These are the classes and traits named in a `Class { }` or `Trait { }` header, the instance variables, class variables and class instance variables declared there, the selectors of the methods (a keyword selector such as `at:put:` is one name), the parameters and temporaries of methods, and the parameters of blocks. The names not defined by the solution keep their names, such as `Object`, `inject:into:` and `asUppercase`, and so does the class named in an `Extension { }` header. A binary selector such as `+` keeps its name, even if the solution defines a method with it.
-  `TwoFer >> who: name [ ^ 'One for ', name ]` and `TwoFer >> who: aName [ ^ 'One for ', aName ]` were two representations. Now they're one.
-- A symbol gets the same placeholder as a method with the same name, because Rosetta renames by text.
-  `TwoFer >> move [ ^ #move ]` and `TwoFer >> go [ ^ #go ]` were two representations. Now they're one.
-- Line breaks make no difference, and nor do extra `.` between statements or a `.` after the last statement.
-  `who: name [ | t | t := name. ^ t ]` on one line and the same method over four lines were two representations. Now they're one.
-  `self foo.. ^ 1.` and `self foo. ^ 1` were two representations. Now they're one.
-- A trailing `,` in a class header or a method category makes no difference.
-  `#category : #'Exercise@TwoFer',` and `#category : #'Exercise@TwoFer'` as the last line of a class header were two representations. Now they're one.
-- A symbol in quotes shares a representation with the same symbol without them.
-  `^ #'foo'` and `^ #foo` were two representations. Now they're one.
-- In a literal array, a word shares a representation with the same word as a symbol, and a nested array shares a representation with or without its `#`.
-  `^ #(foo at:put: +)` and `^ #(#foo #at:put: #+)` were two representations. Now they're one, and so are `^ #((1 2))` and `^ #(#(1 2))`.
-- Each integer and each decimal is written as its value, as Pharo reads it. An integer and a float stay apart, so `1` and `1.0` stay apart. A number with an exponent and no point, such as `1e10`, and a scaled decimal, such as `1.5s2`, keep their text.
-  `^ 16rFF` and `^ 255` were two representations. Now they're one, and so are `^ 1.50` and `^ 1.5`.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

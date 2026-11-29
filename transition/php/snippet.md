@@ -1,14 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for PHP.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for PHP
 
-- The snippet skips a `declare` statement at the top of the file.
-- The snippet skips the whole of a `use` statement over several lines.
-- For a namespace written with braces, the snippet leaves out the closing brace.
+These are the PHP-specific changes:
 
-## What the snippet leaves out
-
-- The snippet skips `declare` statements at the top of the file, as well as the `<?php` tag and the `namespace` and `use` statements. Snippet-extractor stopped at `declare`.
-  For this file, the snippet started at `declare(strict_types=1);`. Now it starts at `function isLeap(int $year): bool`:
+- **The snippet skips a `declare` statement at the top of the file**, as well as the `<?php` tag and the `namespace` and `use` statements. The original snippet extractor stopped at `declare`. For example, the snippet for this file used to start at `declare(strict_types=1);`, and now starts at `function isLeap(int $year): bool`:
   ```php
   <?php
 
@@ -19,8 +13,7 @@ Rosetta replaces `exercism/snippet-extractor` for PHP.
       return $year % 4 == 0;
   }
   ```
-- The snippet skips the whole of a `use` statement that goes over several lines. Snippet-extractor skipped only its first line.
-  For this file, the snippet started at `    Bar,`. Now it starts at `function f() { return 1; }`:
+- **The snippet skips the whole of a `use` statement over several lines.** The original snippet extractor skipped only its first line. For example, the snippet for this file used to start at `    Bar,`, and now starts at `function f() { return 1; }`:
   ```php
   <?php
 
@@ -31,8 +24,7 @@ Rosetta replaces `exercism/snippet-extractor` for PHP.
 
   function f() { return 1; }
   ```
-- For a namespace written with braces, the snippet shows the code inside the braces and leaves out the closing `}`. Snippet-extractor kept the closing `}`.
-  For this file, the snippet ended with `}`. Now it is only `    function f() { return 1; }`:
+- **For a namespace written with braces, the snippet leaves out the closing `}`.** The original snippet extractor kept it. For example, the snippet for this file used to end with `}`, and now is only `    function f() { return 1; }`:
   ```php
   <?php
 
@@ -42,3 +34,10 @@ Rosetta replaces `exercism/snippet-extractor` for PHP.
       function f() { return 1; }
   }
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

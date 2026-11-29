@@ -1,8 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for PowerShell.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for PowerShell
 
-- The snippet skips the `using` statements at the top of the file. Snippet-extractor had no rules for PowerShell, so it showed them.
-  For this file, the snippet started at `using namespace System.Text`. Now it starts at `Function Get-Leap {`:
+This is the PowerShell-specific change:
+
+- **The snippet skips the `using` statements at the top of the file.** The original snippet extractor had no rules for PowerShell, so it showed them. For example, the snippet for this file used to start at `using namespace System.Text`, and now starts at `Function Get-Leap {`:
   ```powershell
   using namespace System.Text
 
@@ -11,3 +11,10 @@ Rosetta replaces `exercism/snippet-extractor` for PowerShell.
       $Year % 4 -eq 0
   }
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

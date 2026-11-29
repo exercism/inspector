@@ -1,34 +1,25 @@
-Rosetta replaces Basic, the token-based representation that Prolog used before, because Prolog had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Prolog representer
 
-- The names of predicates and variables chosen by the student make no difference.
-- Line breaks and brackets around goals make no difference.
-- `'ok'` and `ok`, `[a|[b, c]]` and `[a, b, c]`, and `0'a` and `97` share a representation.
-- The module declaration counts, so two solutions that export different predicates are now apart.
-- `-1` and `- 1` are now apart.
+Prolog had no representer of its own, so it used Basic, which splits the code into tokens and renames nothing.
+These are the Prolog-specific changes:
 
-## Solutions that now share a representation
+- **The names chosen by the student no longer matter.** Every predicate defined by a fact, a rule or a grammar rule gets a placeholder wherever its name appears, and so does every variable. `_` keeps its name, because each `_` is a different variable. For example, `leap(Year) :- 0 is Year mod 4.` and `is_leap(Y) :- 0 is Y mod 4.` used to get different representations, and now share one.
+- **Line breaks and brackets around goals no longer matter.** For example, `f(X) :- g(X),` with `h(X).` on the next line now shares a representation with `f(X) :- g(X), h(X).` on one line, and `f(X) :- (X > 1 -> true ; false).` shares one with `f(X) :- X > 1 -> true ; false.`.
+- **Quotes that an atom doesn't need no longer matter**, and nor do spaces inside an empty list or braces. For example, `X = 'ok'` and `X = ok` now share a representation, and so do `X = [ ]` and `X = []`.
+- **Strings written in different ways are the same.** Rosetta reads the `\n`, `\t`, `\\`, `\"`, `\'` and `` \` `` escapes, and a quote written twice as one quote. Any other escape keeps its spelling. For example, `X = "say ""hi"""` and `X = "say \"hi\""` now share a representation.
+- **A list with a list as its tail is the same as the one list.** For example, `X = [a|[b, c]]` and `X = [a, b, c]` now share a representation, and so do `[a|[]]` and `[a]`.
+- **Numbers written in different ways are the same**, including character codes. For example, `X = 1_000` and `X = 1000` now share a representation, and so do `0x1F` and `31`, and `0'a` and `97`. `1` and `1.0` are still different, because Prolog reads `1.0` as a float.
+- **The module declaration now counts**, because it isn't an import. Basic dropped `:- module(...)`. For example, `:- module(leap, [leap/1]).` and `:- module(leap, [leap/1, other/0]).` above the same code used to share a representation, and now don't. `:- use_module(...)` and `:- ensure_loaded(...)` still make no difference.
+- **`-1` and `- 1` are now different**, because `-1` is a number and `- 1` is the term `-(1)`. Basic gave them one representation.
 
-- The names defined by the solution make no difference. Every predicate defined by a fact, a rule or a grammar rule gets a placeholder wherever its name appears, and so does every variable. `_` keeps its name, because each `_` is a different variable.
-  `leap(Year) :- 0 is Year mod 4.` and `is_leap(Y) :- 0 is Y mod 4.` were two representations. Now they're one.
-- Line breaks and brackets that only group make no difference.
-  `f(X) :- g(X),` with `h(X).` on the next line, and `f(X) :- g(X), h(X).` on one line, were two representations. Now they're one.
-  `f(X) :- (X > 1 -> true ; false).` and `f(X) :- X > 1 -> true ; false.` were two representations. Now they're one.
-- A quoted atom that doesn't need its quotes shares a representation with the bare atom, and the spacing inside an empty list or braces makes no difference.
-  `X = 'ok'` and `X = ok` were two representations. Now they're one, and so are `X = [ ]` and `X = []`.
-- Each double-quoted string is written as its value, with its `\n`, `\t`, `\\`, `\"`, `\'` and `` \` `` escapes read, and a quote written twice read as one quote. Any other escape keeps its spelling.
-  `X = "say ""hi"""` and `X = "say \"hi\""` were two representations. Now they're one.
-- A list with a list as its tail shares a representation with the one list.
-  `X = [a|[b, c]]` and `X = [a, b, c]` were two representations. Now they're one, and so are `[a|[]]` and `[a]`.
-- Each number is written as its value, including a character code. `1` and `1.0` stay apart, because Prolog reads `1.0` as a float.
-  `X = 1_000` and `X = 1000` were two representations. Now they're one, and so are `0x1F` and `31`, and `0'a` and `97`.
+## Global changes
 
-## Solutions that no longer share a representation
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- The module declaration counts, because it isn't an import. Basic dropped `:- module(...)`. `:- use_module(...)` and `:- ensure_loaded(...)` make no difference, as before.
-  `:- module(leap, [leap/1]).` and `:- module(leap, [leap/1, other/0]).` above the same code were one representation. Now they're two.
-- `-1` is a number and `- 1` is the term `-(1)`, so they are now apart.
-  `X = -1` and `X = - 1` were one representation. Now they're two.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

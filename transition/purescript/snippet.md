@@ -1,8 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for PureScript.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for PureScript
 
-- The snippet skips the module header and the imports at the top of the file. Snippet-extractor had no rules for PureScript, so it showed them.
-  For this file, the snippet started at `module Leap`. Now it starts at `isLeapYear :: Int -> Boolean`:
+This is the PureScript-specific change:
+
+- **The snippet skips the module header and the imports at the top of the file.** The original snippet extractor had no rules for PureScript, so it showed them. For example, the snippet for this file used to start at `module Leap`, and now starts at `isLeapYear :: Int -> Boolean`:
   ```purescript
   module Leap
     ( isLeapYear
@@ -13,3 +13,10 @@ Rosetta replaces `exercism/snippet-extractor` for PureScript.
   isLeapYear :: Int -> Boolean
   isLeapYear year = mod year 4 == 0
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.
