@@ -2,13 +2,13 @@
 
 Rosetta analyses one Bash exercise, reverse-string, which is the only exercise with a rule in the original analyzer.
 Its two comments keep their keys and their type, `actionable`.
+Every other exercise gets `bash.general.boilerplate_comment`, as it did with the original analyzer. For example, a two-fer solution that still has the stub's `# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***` line gets this comment.
 
 ## Every exercise
 
-There are two comments that students no longer get:
+There is one comment that students no longer get:
 
 - `bash.shellcheck.generic` is gone, because students can run ShellCheck themselves. For example, `echo $1 | rev` used to get it for ShellCheck's SC2086, which asks for quotes around `$1`. Now it gets only `bash.reverse-string.uses_rev`.
-- `bash.general.boilerplate_comment` now only fires on reverse-string. The original analyzer checked every exercise for the stub's `# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***` line. For example, a two-fer solution that still has that line used to get this comment, and now gets no comment.
 
 ## Reverse-string
 

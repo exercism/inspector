@@ -17,15 +17,15 @@ The following comments now fire on fewer solutions:
 
 These comments are removed:
 
-- `python.two-fer.wrong_def_arg`, which fired as an essential comment on any default value other than `"you"`. For example, a solution with `name=None` and an `if` passes the tests, and used to get the essential `wrong_def_arg` as well as `conditionals`. Now it gets only `conditionals`.
-- `python.two-fer.no_method`, `python.two-fer.no_return` and `python.general.malformed_code`, which only fired on code that fails the tests. A file that doesn't parse now gets the error `parse_error`.
+- `python.two-fer.wrong_def_arg`, which fired as an essential comment on any default value other than `"you"`. For example, a solution with `name=None` and an `if` passes the tests, and used to get the essential `wrong_def_arg` as well as `conditionals`. Now it gets only `conditionals`. The comment flagged correct solutions written another way.
+- `python.two-fer.no_method`, `python.two-fer.no_return` and `python.general.malformed_code`, which only fired on code that fails the tests. Students only see the analysis once their tests pass, so these never reached anyone. A file that doesn't parse now gets the error `parse_error`.
 
 ## Other exercises
 
 Students no longer get any comments on the other exercises. The original analyzer gave them:
 
 - The `python.pylint.*` comments, which passed on Pylint's own messages. For example, `for i in range(3):` used to get `python.pylint.convention`, because the original analyzer's Pylint settings disallowed the name `i`. Students can run Pylint themselves.
-- `python.general.general_recommendations`, a list of ten general Python tips, which a few exercises, such as black-jack, gave when Pylint found nothing to say.
+- `python.general.general_recommendations`, a list of ten general Python tips, which a few exercises, such as black-jack, gave when Pylint found nothing to say. We'll use consistent rules in the website for nudges like this.
 
 ## Global changes
 

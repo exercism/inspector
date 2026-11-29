@@ -8,8 +8,8 @@ Each comment keeps the type given by the original analyzer.
 
 Students no longer get these comments:
 
-- `typescript.general.no_method`, `typescript.general.no_named_export`, `typescript.general.no_parameter`, `typescript.generic.parse_error` and `typescript.general.error_captured_no_source`, which only fired on a failing solution. For example, `export const twoFer = (): string => 'One for you, one for me.';` used to get `typescript.general.no_parameter`, and now gets no comment.
-- `typescript.two-fer.redirect_incorrect_string_template`, which only explained a referral to a mentor.
+- `typescript.general.no_method`, `typescript.general.no_named_export`, `typescript.general.no_parameter`, `typescript.generic.parse_error` and `typescript.general.error_captured_no_source`, which only fired on a failing solution. For example, `export const twoFer = (): string => 'One for you, one for me.';` used to get `typescript.general.no_parameter`, and now gets no comment. Students only see the analysis once their tests pass, so these never reached anyone.
+- `typescript.two-fer.redirect_incorrect_string_template`, which only explained a referral to a mentor. The website no longer reads the analysis's status, so there is no referral to explain.
 - `typescript.general.prefer_explicit_return_type`, because its `signature` param quoted the source of the function's signature, which Rosetta's analysis doesn't keep. For example, ``export const twoFer = (name = 'you') => `One for ${name}, one for me.`;`` used to get this comment, and now gets none.
 
 The following comments now fire on more solutions:
