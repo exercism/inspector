@@ -1,6 +1,6 @@
 # Suggestions for Rust
 
-[`transition.md`](../../../lib/rosetta/languages/rust/transition.md) says how Rosetta differs from the old Rust representer.
+[`transition/rust/representer.md`](../../../transition/rust/representer.md) says how Rosetta differs from the old Rust representer.
 These are changes that could improve it.
 None of them is made, because a change to Rust's own behaviour needs the maintainers to decide it.
 

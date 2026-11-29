@@ -1,6 +1,6 @@
 # Suggestions for Euphoria
 
-[`transition.md`](../../../lib/rosetta/languages/euphoria/transition.md) says how Rosetta treats Euphoria differently from Basic, which Euphoria used before.
+[`transition/euphoria/representer.md`](../../../transition/euphoria/representer.md) says how Rosetta treats Euphoria differently from Basic, which Euphoria used before.
 These are changes that could improve it.
 None of them is made, because a change to Euphoria's own behaviour needs the maintainers to decide it.
 

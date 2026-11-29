@@ -1,6 +1,6 @@
 # Suggestions for OCaml
 
-[`transition.md`](../../../lib/rosetta/languages/ocaml/transition.md) says how Rosetta treats OCaml differently from Basic, which the track used before.
+[`transition/ocaml/representer.md`](../../../transition/ocaml/representer.md) says how Rosetta treats OCaml differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to OCaml's own behaviour needs the maintainers to decide it.
 The counts come from the 244 golden solutions.

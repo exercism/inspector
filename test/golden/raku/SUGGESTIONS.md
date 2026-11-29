@@ -1,6 +1,6 @@
 # Suggestions for Raku
 
-[`transition.md`](../../../lib/rosetta/languages/raku/transition.md) says how Rosetta differs from the old Raku representer.
+[`transition/raku/representer.md`](../../../transition/raku/representer.md) says how Rosetta differs from the old Raku representer.
 These are changes that could improve it.
 None of them is made, because a change to Raku's own behaviour needs the maintainers to decide it.
 

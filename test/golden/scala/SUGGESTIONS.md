@@ -1,6 +1,6 @@
 # Suggestions for Scala
 
-[`transition.md`](../../../lib/rosetta/languages/scala/transition.md) says how Rosetta treats Scala differently from Basic, which the track used before.
+[`transition/scala/representer.md`](../../../transition/scala/representer.md) says how Rosetta treats Scala differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to Scala's own behaviour needs the maintainers to decide it.
 The counts come from the 362 golden solutions.

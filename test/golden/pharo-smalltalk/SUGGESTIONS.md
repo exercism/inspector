@@ -1,6 +1,6 @@
 # Suggestions for Pharo Smalltalk
 
-[`transition.md`](../../../lib/rosetta/languages/pharo_smalltalk/transition.md) says how Rosetta treats Pharo Smalltalk differently from Basic, which the track used before.
+[`transition/pharo_smalltalk/representer.md`](../../../transition/pharo_smalltalk/representer.md) says how Rosetta treats Pharo Smalltalk differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is in Rosetta yet, because a change to Pharo Smalltalk's own behaviour needs a human to decide it.
 The counts come from a text search of the 115 golden solutions, so they are approximate.

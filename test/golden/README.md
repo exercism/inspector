@@ -67,7 +67,7 @@ A decided difference also has a one-line `why`.
 A rejected difference stays listed until the fix lands, and the fix then removes it when the data is regenerated.
 
 A merge is accepted if its solutions differ only in names, whitespace, comments, imports, quote style, how a number is written, brackets that only group, or spellings that the language's own parser reads as the same program.
-Each language's `transition.md` lists those spellings in its "Spellings that share a representation" section, such as [Dart's](../../lib/rosetta/languages/dart/transition.md#spellings-that-share-a-representation).
+Each language's `transition/<language>/representer.md` lists those spellings in its "Spellings that share a representation" section, such as [Ruby's](../../transition/ruby/representer.md#spellings-that-share-a-representation).
 Its `why` names the spelling, such as "Dart's parser reads a trailing comma after the last item as no comma."
 Any other merge stays `undecided` until iHiD decides.
 
@@ -142,7 +142,7 @@ The main causes of splits are:
 - **Real differences (21 splits, accepted).** The solutions are different programs that the production data grouped together, such as PHP's `!==` and `!=`, JavaScript's `toUpperCase` and `toLocaleUpperCase`, or a solution with an extra file.
 - The rest are one-off cases, such as Elm's `100` and `100.0` (an Int and a Float) or Elixir code that uses a function from an `import` without its module's name.
 
-All but one of the merges are accepted. They are solutions with the same code, or code that differs only in comments, whitespace, imports, names, quote style, how a number is written, brackets that only group, or spellings listed in the language's `transition.md`.
+All but one of the merges are accepted. They are solutions with the same code, or code that differs only in comments, whitespace, imports, names, quote style, how a number is written, brackets that only group, or spellings listed in the language's `transition/<language>/representer.md`.
 The one still `undecided` is in ReScript, where one solution also holds a `.resi` interface file, which Rosetta ignores.
 
 If the pinned grammar rejects a solution's code, the solution gets Basic's representation, so no solution in these tracks is unrepresentable.

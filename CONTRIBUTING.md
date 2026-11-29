@@ -20,10 +20,10 @@ So Rosetta can throw away any code that makes no difference to the solution work
 Two solutions that differ only in such code would pass the same tests in the same way, and a mentor would give them the same feedback.
 
 The same goes for two spellings that the language's own parser reads as the same program, such as an optional trailing comma or `;`, braces around a single statement, or keyword case in a case-insensitive language.
-Each language's `transition.md` lists the spellings that its representation treats as the same, in a section called "Spellings that share a representation" (see [Dart's](./lib/rosetta/languages/dart/transition.md#spellings-that-share-a-representation), for example).
+Each language's `transition/<language>/representer.md` lists the spellings that its representation treats as the same, in a section called "Spellings that share a representation" (see [Ruby's](./transition/ruby/representer.md#spellings-that-share-a-representation), for example).
 If you make the representation treat another pair of spellings as the same, add it to that list.
 
-A merge is accepted in `differences.yml` if the solutions differ only in names, whitespace, comments, imports, quote style, how a number is written, brackets that only group, or spellings listed in the language's `transition.md`.
+A merge is accepted in `differences.yml` if the solutions differ only in names, whitespace, comments, imports, quote style, how a number is written, brackets that only group, or spellings listed in the language's `transition/<language>/representer.md`.
 Any other kind of difference stays undecided until iHiD decides.
 
 Two solutions should get the same representation if a mentor would give them the same feedback, and different representations otherwise.
@@ -73,7 +73,7 @@ Each one lives in `test/fixtures/<track>/<name>/`, and holds:
 - `expected_mapping.json`: the mapping from placeholders to the names they replace.
 - `expected_representation.txt` (optional): the expected output, for a fixture that gives the output by hand and not as code.
 
-A new language adds a few fixtures that cover its main rules, such as renaming names, dropping comments and imports, and the spellings that its `transition.md` lists.
+A new language adds a few fixtures that cover its main rules, such as renaming names, dropping comments and imports, and the spellings listed in its `transition/<language>/representer.md`.
 Request tests are separate. They live in `test/fixtures/requests/<track>/<name>/` and are described in step 4.
 
 Then create `test/languages/<track>_test.rb`:
@@ -132,14 +132,14 @@ These rules decide what a language may do:
 
 1. Every solution that Rosetta sees is valid code that passes its tests. A stage may throw away code that makes no difference to the solution working, but it never adds code that only copes with invalid input.
 2. The engine makes the decisions that apply to every language (see [docs/how-it-works.md](./docs/how-it-works.md#the-engines-steps)). A language only says what the engine can't know, such as which code counts as an import. A stage never repeats one of the engine's decisions.
-3. Within a language, match what the old representer (`exercism/<track>-representer`) did. A language-specific difference from the old behaviour only goes in if a human has decided it, and the language's `transition.md` records it. List any other improvement you'd suggest in `test/golden/<track>/SUGGESTIONS.md` for the maintainers to discuss. Fix bugs, such as wrong merges and crashes.
+3. Within a language, match what the old representer (`exercism/<track>-representer`) did. A language-specific difference from the old behaviour only goes in if a human has decided it, and the language's `transition/<language>/representer.md` records it. List any other improvement you'd suggest in `test/golden/<track>/SUGGESTIONS.md` for the maintainers to discuss. Fix bugs, such as wrong merges and crashes.
 
 ### The language's folder
 
 Each language has a folder of its own, named after it, such as `lib/rosetta/languages/ruby/`.
 The folder holds all the language's files in one folder for each output, and a folder called `common/` for what every output shares.
 Each of these folders holds a `spec.rb` with its settings, and the stages for that output.
-The top level of the folder holds only these folders and `transition.md`:
+The top level of the folder holds only these folders:
 
 ```text
 languages/ruby/
@@ -154,7 +154,6 @@ languages/ruby/
   analysis/exercise_analysis.rb Ruby::Analysis::ExerciseAnalysis
   analysis/two_fer.rb           Ruby::Analysis::TwoFer
   snippet/spec.rb               Ruby::Snippet::Spec
-  transition.md
 ```
 
 - `common/spec.rb` says what the language is and how its files are read: its `tracks`, `extensions` and `grammar`, which code is a comment (`comments_are`) and which code is a docstring (`docstrings_are`). A grammar that needs `text_nodes` or `text_between_children` declares them here too.
@@ -309,9 +308,11 @@ numbers_are integer: [:int, :xint],
 
 Code comments and docs never mention the old representers, analyzers or `exercism/snippet-extractor`.
 Each comment explains its rule on its own terms.
-Instead, each language has a `transition.md` in its folder, with three sections: "Representation", "Analysis" and "Snippet".
-Each section says how this service differs from the tool it replaces (the language's old representer, its old analyzer and snippet-extractor) and why.
-If there is nothing to say for a section yet, it says so in one sentence.
+Instead, each language has a folder in [`transition/`](./transition/), named after its folder in `lib/rosetta/languages/`, which says how Rosetta differs from the tools it replaces.
+It holds `representer.md`, `snippet.md` and, if the track had an analyzer or has an analysis, `analyzer.md`.
+Each file lists the language's differences from the old tool as bullets, each with an example of what happened before and what happens now.
+[`transition/README.md`](./transition/README.md) lists the differences that apply to every language, and [`transition/ruby/`](./transition/ruby/) is the worked example.
+Record a language-specific difference in the language's file when you make it.
 
 Update a comment whenever the code below it changes.
 Write every comment by the rules in "Writing comments and docs" below.

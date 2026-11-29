@@ -1,6 +1,6 @@
 # Suggestions for ReScript
 
-[`transition.md`](../../../lib/rosetta/languages/rescript/transition.md) says how Rosetta treats ReScript differently from Basic, which ReScript used before.
+[`transition/rescript/representer.md`](../../../transition/rescript/representer.md) says how Rosetta treats ReScript differently from Basic, which ReScript used before.
 These are changes that could improve it.
 None of them is made, because a change to ReScript's own behaviour needs the maintainers to decide it.
 

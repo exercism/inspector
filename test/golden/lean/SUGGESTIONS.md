@@ -1,6 +1,6 @@
 # Suggestions for Lean
 
-[`transition.md`](../../../lib/rosetta/languages/lean/transition.md) says how Rosetta treats Lean differently from Basic, which the track used before.
+[`transition/lean/representer.md`](../../../transition/lean/representer.md) says how Rosetta treats Lean differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is in Rosetta yet, because a change to Lean's own behaviour needs a human to decide it.
 The counts come from the 121 golden solutions.

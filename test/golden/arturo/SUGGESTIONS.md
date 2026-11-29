@@ -1,6 +1,6 @@
 # Suggestions for Arturo
 
-[`transition.md`](../../../lib/rosetta/languages/arturo/transition.md) says how Rosetta treats Arturo differently from Basic, which Arturo used before.
+[`transition/arturo/representer.md`](../../../transition/arturo/representer.md) says how Rosetta treats Arturo differently from Basic, which Arturo used before.
 These are changes that could improve it.
 None of them is made, because a change to Arturo's own behaviour needs the maintainers to decide it.
 

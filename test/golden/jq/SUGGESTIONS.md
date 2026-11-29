@@ -1,6 +1,6 @@
 # Suggestions for jq
 
-[`transition.md`](../../../lib/rosetta/languages/jq/transition.md) says how Rosetta treats jq differently from Basic, which the track used before.
+[`transition/jq/representer.md`](../../../transition/jq/representer.md) says how Rosetta treats jq differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to jq's own behaviour needs the maintainers to decide it.
 The counts come from the 379 golden solutions that parse.

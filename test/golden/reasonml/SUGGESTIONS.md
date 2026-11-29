@@ -1,6 +1,6 @@
 # Suggestions for ReasonML
 
-[`transition.md`](../../../lib/rosetta/languages/reasonml/transition.md) says how Rosetta treats ReasonML differently from Basic, which the track used before.
+[`transition/reasonml/representer.md`](../../../transition/reasonml/representer.md) says how Rosetta treats ReasonML differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to ReasonML's own behaviour needs the maintainers to decide it.
 The counts come from the 178 golden solution files.

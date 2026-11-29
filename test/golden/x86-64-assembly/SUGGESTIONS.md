@@ -1,6 +1,6 @@
 # Suggestions for x86-64 assembly
 
-[`transition.md`](../../../lib/rosetta/languages/x8664_assembly/transition.md) says how Rosetta treats x86-64 assembly differently from Basic, which the track used before.
+[`transition/x8664_assembly/representer.md`](../../../transition/x8664_assembly/representer.md) says how Rosetta treats x86-64 assembly differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to x86-64 assembly's own behaviour needs the maintainers to decide it.
 The counts come from the 298 golden solution files, with their comments removed.
