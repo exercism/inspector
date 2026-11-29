@@ -1,34 +1,23 @@
-Rosetta replaces Basic for jq, because jq had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original jq representer
 
-- Line breaks and indentation make no difference.
-- `.a`, `."a"` and `.["a"]` share a representation, and so do `{a}`, `{"a": .a}` and `{a: .a}`.
-- `x?` and `try x` share a representation.
-- `elif` and an `if` inside `else`, and an `if` with and without `else .`, share a representation.
-- In a solution that tree-sitter-jq can't parse, `last | add` and `last|add` no longer share a representation.
+jq had no representer of its own, so the track used Basic. These are the jq-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `.x` with `| .y` on the next line and `.x | .y` used to get different representations, and now share one.
+- **A field and an index with the same string are the same.** For example, `.["optional ingredients"]` and `."optional ingredients"` now share a representation, and so do `.a` and `.["a"]`.
+- **An object key with and without quotes, and a key given on its own, are the same.** For example, `{a}`, `{"a": .a}` and `{a: .a}` now share a representation, and so do `. as {$a} | $a` and `. as {a: $a} | $a`.
+- **`x?` and `try x` are the same.** For example, `.a?` and `try .a` now share a representation.
+- **`elif` is the same as an `if` inside the `else`, and an `if` without an `else` is the same as the `if` with `else .`.** For example, `if . then 1 end` and `if . then 1 else . end` now share a representation.
+- **A variable keeps its `$`**, so a variable and a function with the same name stay apart. For example, in `def x: 1; . as $x | $x`, `$x` and `x` get different placeholders.
+- **In a solution that tree-sitter-jq can't parse, `last | add` and `last|add` no longer share a representation.** tree-sitter-jq can't parse a pipe in an object's value without brackets, such as `{total: last | add}`, so a solution with one gets Basic's representation. jq has no Rouge lexer, so Basic splits such a solution only at spaces. For example, two bird-count solutions with `{total: last | add}` and `{total: last|add}` used to share a representation, and now get different ones.
 
-- Line breaks and indentation make no difference. Basic kept each line and the width of its indentation.
-  `.x` with `| .y` on the next line and `.x | .y` were two representations. Now they're one.
-- A field and an index with the same string share a representation.
-  `.["optional ingredients"]` and `."optional ingredients"` were two representations. Now they're one.
-- An object key with and without quotes, and a key given on its own, share a representation.
-  `{a}` and `{a: .a}` were two representations. Now they're one, and so are `. as {$a} | $a` and `. as {a: $a} | $a`.
-- `?` and `try` share a representation.
-  `.a?` and `try .a` were two representations. Now they're one.
-- `elif` shares a representation with an `if` inside the `else`, and an `if` without an `else` shares one with the same `if` with `else .`.
-  `if . then 1 end` and `if . then 1 else . end` were two representations. Now they're one.
+## Global changes
 
-## Solutions that no longer share a representation
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- tree-sitter-jq can't parse a pipe in an object's value without brackets, such as `{total: last | add}`, so a solution with one gets Basic's representation. jq has no Rouge lexer, so Basic splits such a solution only at spaces.
-  Two bird-count solutions with `{total: last | add}` and `{total: last|add}` were one representation. Now they're two.
-
-## Other changes
-
-- A variable keeps its `$`, so a variable and a function with the same name stay apart.
-  In `def x: 1; . as $x | $x`, `$x` and `x` get different placeholders.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

@@ -1,8 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for jq.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for jq
 
-- The snippet skips the `module`, `import` and `include` directives at the top of the file. Snippet-extractor skipped only the comments above them.
-  For this file, the snippet started at `module {name: "leap"};`. Now it starts at `.year | (. % 4 == 0)`:
+These are the jq-specific changes:
+
+- **The snippet skips the `module`, `import` and `include` directives at the top of the file.** The original snippet extractor skipped only the comments above them. For example, the snippet for this file used to start at `module {name: "leap"};`, and now starts at `.year | (. % 4 == 0)`:
   ```jq
   module {name: "leap"};
   import "lib" as lib;
@@ -10,3 +10,10 @@ Rosetta replaces `exercism/snippet-extractor` for jq.
 
   .year | (. % 4 == 0)
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.
