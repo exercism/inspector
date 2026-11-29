@@ -4,12 +4,12 @@ ARM64 Assembly had no representer of its own, so it used Basic, the token-based 
 These are the ARM64 Assembly-specific changes from Basic:
 
 - **The names defined by the solution no longer matter.** These are labels, numbered local labels such as `1:` with their references such as `1b` and `2f`, constants defined with `.equ`, `.set`, `.eqv`, `.equiv` or `=`, register aliases defined with `.req`, macros and their parameters. Registers and instructions keep their names. For example, `cbz x0, done` with the label `done:`, and `cbz x0, finish` with the label `finish:`, used to get different representations, and now share one. So do `1:` with `b.ne 1b`, and `2:` with `b.ne 2b`.
-- **A `;` between two statements on one line and a line break are the same.** For example, `mov x0, #1; mov x1, #2` and the two statements on two lines now share a representation.
-- **The case of mnemonics, registers, shifts, extends, arrangements and conditions no longer matters.** For example, `MOV X0, X1, LSL #2` and `mov x0, x1, lsl #2` now share a representation.
-- **An immediate's `#` no longer matters.** For example, `mov x0, #1` and `mov x0, 1` now share a representation.
-- **The different ways to define a constant are the same.** `.set`, `.equ` and `=` give one representation for the same constant, and `.global` and `.globl` are the same directive. For example, `.set SIZE, 8` and `.equ SIZE, 8` now share a representation.
+- **A `;` between two statements on one line and a line break are the same.** For example, `mov x0, #1; mov x1, #2` and the two statements on two lines now share a representation. The assembler reads both as the end of a statement.
+- **The case of mnemonics, registers, shifts, extends, arrangements and conditions no longer matters.** For example, `MOV X0, X1, LSL #2` and `mov x0, x1, lsl #2` now share a representation. The assembler ignores their case.
+- **An immediate's `#` no longer matters.** For example, `mov x0, #1` and `mov x0, 1` now share a representation. The assembler reads the number the same either way.
+- **The different ways to define a constant are the same.** `.set`, `.equ` and `=` give one representation for the same constant, and `.global` and `.globl` are the same directive. For example, `.set SIZE, 8` and `.equ SIZE, 8` now share a representation. The assembler reads them all as the same definition.
 - **A number that starts with `0` is octal**, as the assembler reads it. For example, `mov x0, 010` and `mov x0, 8` now share a representation.
-- **A character without its closing quote and the character written in full are the same.** For example, `mov x0, 'a` and `mov x0, 'a'` now share a representation. A character stays apart from its code, so `mov x0, 'A'` and `mov x0, 65` still get different representations.
+- **A character without its closing quote and the character written in full are the same.** For example, `mov x0, 'a` and `mov x0, 'a'` now share a representation. A character stays apart from its code, so `mov x0, 'A'` and `mov x0, 65` still get different representations. The assembler reads `'a` as the character `a`.
 
 ## Global changes
 
