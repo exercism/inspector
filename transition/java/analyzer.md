@@ -36,9 +36,7 @@ Students no longer get `java.annalyns-infiltration.some_parentheses_are_redundan
 
 `java.hamming.must_use_string_char_at_or_code_point_at` and `java.hamming.calculate_distance_in_constructor` are gone, because each one asked for one design and flagged other correct solutions. For example, a solution that stores `leftStrand.toCharArray()` in the constructor and compares `left[i] != right[i]` in `getHammingDistance` used to get `java.hamming.must_use_string_char_at_or_code_point_at`, and now gets no comment.
 
-### Regressions
-
-`java.general.constructor_too_long` and `java.general.method_too_long` are gone, because the analysis's tree has no line numbers. For example, a `getHammingDistance` over 20 lines long used to get `java.general.method_too_long`, and now gets no comment.
+`java.general.constructor_too_long` and `java.general.method_too_long` now fire on more solutions. They fire for any constructor or method over 20 lines. The original analyzer stopped at `java.hamming.must_use_string_char_at_or_code_point_at` for a solution without `charAt` or `codePointAt`. For example, a 25-line `getHammingDistance` that compares `left[i] != right[i]` used to get only `java.hamming.must_use_string_char_at_or_code_point_at`, and now gets `java.general.method_too_long`.
 
 ## Leap
 
