@@ -2,7 +2,7 @@
 
 These are the F#-specific changes:
 
-- **The snippet skips the `module` and `namespace` lines at the top of the file, and shows the code inside them.** The original snippet extractor kept them. For example, the snippet for this file used to start at `namespace Exercism`, and now starts at `let twice x = x * 2`:
+- **The snippet skips the `module` and `namespace` lines at the top of the file, and shows the code inside them.** The original snippet extractor kept them. This lets the card start with the student's own code. For example, the snippet for this file used to start at `namespace Exercism`, and now starts at `let twice x = x * 2`:
   ```fsharp
   namespace Exercism
 
