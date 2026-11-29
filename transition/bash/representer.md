@@ -1,29 +1,25 @@
-Rosetta replaces Basic, the token-based representation that Bash used before, because Bash had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Bash representer
 
-- The names of functions and variables chosen by the student make no difference.
-- Line breaks, `;` and the `;;` before `esac` make no difference.
-- The three ways to write a function, and backquotes and `$(...)`, share a representation.
-- Numbers inside arithmetic are written as their values.
+Bash had no representer of its own, so it used Basic, the token-based representation.
+These are the Bash-specific changes from Basic:
 
-## Solutions that now share a representation
+- **The names defined by the solution no longer matter.** These are functions and the commands that call them, and the variables that the solution assigns to, declares with `local`, `declare`, `export` or `readonly`, loops over, changes in arithmetic (`(( n++ ))`), assigns an item of (`seen[$w]=1`), or fills with `read`, `mapfile`, `readarray`, `printf -v` or `getopts`. Bash's own variables, such as `IFS`, `REPLY` and `BASH_REMATCH`, keep their names, and so do the positional and special parameters (`$1`, `$@`) and the commands not defined by the solution, such as `tr` or a `die` from a sourced `utils.bash`. For example, `while read -r line; do echo "$line"; done` and `while read -r row; do echo "$row"; done` used to get different representations, and now share one.
+- **Line breaks and `;` no longer matter.** This covers the `;` between commands, a `;` or line break before `then` and `do`, and the `;;` that ends a `case` item. For example, `if a; then` and `if a` with `then` on the next line now share a representation.
+- **The three ways to write a function are the same.** `function f { ... }`, `function f() { ... }` and `f() { ... }` share a representation. For example, `function f { echo 1; }` and `f() { echo 1; }` now share one.
+- **Backquotes and `$(...)` are the same, and so are `$[...]` and `$((...))`.** For example, ``x=`date` `` and `x=$(date)` now share a representation.
+- **The `(` before a `case` pattern no longer matters.** For example, `(a) b ;;` and `a) b ;;` now share a representation.
+- **Single quotes, double quotes and `$'...'` are the same for a string with the same value.** For example, `echo 'a b'` and `echo "a b"` now share a representation. A double-quoted string that holds an expansion stays apart from the bare expansion, and an unquoted word stays apart from a quoted string, so `echo "$x"` and `echo $x` still get different representations.
+- **Numbers inside arithmetic are written as their values**, as Bash reads them. For example, `$(( 010 ))` and `$(( 8 ))` now share a representation. Outside arithmetic, Bash reads a number as text, so it keeps its spelling, and `x=010` and `x=8` still get different representations.
+- **Every `source` and `.` command counts as an import.** For example, `source ./utils.bash` followed by `echo 1`, and `echo 1` on its own, now share a representation.
 
-- The names defined by the solution make no difference. These are functions and the commands that call them, and the variables that the solution assigns to, declares with `local`, `declare`, `export` or `readonly`, loops over, changes in arithmetic (`(( n++ ))`), assigns an item of (`seen[$w]=1`), or fills with `read`, `mapfile`, `readarray`, `printf -v` or `getopts`. Bash's own variables, such as `IFS`, `REPLY` and `BASH_REMATCH`, keep their names, and so do the positional and special parameters (`$1`, `$@`) and the commands not defined by the solution, such as `tr` or a `die` from a sourced `utils.bash`.
-  `while read -r line; do echo "$line"; done` and `while read -r row; do echo "$row"; done` were two representations. Now they're one.
-- Line breaks and the `;` between commands make no difference, and nor do a `;` or line break before `then` and `do`, or the `;;` that ends a `case` item.
-  `if a; then` and `if a` with `then` on the next line were two representations. Now they're one.
-- `function f { ... }`, `function f() { ... }` and `f() { ... }` share a representation.
-  `function f { echo 1; }` and `f() { echo 1; }` were two representations. Now they're one.
-- Backquotes share a representation with `$(...)`, and `$[...]` with `$((...))`.
-  ``x=`date` `` and `x=$(date)` were two representations. Now they're one.
-- The `(` before a `case` pattern makes no difference.
-  `(a) b ;;` and `a) b ;;` were two representations. Now they're one.
-- Single quotes, double quotes and `$'...'` make no difference to a string with the same value. A double-quoted string that holds an expansion stays apart from the bare expansion, and an unquoted word stays apart from a quoted string.
-  `echo 'a b'` and `echo "a b"` were two representations. Now they're one. `echo "$x"` and `echo $x` are still two.
-- Inside arithmetic, each number is written as its value, as Bash reads it. Outside arithmetic, Bash reads a number as text, so it keeps its spelling.
-  `$(( 010 ))` and `$(( 8 ))` were two representations. Now they're one. `x=010` and `x=8` are still two.
-- Every `source` and `.` command counts as an import.
-  `source ./utils.bash` followed by `echo 1`, and `echo 1` on its own, were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
