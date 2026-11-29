@@ -1,6 +1,6 @@
 # Suggestions for VB.NET
 
-[`transition/vbnet/representer.md`](../../../transition/vbnet/representer.md) says how Rosetta treats VB.NET differently from Basic, which the track used before.
+[`representer.md`](./representer.md) says how Rosetta treats VB.NET differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is in Rosetta yet, because a change to VB.NET's own behaviour needs a human to decide it.
 The counts come from a search of the 174 golden solutions.
