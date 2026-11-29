@@ -37,7 +37,7 @@ JavaScript's parser reads each of these pairs as the same program, so Rosetta gi
 The old representer did the same, apart from number spelling and the template strings above.
 
 - Quote style: `'you'` → `"you"`, and `` `you` `` → `"you"`.
-- An escape and the character it stands for: `"\x41"` → `"A"`, `"A"` → `"A"`, `"\u{41}"` → `"A"`, and `'it\'s'` → `"it's"`.
+- An escape and the character it stands for: `"\x41"` → `"A"`, `"\u0041"` → `"A"`, `"\u{41}"` → `"A"`, and `'it\'s'` → `"it's"`.
 - A backslash at the end of a line inside a string: `"a\` followed by `b"` on the next line → `"ab"`.
 - Number spelling: `1_000` → `1000`, `0x1F` → `31`, `0o17` → `15`, `0b11` → `3`, `1.50` → `1.5`, `1.0` → `1` and `1e3` → `1000`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`.
