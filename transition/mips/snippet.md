@@ -10,7 +10,7 @@ These are the MIPS-specific changes:
   main:
     li $t0, '#'
   ```
-- **The snippet removes every `.globl` line.** The original snippet extractor kept a `.globl` line that came straight after `.text`. For example, the snippet for this file used to start at `.globl main`, and now starts at `main:`:
+- **The snippet removes every `.globl` line.** The original snippet extractor kept a `.globl` line that came straight after `.text`. A `.globl` line only makes a label visible outside the file, so the card now starts at the student's code. For example, the snippet for this file used to start at `.globl main`, and now starts at `main:`:
   ```mips
   .text
   .globl main

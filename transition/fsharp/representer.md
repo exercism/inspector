@@ -4,11 +4,11 @@
 
 These are the F#-specific changes:
 
-- **Types and record fields defined by the solution are renamed.** The original representer kept their names. For example, `type Coach = { Name: string }` and `type Trainer = { Title: string }`, each used the same way, used to get different representations, and now share one.
-- **`else if` and `elif` are the same.** For example, `if x > 0 then "pos" else if x < 0 then "neg" else "zero"` and the same code with `elif` now share a representation.
-- **Verbatim and triple-quoted strings are the same as ordinary strings.** For example, `@"ab"` and `"ab"` used to get different representations, and so did `"""a"b"""` and `"a\"b"`. Now each pair shares one.
-- **Brackets around a tuple or a single argument no longer matter.** For example, `let t = (1, 2)` and `let t = 1, 2` now share a representation, and so do `g(x)` and `g x`.
-- **Every F# file the student submits counts.** The original representer only read the file named after the exercise, such as `Bandwagoner.fs`, so a solution with an extra `Helpers.fs` used to share a representation with one without it. Now they're different.
+- **Types and record fields defined by the solution are renamed.** The original representer kept their names. For example, `type Coach = { Name: string }` and `type Trainer = { Title: string }`, each used the same way, used to get different representations, and now share one. The names a student picks make no difference to how the solution works.
+- **`else if` and `elif` are the same.** For example, `if x > 0 then "pos" else if x < 0 then "neg" else "zero"` and the same code with `elif` now share a representation. F# reads `elif` as short for `else if`.
+- **Verbatim and triple-quoted strings are the same as ordinary strings.** For example, `@"ab"` and `"ab"` used to get different representations, and so did `"""a"b"""` and `"a\"b"`. Now each pair shares one. F# reads each pair as the same string.
+- **Brackets around a tuple or a single argument no longer matter.** For example, `let t = (1, 2)` and `let t = 1, 2` now share a representation, and so do `g(x)` and `g x`. F#'s parser reads each pair as the same code.
+- **Every F# file the student submits counts.** The original representer only read the file named after the exercise, such as `Bandwagoner.fs`, so a solution with an extra `Helpers.fs` used to share a representation with one without it. Now they're different. The extra file can hold code the solution uses, so the two solutions may work differently.
 - **A verbatim string with `""` inside it now gets a representation.** The original representer crashed on `let s = @"a""b"`. Now it shares a representation with `let s = "a\"b"`.
 
 ## Global changes

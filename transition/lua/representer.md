@@ -3,12 +3,12 @@
 Lua had no representer of its own, so the track used Basic, which splits the code into tokens line by line and renames nothing.
 These are the Lua-specific changes:
 
-- **Line breaks no longer matter.** Basic kept each line. For example, `local x = 1` and `local y = 2` on two lines used to get a different representation from the same code on one line, and now they share one.
-- **A function declaration is the same as assigning a function.** For example, `function M.f(x) return x end` and `M.f = function(x) return x end` used to get different representations, and now share one. `function M:f(x)` and `M.f = function(self, x)` now share one too.
-- **A call with one string or table argument is the same with or without brackets.** For example, `print "x"` and `print("x")` used to get different representations, and now share one.
-- **`,` and `;` between table fields are the same.** For example, `{1, 2; 3}` and `{1, 2, 3}` now share a representation.
+- **Line breaks no longer matter.** Basic kept each line. For example, `local x = 1` and `local y = 2` on two lines used to get a different representation from the same code on one line, and now they share one. Lua's parser reads both as the same code.
+- **A function declaration is the same as assigning a function.** For example, `function M.f(x) return x end` and `M.f = function(x) return x end` used to get different representations, and now share one. `function M:f(x)` and `M.f = function(self, x)` now share one too. Lua's manual defines the declaration as short for the assignment.
+- **A call with one string or table argument is the same with or without brackets.** For example, `print "x"` and `print("x")` used to get different representations, and now share one. Lua reads both as the same call.
+- **`,` and `;` between table fields are the same.** For example, `{1, 2; 3}` and `{1, 2, 3}` now share a representation. Lua accepts either one as a separator.
 - **`require` makes no difference, and nor does the `local` that holds it**, as with other imports. For example, `local s = require("strings")` followed by `local x = 1` now shares a representation with `local x = 1` on its own.
-- **Functions and fields set on a table get placeholders.** If the solution defines the table, names such as `M.two_fer` and `self.count` get placeholders, and so do the names of fields in a table constructor. A name defined elsewhere, such as `string.format`, keeps its name.
+- **Functions and fields set on a table get placeholders.** If the solution defines the table, names such as `M.two_fer` and `self.count` get placeholders, and so do the names of fields in a table constructor. A name defined elsewhere, such as `string.format`, keeps its name. The names a student picks make no difference to how the solution works.
 - **`local function f` and `local f = function` stay different**, because only the first can call itself.
 - **Brackets around a call or `...` still count**, because they keep only its first value. For example, `local x = f()` and `local x = (f())` get different representations.
 

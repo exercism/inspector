@@ -2,11 +2,11 @@
 
 Haskell had no representer of its own, so the track used Basic. These are the Haskell-specific changes from Basic:
 
-- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `f x =` with `x` on the next line and `f x = x` used to get different representations, and now share one.
-- **Explicit braces and semicolons are the same as layout.** For example, `case x of { 0 -> 1; _ -> 2 }` and the same two cases on separate lines now share a representation.
-- **The Unicode symbols, such as `∷` and `→`, are the same as their ASCII spellings.** For example, `f ∷ Int → Int` and `f :: Int -> Int` now share a representation.
+- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `f x =` with `x` on the next line and `f x = x` used to get different representations, and now share one. Haskell's parser reads both as the same function.
+- **Explicit braces and semicolons are the same as layout.** For example, `case x of { 0 -> 1; _ -> 2 }` and the same two cases on separate lines now share a representation. Haskell's parser reads layout as another way to write the braces and semicolons.
+- **The Unicode symbols, such as `∷` and `→`, are the same as their ASCII spellings.** For example, `f ∷ Int → Int` and `f :: Int -> Int` now share a representation. GHC reads them as the same symbols.
 - **A `package.yaml` submitted with the solution makes no difference**, because Rosetta reads only `.hs` files. For example, a solution with `package.yaml` and the same `src/Leap.hs` without it now share a representation.
-- **The module's export list now makes a difference.** Basic dropped the export list from a `module` line written on one line. For example, `module Leap (isLeapYear) where` and `module Leap where` used to share a representation, and now get different ones.
+- **The module's export list now makes a difference.** Basic dropped the export list from a `module` line written on one line. For example, `module Leap (isLeapYear) where` and `module Leap where` used to share a representation, and now get different ones. The export list decides which functions other modules can use, and a mentor might comment on a module that exports its helpers.
 - **Number spellings with the same value, and a string's common escapes, make no difference.** The list below gives each one.
 
 ## Global changes

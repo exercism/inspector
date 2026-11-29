@@ -2,12 +2,12 @@
 
 Idris had no representer of its own, so the track used Basic. These are the Idris-specific changes from Basic:
 
-- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `f x =` with `x` on the next line and `f x = x` used to get different representations, and now share one.
-- **Explicit braces and semicolons are the same as layout.** For example, `case x of { Z => 0; _ => 1 }` and the same two cases on separate lines now share a representation.
-- **An implementation with and without the `implementation` keyword is the same.** For example, `Show A where` and `implementation Show A where`, with the same `show`, now share a representation.
-- **The Unicode arrows `←` and `⇒` are the same as `<-` and `=>`.**
-- **A lower case name in a type is a type variable**, so it gets a placeholder like any name the solution defines, unless it is applied to arguments. For example, `f : a -> a` with `f x = x` and `f : b -> b` with `f y = y` now share a representation.
-- **If a solution implements a library interface, such as `Show`, the names of its methods, such as `show`, get placeholders everywhere**, including in calls on other types. For example, in `Show A where show _ = "a"` and `f n = show n`, both `show`s get the same placeholder.
+- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `f x =` with `x` on the next line and `f x = x` used to get different representations, and now share one. Idris's parser reads both as the same function.
+- **Explicit braces and semicolons are the same as layout.** For example, `case x of { Z => 0; _ => 1 }` and the same two cases on separate lines now share a representation. Idris's parser reads layout as another way to write the braces and semicolons.
+- **An implementation with and without the `implementation` keyword is the same.** For example, `Show A where` and `implementation Show A where`, with the same `show`, now share a representation. Idris reads the keyword as optional.
+- **The Unicode arrows `←` and `⇒` are the same as `<-` and `=>`.** Idris reads them as the same symbols.
+- **A lower case name in a type is a type variable**, so it gets a placeholder like any name the solution defines, unless it is applied to arguments. For example, `f : a -> a` with `f x = x` and `f : b -> b` with `f y = y` now share a representation. Idris binds such a name in the definition itself, so the name a student picks makes no difference.
+- **If a solution implements a library interface, such as `Show`, the names of its methods, such as `show`, get placeholders everywhere**, including in calls on other types. For example, in `Show A where show _ = "a"` and `f n = show n`, both `show`s get the same placeholder. Rosetta renames every name the solution defines, wherever it appears, and the solution defines `show` for its own type.
 - **Number spellings with the same value, and a string's common escapes, make no difference.** The list below gives each one.
 
 ## Global changes

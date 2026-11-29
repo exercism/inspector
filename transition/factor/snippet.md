@@ -2,7 +2,7 @@
 
 These are the Factor-specific changes:
 
-- **The snippet turns each run of blank lines into one.** The original snippet extractor had no rules for Factor, so it kept the first 15 lines exactly as written, blank lines included. For example, the snippet for this file used to keep both blank lines after `IN: leap`, and now keeps one:
+- **The snippet turns each run of blank lines into one.** The original snippet extractor had no rules for Factor, so it kept the first 15 lines exactly as written, blank lines included. This leaves more of the card's 15 lines for code. For example, the snippet for this file used to keep both blank lines after `IN: leap`, and now keeps one:
   ```factor
   IN: leap
 
