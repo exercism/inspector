@@ -5,35 +5,50 @@ Every other exercise gets the comments on a `main` method and on printing, as it
 
 ## Every exercise
 
+### Changes
+
 Students no longer get this comment:
 
 - `java.general.feedback_request` asked the student to report wrong feedback. The original analyzer added it whenever it gave any other comment that wasn't celebratory. For example, a two-fer solution that calls `System.out.println(name)` used to get `java.general.avoid_print_statements` and `java.general.feedback_request`, and now gets only `java.general.avoid_print_statements`. We'll use consistent rules in the website for nudges like this.
+
+`java.general.avoid_print_statements` has changed type to actionable. The original analyzer gave it no type, so the website showed it as informative.
+
+### Fixes
 
 The following comments now fire on different solutions:
 
 - `java.general.prefer_string_concatenation` looks for `String.format` and `formatted`. The original analyzer looked for any method with "format" in its name. For example, a two-fer solution that returns `java.text.MessageFormat.format("One for {0}, one for me.", ...)` used to get the comment, and now doesn't. The comment is about `String.format`, and `MessageFormat` is a different tool.
 - `java.general.reuse_code` looks for a call to the method by its exact name. The original analyzer accepted any call with the method's name inside its own. For example, a log-levels `reformat` that calls a helper `messageText(logLine)` in place of `message(logLine)` used to get no comment, and now gets `java.general.reuse_code` with `methodToCall: message`.
 
-`java.general.avoid_print_statements` has changed type to actionable. The original analyzer gave it no type, so the website showed it as informative.
-
 ## Annalyns-infiltration
 
-Students no longer get `java.annalyns-infiltration.some_parentheses_are_redundant`, because the analysis's tree drops brackets that only group. For example, `return knightIsAwake || (archerIsAwake && prisonerIsAwake);` used to get the comment, and now doesn't.
+### Fixes
 
 `java.annalyns-infiltration.avoid_comparison_with_literal` also covers `!=`. For example, `return knightIsAwake != true;` used to get no comment, and now gets this one.
 
+### Regressions
+
+Students no longer get `java.annalyns-infiltration.some_parentheses_are_redundant`, because the analysis's tree drops brackets that only group. For example, `return knightIsAwake || (archerIsAwake && prisonerIsAwake);` used to get the comment, and now doesn't.
+
 ## Hamming
 
-There are four fewer comments:
+### Changes
 
-- `java.hamming.must_use_string_char_at_or_code_point_at` and `java.hamming.calculate_distance_in_constructor` are gone, because each one asked for one design and flagged other correct solutions. For example, a solution that stores `leftStrand.toCharArray()` in the constructor and compares `left[i] != right[i]` in `getHammingDistance` used to get `java.hamming.must_use_string_char_at_or_code_point_at`, and now gets no comment.
-- `java.general.constructor_too_long` and `java.general.method_too_long` are gone, because the analysis's tree has no line numbers. For example, a `getHammingDistance` over 20 lines long used to get `java.general.method_too_long`, and now gets no comment.
+`java.hamming.must_use_string_char_at_or_code_point_at` and `java.hamming.calculate_distance_in_constructor` are gone, because each one asked for one design and flagged other correct solutions. For example, a solution that stores `leftStrand.toCharArray()` in the constructor and compares `left[i] != right[i]` in `getHammingDistance` used to get `java.hamming.must_use_string_char_at_or_code_point_at`, and now gets no comment.
+
+### Regressions
+
+`java.general.constructor_too_long` and `java.general.method_too_long` are gone, because the analysis's tree has no line numbers. For example, a `getHammingDistance` over 20 lines long used to get `java.general.method_too_long`, and now gets no comment.
 
 ## Leap
+
+### Fixes
 
 `java.leap.no_built_in_methods` also covers a fully qualified name, such as `java.time.Year`, without an import. For example, `return java.time.Year.isLeap(year);` used to get no comment, and now gets this one.
 
 ## Log-levels
+
+### Changes
 
 There are two fewer comments:
 
@@ -49,9 +64,13 @@ There are two fewer comments:
 
 ## Wizards-and-warriors-2
 
+### Fixes
+
 The analysis asks each `describe` with two or three parameters to call another `describe`. The original analyzer asked for an exact number of calls, and read the parameters' types from their names. For example, a `describe(Character c, Destination d)` that returns `describe(c) + " " + describe(TravelMethod.WALKING)` and the destination's text used to get `java.wizards-and-warriors-2.reuse_code_from_describe_two_params`, and now gets no comment. Two calls reuse the code just as well as the one or three calls that the original analyzer accepted.
 
 ## Every other exercise
+
+### Changes
 
 Every Java exercise without its own analysis above now gets `java.general.remove_todo_comments` (actionable) for a `// TODO` comment left from the stub. The original analyzer gave it only in lasagna and wizards-and-warriors. For example, this bob solution now gets it:
 
