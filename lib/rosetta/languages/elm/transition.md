@@ -23,7 +23,13 @@ Elm's parser reads each of these pairs as the same program, so Rosetta gives the
 
 ## Analysis
 
-This service doesn't make Elm analyses yet, so there is nothing to compare with the old Elm analyzer (`exercism/elm-analyzer`).
+The analysis replaces the old Elm analyzer (`exercism/elm-analyzer`), and keeps its exercise comments with the same keys.
+It differs in these ways:
+
+- It gives none of the comments from the general elm-review packages that the old analyzer ran on every exercise (`elm.common.*`), and no `elm.feedback_request`.
+- It gives no comments on treasure-factory. Those comments ask for one exact signature for each function.
+- An essential comment ends the analysis, so a solution gets at most one essential comment. The old analyzer gave all of them.
+- A check that asks for a function, such as `Set.diff`, finds it when the module is imported under another name or the function is exposed by name. If the module is imported with `exposing (..)`, the check needs the module's name, such as `Set.diff`. The old analyzer read the compiled module's names, so it found the function in all three cases.
 
 ## Snippet
 
