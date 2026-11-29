@@ -1,6 +1,6 @@
 # Suggestions for Haskell
 
-[`transition/haskell/representer.md`](../../../transition/haskell/representer.md) says how Rosetta treats Haskell differently from Basic, which Haskell used before.
+[`representer.md`](./representer.md) says how Rosetta treats Haskell differently from Basic, which Haskell used before.
 These are changes that could improve it.
 None of them is made, because a change to Haskell's own behaviour needs the maintainers to decide it.
 
