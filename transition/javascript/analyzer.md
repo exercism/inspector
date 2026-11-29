@@ -7,16 +7,16 @@ Most comments now look only for the code they talk about, so they fire on many m
 
 ## Every exercise
 
-The 16 exercises that only had the exemplar comment have no analysis, and nor do freelancer-rates and poetry-club-door-policy. The 16 are amusement-park, bird-watcher, coordinate-transformation, elyses-destructured-enchantments, elyses-enchantments, elyses-looping-enchantments, elyses-transformative-enchantments, factory-sensors, high-score-board, lasagna-master, lucky-numbers, mixed-juices, nullability, ozans-playlist, pizza-order and translation-service. For example, an amusement-park solution identical to the exemplar used to get `javascript.general.exemplar`, and now gets no comment.
+The 16 exercises that only had the exemplar comment have no analysis, and nor do freelancer-rates and poetry-club-door-policy. The 16 are amusement-park, bird-watcher, coordinate-transformation, elyses-destructured-enchantments, elyses-enchantments, elyses-looping-enchantments, elyses-transformative-enchantments, factory-sensors, high-score-board, lasagna-master, lucky-numbers, mixed-juices, nullability, ozans-playlist, pizza-order and translation-service. For example, an amusement-park solution identical to the exemplar used to get `javascript.general.exemplar`, and now gets no comment. These 18 analyses only gave the exemplar celebration, which the website will do for every track, or comments on failing code.
 
 Students no longer get these comments in any exercise:
 
-- `javascript.general.no_named_export`, `javascript.general.no_parameter`, `javascript.general.no_value_returned` and `javascript.general.error_captured_no_source`, which only fired on a failing solution. For example, a two-fer `export const twoFer = () => 'One for you, one for me.';` used to get `javascript.general.no_parameter`, and now gets no comment.
-- `javascript.general.unexpected_parameter`, which only explained a referral to a mentor. For example, `export const gigasecond = (date = new Date()) => new Date(date.getTime() + 1e12);` used to get this comment, and now gets none.
+- `javascript.general.no_named_export`, `javascript.general.no_parameter`, `javascript.general.no_value_returned` and `javascript.general.error_captured_no_source`, which only fired on a failing solution. For example, a two-fer `export const twoFer = () => 'One for you, one for me.';` used to get `javascript.general.no_parameter`, and now gets no comment. Students only see the analysis once their tests pass, so these never reached anyone.
+- `javascript.general.unexpected_parameter`, which only explained a referral to a mentor. For example, `export const gigasecond = (date = new Date()) => new Date(date.getTime() + 1e12);` used to get this comment, and now gets none. The website no longer reads the analysis's status, so there is no referral to explain.
 
 ## Two-fer
 
-Students no longer get `javascript.two-fer.redirect_incorrect_string_template`, which only explained a referral to a mentor.
+Students no longer get `javascript.two-fer.redirect_incorrect_string_template`, which only explained a referral to a mentor. The website no longer reads the analysis's status, so there is no referral to explain.
 
 The following comments now fire on more solutions:
 
@@ -48,7 +48,7 @@ The following comments now fire on more solutions:
 
 ## Gigasecond
 
-Students no longer get `javascript.gigasecond.export_inline` (which quoted the function's signature), or `javascript.gigasecond.prefer_top_level_constant` and `javascript.gigasecond.prefer_extracted_top_level_constant` (which quoted the value). Each had a param that quoted the student's code. For example, `export const gigasecond = (date) => new Date(date.getTime() + 1e12);` used to get `javascript.gigasecond.prefer_top_level_constant`, and now gets no comment.
+Students no longer get `javascript.gigasecond.export_inline` (which quoted the function's signature), or `javascript.gigasecond.prefer_top_level_constant` and `javascript.gigasecond.prefer_extracted_top_level_constant` (which quoted the value). Each had a param that quoted the student's code. For example, `export const gigasecond = (date) => new Date(date.getTime() + 1e12);` used to get `javascript.gigasecond.prefer_top_level_constant`, and now gets no comment. Rosetta reads the code after it has tidied it, so it can't quote the student's code as they wrote it.
 
 `javascript.general.prefer_const_over_let_and_var` now fires on more solutions. It fires for any variable declared at the top of the file with `let` or `var`. The original analyzer only checked the constant that holds the gigasecond. For example, this solution used to get no comment, and now gets this one with `name: calls`:
 
@@ -62,7 +62,7 @@ export const gigasecond = (date) => { calls++; return new Date(date.getTime() + 
 
 ## Resistor-color
 
-Students no longer get `javascript.resistor-color.export_inline`, which had a param that quoted the function's signature. For example, this solution used to get the comment, and now gets none:
+Students no longer get `javascript.resistor-color.export_inline`, which had a param that quoted the function's signature. Rosetta reads the code after it has tidied it, so it can't quote the student's code as they wrote it. For example, this solution used to get the comment, and now gets none:
 
 ```javascript
 const COLORS = ['black', 'brown'];
@@ -75,8 +75,8 @@ export { COLORS, colorCode };
 Students no longer get these comments:
 
 - `javascript.resistor-color-duo.limit_number_of_colors` and `javascript.resistor-color-duo.must_declare_function`, which only fired on a failing solution.
-- `must_optimise_helper`, `must_use_a_helper`, `must_add_missing_call` and `expected_different_call`, which measured how far a solution was from the exemplar. For example, `export const decodedValue = (colors) => Number(colors.slice(0, 2).map((c) => COLORS.indexOf(c)).join(''));` used to get `javascript.resistor-color-duo.must_use_a_helper`, and now gets no comment.
-- `javascript.resistor-color-duo.export_inline` (which quoted the function's signature) and `javascript.resistor-color-duo.prefer_extracted_top_level_constant` (which quoted the value).
+- `must_optimise_helper`, `must_use_a_helper`, `must_add_missing_call` and `expected_different_call`, which measured how far a solution was from the exemplar. For example, `export const decodedValue = (colors) => Number(colors.slice(0, 2).map((c) => COLORS.indexOf(c)).join(''));` used to get `javascript.resistor-color-duo.must_use_a_helper`, and now gets no comment. These comments flagged correct solutions written another way, and mentors and representation feedback cover the approach.
+- `javascript.resistor-color-duo.export_inline` (which quoted the function's signature) and `javascript.resistor-color-duo.prefer_extracted_top_level_constant` (which quoted the value), because Rosetta can't quote the student's code as they wrote it.
 
 `javascript.resistor-color-duo.destructuring_in_parameter` now fires on more solutions. It fires if `decodedValue` uses `colors[0]` and `colors[1]` of a plain parameter, without `map` or `reduce`. The original analyzer only gave it to a solution of its expected shape, with a helper function. For example, `export const decodedValue = (colors) => COLORS.indexOf(colors[0]) * 10 + COLORS.indexOf(colors[1]);` used to get no comment, and now gets this one.
 
