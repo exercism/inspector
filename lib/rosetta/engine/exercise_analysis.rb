@@ -8,7 +8,6 @@ module Rosetta::Engine
   #   class Leap < Rosetta::Engine::ExerciseAnalysis
   #     def call
   #       actionable!("ruby.leap.std_lib") if contains?(tree, "Date.leap?({{...}})")
-  #       refer_to_mentor!
   #     end
   #   end
   #
@@ -23,14 +22,14 @@ module Rosetta::Engine
 
     TYPES = %w[essential actionable informative celebratory].freeze
 
-    # Runs the analysis, and returns the comments of the check that ended
-    # it.
+    # Runs the analysis, and returns its comments.
     def self.call(...)
-      catch(:finished) do
-        new(...).()
-        []
-      end
+      analysis = new(...)
+      catch(:finished) { analysis.() }
+      analysis.comments
     end
+
+    def comments = @comments ||= []
 
     # The Spec of the language, such as Ruby::Common::Spec for
     # Ruby::Analysis::TwoFer.
@@ -39,24 +38,21 @@ module Rosetta::Engine
     private
     ### Ending the analysis ###
 
-    # End the analysis with a comment of this type, such as
-    # `actionable!("ruby.leap.std_lib")`. A param that is a node gives its
-    # code:
+    # Add a comment of this type, such as `actionable!("ruby.leap.std_lib")`.
+    # An essential comment also ends the analysis. A param that is a node
+    # gives its code:
     # name_variable: <the node of `name`>  ->  name_variable: "name"
     TYPES.each do |type|
       define_method(:"#{type}!") do |key, **params|
         comment = { comment: key, params: params.transform_values { |value| value.is_a?(Node) ? text_of(value) : value }, type: }
         comment.delete(:params) if params.empty?
-        throw :finished, [comment]
+        comments << comment
+        throw :finished if type == "essential"
       end
     end
 
-    # End the analysis with no comment, for a solution that needs none.
-    def approve! = throw(:finished, [])
-
-    # End the analysis with no comment, for a mentor to look at the
-    # solution.
-    def refer_to_mentor! = throw(:finished, [])
+    # End the analysis with the comments it has so far.
+    def stop! = throw(:finished)
 
     ### Questions ###
 

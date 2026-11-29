@@ -2,12 +2,8 @@
 # The tests call Year.leap? with a year.
 module Rosetta::Languages::Ruby::Analysis
   class Leap < ExerciseAnalysis
-    TARGET_MODULE = "Year".freeze
-    TARGET_METHOD = "leap?".freeze
-
     def call
       check_for_standard_library!
-      refer_to_mentor!
     end
 
     private
@@ -21,6 +17,11 @@ module Rosetta::Languages::Ruby::Analysis
 
     ### Questions ###
 
-    def uses_standard_library? = contains?(body, "Date.leap?({{...}})", "Date.gregorian_leap?({{...}})", "Date.julian_leap?({{...}})")
+    memoize
+    def leap_method = find_singleton_method("Year", "leap?")
+
+    def uses_standard_library?
+      contains?(body(leap_method), "Date.leap?({{...}})", "Date.gregorian_leap?({{...}})", "Date.julian_leap?({{...}})")
+    end
   end
 end

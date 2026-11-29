@@ -22,7 +22,8 @@ class RubyTwoFerAnalysisTest < Minitest::Test
   end
 
   def test_the_parameter
-    assert_equal [["ruby.two-fer.splat_args", { name_variable: "args" }]], analyse("def self.two_fer(*args)\n  args\nend")
+    assert_equal [["ruby.two-fer.splat_args", { name_variable: "args" }], "ruby.two-fer.missing_default_param"],
+      analyse("def self.two_fer(*args)\n  args\nend")
     assert_equal ["ruby.two-fer.missing_default_param"], analyse("def self.two_fer(name)\n  name\nend")
     assert_equal ["ruby.two-fer.missing_default_param"], analyse("def self.two_fer(name = \"you\", other = 1)\n  name\nend")
     assert_equal ["ruby.two-fer.missing_default_param"], analyse("def self.two_fer(*args, name)\n  name\nend")
@@ -42,14 +43,15 @@ class RubyTwoFerAnalysisTest < Minitest::Test
   end
 
   def test_an_explicit_return
-    assert_equal ["ruby.general.explicit_return"],
+    assert_equal ["ruby.general.explicit_return", ["ruby.two-fer.string_interpolation", { name_variable: "name" }]],
       analyse("def self.two_fer(name = \"you\")\n  return \"One for \#{name}, one for me.\"\nend")
   end
 
-  def test_indentation_replaces_the_comment
-    assert_equal ["ruby.general.incorrect_indentation"],
+  def test_bad_indentation_adds_a_comment
+    interpolation = ["ruby.two-fer.string_interpolation", { name_variable: "name" }]
+    assert_equal ["ruby.general.incorrect_indentation", interpolation],
       comments("two-fer", "class TwoFer\n   def self.two_fer(name = \"you\")\n     \"One for \#{name}, one for me.\"\n   end\nend\n")
-    assert_equal ["ruby.general.incorrect_indentation"],
+    assert_equal ["ruby.general.incorrect_indentation", interpolation],
       comments("two-fer", "class TwoFer\n\tdef self.two_fer(name = \"you\")\n\t\t\"One for \#{name}, one for me.\"\n\tend\nend\n")
   end
 
@@ -66,15 +68,18 @@ class RubyTwoFerAnalysisTest < Minitest::Test
     assert_equal ["ruby.two-fer.incorrect_default_param"], analyse(source)
   end
 
-  def test_other_conditionals_are_left_to_a_mentor
-    assert_empty analyse("def self.two_fer(name = nil)\n  x = 1 if a\n  y = 2 if b\n  name\nend")
-    assert_empty analyse("def self.two_fer(name = nil)\n  name ||= \"you\" if a\n  name\nend")
+  def test_other_conditionals_get_an_essential_comment
+    assert_equal ["ruby.two-fer.unexpected_conditional"],
+      analyse("def self.two_fer(name = nil)\n  x = 1 if a\n  y = 2 if b\n  name\nend")
+    assert_equal ["ruby.two-fer.unexpected_conditional"],
+      analyse("def self.two_fer(name = nil)\n  name ||= \"you\" if a\n  name\nend")
   end
 
   def test_reassigning_the_parameter
     assert_equal ["ruby.two-fer.reassigning_param"],
       analyse("def self.two_fer(name = nil)\n  name ||= \"you\"\n  \"One for \#{name}, one for me.\"\nend")
-    assert_empty analyse("def self.two_fer(name = nil)\n  name ||= \"you\"\n  other ||= 1\n  name\nend")
+    assert_equal ["ruby.two-fer.unexpected_reassignment"],
+      analyse("def self.two_fer(name = nil)\n  name ||= \"you\"\n  other ||= 1\n  name\nend")
   end
 
   private

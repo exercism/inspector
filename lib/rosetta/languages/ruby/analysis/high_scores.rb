@@ -10,8 +10,8 @@ module Rosetta::Languages::Ruby::Analysis
 
     def call
       check_structure!
+      check_indentation!
       check_reader!
-      refer_to_mentor!
     end
 
     private
@@ -20,13 +20,12 @@ module Rosetta::Languages::Ruby::Analysis
     # Leave anything but the five methods and a reader for the scores to a
     # mentor.
     def check_structure!
-      refer_to_mentor! unless target_class && defines_the_methods?
+      stop! unless target_class && defines_the_methods?
     end
 
     # Suggest `attr_reader` in place of a method that returns the scores.
     def check_reader!
-      approve_if_indented! if uses_attr_reader?
-      approve_if_indented!(:actionable, "ruby.high-scores.attr_reader") if writes_the_reader_by_hand?
+      actionable!("ruby.high-scores.attr_reader") if writes_the_reader_by_hand?
     end
 
     ### Questions ###
@@ -37,7 +36,6 @@ module Rosetta::Languages::Ruby::Analysis
     def target_class = find(tree, "class HighScores; {{_}}; {{_}}; {{_}}; {{_}}; {{_}}; {{_}}; end")
 
     def defines_the_methods? = METHODS.all? { |method| contains?(target_class, method) }
-    def uses_attr_reader? = contains?(target_class, "attr_reader :scores")
     def writes_the_reader_by_hand? = contains?(target_class, "def scores; @scores; end")
   end
 end

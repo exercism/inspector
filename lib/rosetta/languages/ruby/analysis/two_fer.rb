@@ -2,81 +2,106 @@
 # The tests call TwoFer.two_fer with a name and without one.
 module Rosetta::Languages::Ruby::Analysis
   class TwoFer < ExerciseAnalysis
-    TARGET_MODULE = "TwoFer".freeze
-    TARGET_METHOD = "two_fer".freeze
-
+    # Each check can end the analysis with an essential comment, so a check
+    # only runs if the checks before it let the solution through.
     def call
       check_structure!
       check_method_signature!
+      check_for_explicit_return!(twofer_method)
+      check_indentation!
       check_for_single_statement_solution!
       check_for_conditional_on_default_argument!
       check_for_reassigned_parameter!
-      refer_to_mentor!
     end
 
     private
     ### Checks ###
 
+    # Check first that nothing in the structure will stop the solution
+    # passing the tests.
     def check_structure!
-      essential!("ruby.general.no_target_module") unless target_module
-      essential!("ruby.general.no_target_method") unless target_method
+      essential!("ruby.general.no_target_module") unless has_module?("TwoFer")
+      essential!("ruby.general.no_target_method") unless twofer_method
     end
 
-    # Ask for one parameter with a default value.
+    # Ask for one parameter with a default value, which the tests need.
     def check_method_signature!
       actionable!("ruby.two-fer.splat_args", name_variable: splat_parameter) if splat_parameter
       essential!("ruby.two-fer.missing_default_param") unless default_parameter
     end
 
-    # Suggest other ways to build the string, for a method that builds it
-    # in one statement, with "you" as the default.
+    # One solution needs no comment, other than to show the student other
+    # ways to build the string:
+    #
+    #   def self.two_fer(name = "you")
+    #     "One for #{name}, one for me."
+    #   end
+    #
+    # Many solutions are just as correct, but build the string with `+`,
+    # `format` or `%`. They get a comment that introduces interpolation, in
+    # case the student hasn't met it.
     def check_for_single_statement_solution!
       return unless default_is_you?
 
-      approve_if_implicit_return!(:informative, "ruby.two-fer.string_interpolation", name_variable:) if uses_string_interpolation?
-      approve_if_implicit_return!(:actionable, "ruby.two-fer.string_concatenation", name_variable:) if uses_string_concatenation?
-      approve_if_implicit_return!(:informative, "ruby.two-fer.kernel_format", name_variable:) if uses_kernel_format?
-      approve_if_implicit_return!(:informative, "ruby.two-fer.string_format", name_variable:) if uses_string_format?
+      informative!("ruby.two-fer.string_interpolation", name_variable:) if uses_string_interpolation?
+      actionable!("ruby.two-fer.string_concatenation", name_variable:) if uses_string_concatenation?
+      informative!("ruby.two-fer.kernel_format", name_variable:) if uses_kernel_format?
+      informative!("ruby.two-fer.string_format", name_variable:) if uses_string_format?
     end
 
-    # Suggest "you" as the default, in place of a conditional that puts it
-    # in. Leave a method with several conditionals, or any other
-    # conditional, to a mentor.
+    # The most common mistake in two-fer is a conditional that checks
+    # whether a name was passed in, such as `if name.nil?`, in place of a
+    # default value. If the conditional tests the parameter, we can always
+    # suggest "you" as the default. Any other conditional needs a mentor.
     def check_for_conditional_on_default_argument!
-      return unless conditionals.positive?
-
-      refer_to_mentor! if conditionals > 1
-      actionable!("ruby.two-fer.incorrect_default_param") if conditional_on_parameter?
-      refer_to_mentor!
+      if conditionals == 1 && conditional_on_parameter?
+        actionable!("ruby.two-fer.incorrect_default_param")
+      elsif conditionals.positive?
+        essential!("ruby.two-fer.unexpected_conditional")
+      end
     end
 
-    # Suggest the default value, in place of `name ||= "you"`. Leave a
-    # method with any other `||=` to a mentor.
+    # Some students give the parameter its value in the body, such as
+    # `name ||= "you"`, in place of a default value.
     def check_for_reassigned_parameter!
-      return unless reassignments.positive?
-
-      refer_to_mentor! if reassignments > 1
-      actionable!("ruby.two-fer.reassigning_param") if reassigns_parameter_to_you?
-      refer_to_mentor!
+      if reassignments == 1 && reassigns_parameter_to_you?
+        actionable!("ruby.two-fer.reassigning_param")
+      elsif reassignments.positive?
+        essential!("ruby.two-fer.unexpected_reassignment")
+      end
     end
 
     ### Questions ###
 
-    def splat_parameter = parameters("*{{name}}")&.fetch("name")
-    def default_parameter = parameters("{{name}} = {{default}}")
-    def default_is_you? = !parameters('{{name}} = "you"').nil?
+    memoize
+    def twofer_method = find_singleton_method("TwoFer", "two_fer")
+
+    def splat_parameter = parameters(twofer_method, "*{{name}}")&.fetch("name")
+    def default_parameter = parameters(twofer_method, "{{name}} = {{default}}")
+    def default_is_you? = !parameters(twofer_method, '{{name}} = "you"').nil?
     def name_variable = default_parameter.fetch("name")
 
-    def uses_string_interpolation? = returns?('"One for #{{{name}}}, one for me."', bindings: default_parameter)
-    def uses_string_concatenation? = returns?('{{_}} + "{{_}}"')
-    def uses_kernel_format? = returns?('format("{{_}}", {{name}})', bindings: default_parameter)
-    def uses_string_format? = returns?('"{{_}}" % {{name}}', bindings: default_parameter)
+    # "One for #{name}, one for me."
+    def uses_string_interpolation? = returns?(twofer_method, '"One for #{{{name}}}, one for me."', bindings: default_parameter)
+
+    # "One for " + name + ", one for me."
+    def uses_string_concatenation? = returns?(twofer_method, '{{_}} + "{{_}}"')
+
+    # format("One for %s, one for me.", name)
+    def uses_kernel_format? = returns?(twofer_method, 'format("{{_}}", {{name}})', bindings: default_parameter)
+
+    # "One for %s, one for me." % name
+    def uses_string_format? = returns?(twofer_method, '"{{_}}" % {{name}}', bindings: default_parameter)
 
     # An `elsif` counts as part of its `if`.
-    def conditionals = count(body, "if {{_}}; {{...}}; else; {{...}}; end")
+    def conditionals = count(body(twofer_method), "if {{_}}; {{...}}; else; {{...}}; end")
 
+    # if name
+    # if !name
+    # if name.nil?
+    # if name == nil, or nil == name
     def conditional_on_parameter?
-      contains?(body,
+      contains?(body(twofer_method),
                 "if {{name}}; {{...}}; else; {{...}}; end",
                 "if !{{name}}; {{...}}; else; {{...}}; end",
                 "if {{name}}.{{_}}({{...}}); {{...}}; else; {{...}}; end",
@@ -87,7 +112,7 @@ module Rosetta::Languages::Ruby::Analysis
                 bindings: default_parameter)
     end
 
-    def reassignments = count(body, "{{_}} ||= {{_}}")
-    def reassigns_parameter_to_you? = contains?(body, '{{name}} ||= "you"', bindings: default_parameter)
+    def reassignments = count(body(twofer_method), "{{_}} ||= {{_}}")
+    def reassigns_parameter_to_you? = contains?(body(twofer_method), '{{name}} ||= "you"', bindings: default_parameter)
   end
 end

@@ -9,7 +9,6 @@ module ToyLanguage
       actionable!("toy.puts_name", name: parameter.fetch("name")) if puts_name?
       informative!("toy.several_ifs") if count(tree, "if {{_}}\n{{...}}\nend") > 1
       celebratory!("toy.x_or_y") if contains?(tree, "x = 1", "y = 1")
-      refer_to_mentor!
     end
 
     private
@@ -21,7 +20,8 @@ module ToyLanguage
   class FirstStatement < Rosetta::Engine::ExerciseAnalysis
     def call
       informative!("toy.first_is_z") if matches?(tree.children.first, "z = 1")
-      approve!
+      stop!
+      informative!("toy.after_stop")
     end
   end
 
@@ -31,8 +31,17 @@ module ToyLanguage
 end
 
 class ExerciseAnalysisTest < Minitest::Test
-  def test_a_comment_ends_the_analysis
+  def test_an_essential_comment_ends_the_analysis
     assert_equal [{ comment: "toy.no_greet", type: "essential" }], analyse("if a\nend\nif b\nend")
+  end
+
+  def test_other_comments_let_the_analysis_carry_on
+    assert_equal ["toy.puts_name", "toy.x_or_y"], keys("def greet(who)\n  puts who\nend\ny = 1")
+  end
+
+  def test_stop_ends_the_analysis_with_the_comments_so_far
+    comments = ToyLanguage::FirstStatement.(parse("z = 1"), "")
+    assert_equal(["toy.first_is_z"], comments.map { |comment| comment[:comment] })
   end
 
   def test_a_param_that_is_a_node_gives_its_code
@@ -58,7 +67,7 @@ class ExerciseAnalysisTest < Minitest::Test
     assert_empty ToyLanguage::FirstStatement.(parse("w = 2\nz = 1"), "")
   end
 
-  def test_referring_to_a_mentor_gives_no_comment
+  def test_a_solution_with_nothing_to_comment_on_gets_no_comment
     assert_empty analyse("def greet\nend")
   end
 

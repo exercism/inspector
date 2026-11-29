@@ -2,12 +2,8 @@
 # The tests call Acronym.abbreviate with a phrase.
 module Rosetta::Languages::Ruby::Analysis
   class Acronym < ExerciseAnalysis
-    TARGET_MODULE = "Acronym".freeze
-    TARGET_METHOD = "abbreviate".freeze
-
     def call
       check_for_block_that_only_calls_chr!
-      refer_to_mentor!
     end
 
     private
@@ -20,10 +16,15 @@ module Rosetta::Languages::Ruby::Analysis
 
     ### Questions ###
 
-    def phrase = parameters("{{phrase}}")
+    memoize
+    def abbreviate_method = find_singleton_method("Acronym", "abbreviate")
+
+    def phrase = parameters(abbreviate_method, "{{phrase}}")
 
     def maps_with_a_block_that_only_calls_chr?
-      phrase && body_is?('{{phrase}}.tr("-", " ").split({{...}}).map { |{{word}}| {{word}}.chr }.join.upcase', bindings: phrase)
+      phrase && body_is?(abbreviate_method,
+                         '{{phrase}}.tr("-", " ").split({{...}}).map { |{{word}}| {{word}}.chr }.join.upcase',
+                         bindings: phrase)
     end
   end
 end
