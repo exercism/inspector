@@ -284,7 +284,8 @@ module Rosetta::Languages::Elixir::Analysis
     end
 
     def check_for_boilerplate_comment!
-      actionable!("elixir.solution.boilerplate_comment") if code_comments.any? { |comment| comment.match?(/\A#\s*Please (implement|define) /i) }
+      boilerplate = code_comments.any? { |comment| comment.match?(/\A#\s*Please (implement|define) /i) }
+      actionable!("elixir.solution.boilerplate_comment") if boilerplate
     end
 
     def check_for_todo_comment!
