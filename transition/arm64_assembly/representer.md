@@ -1,28 +1,24 @@
-Rosetta replaces Basic, the token-based representation that ARM64 assembly used before, because ARM64 assembly had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original ARM64 Assembly representer
 
-- The labels, constants, register aliases and macros chosen by the student make no difference.
-- Line breaks and the `;` between statements make no difference.
-- The case of instructions and registers makes no difference.
-- An immediate's `#` and the different ways to define a constant make no difference.
+ARM64 Assembly had no representer of its own, so it used Basic, the token-based representation.
+These are the ARM64 Assembly-specific changes from Basic:
 
-## Solutions that now share a representation
+- **The names defined by the solution no longer matter.** These are labels, numbered local labels such as `1:` with their references such as `1b` and `2f`, constants defined with `.equ`, `.set`, `.eqv`, `.equiv` or `=`, register aliases defined with `.req`, macros and their parameters. Registers and instructions keep their names. For example, `cbz x0, done` with the label `done:`, and `cbz x0, finish` with the label `finish:`, used to get different representations, and now share one. So do `1:` with `b.ne 1b`, and `2:` with `b.ne 2b`.
+- **A `;` between two statements on one line and a line break are the same.** For example, `mov x0, #1; mov x1, #2` and the two statements on two lines now share a representation.
+- **The case of mnemonics, registers, shifts, extends, arrangements and conditions no longer matters.** For example, `MOV X0, X1, LSL #2` and `mov x0, x1, lsl #2` now share a representation.
+- **An immediate's `#` no longer matters.** For example, `mov x0, #1` and `mov x0, 1` now share a representation.
+- **The different ways to define a constant are the same.** `.set`, `.equ` and `=` give one representation for the same constant, and `.global` and `.globl` are the same directive. For example, `.set SIZE, 8` and `.equ SIZE, 8` now share a representation.
+- **A number that starts with `0` is octal**, as the assembler reads it. For example, `mov x0, 010` and `mov x0, 8` now share a representation.
+- **A character without its closing quote and the character written in full are the same.** For example, `mov x0, 'a` and `mov x0, 'a'` now share a representation. A character stays apart from its code, so `mov x0, 'A'` and `mov x0, 65` still get different representations.
 
-- The names defined by the solution make no difference. These are labels, numbered local labels such as `1:` with their references such as `1b` and `2f`, constants defined with `.equ`, `.set`, `.eqv`, `.equiv` or `=`, register aliases defined with `.req`, macros and their parameters. Registers and instructions keep their names.
-  `cbz x0, done` with the label `done:`, and `cbz x0, finish` with the label `finish:`, were two representations. Now they're one.
-  `1:` with `b.ne 1b`, and `2:` with `b.ne 2b`, were two representations. Now they're one.
-- A `;` between two statements on one line shares a representation with a line break.
-  `mov x0, #1; mov x1, #2` and the two statements on two lines were two representations. Now they're one.
-- The case of mnemonics, registers, shifts, extends, arrangements and conditions makes no difference.
-  `MOV X0, X1, LSL #2` and `mov x0, x1, lsl #2` were two representations. Now they're one.
-- An immediate with a `#` shares a representation with the same immediate without it.
-  `mov x0, #1` and `mov x0, 1` were two representations. Now they're one.
-- `.set`, `.equ` and `=` give one representation for the same constant, and `.global` and `.globl` are the same directive.
-  `.set SIZE, 8` and `.equ SIZE, 8` were two representations. Now they're one.
-- A number that starts with `0` is octal, as the assembler reads it.
-  `mov x0, 010` and `mov x0, 8` were two representations. Now they're one.
-- A character without its closing quote shares a representation with the character written in full. A character stays apart from its code.
-  `mov x0, 'a` and `mov x0, 'a'` were two representations. Now they're one. `mov x0, 'A'` and `mov x0, 65` are still two.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
