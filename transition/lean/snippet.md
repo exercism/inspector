@@ -15,7 +15,7 @@ These are the Lean-specific changes:
 
   end Leap
   ```
-- **The snippet keeps block comments.** It finds comments with Rouge's Lean lexer, which only knows `--` comments, so `/- -/` comments stay, and a `/-- -/` comment leaves a `/` behind. The original snippet extractor removed both kinds. For example, the snippet for this file used to start at `def leapYear`, and now starts with a line holding only `/`:
+- **The snippet keeps block comments.** It finds comments with Rouge's Lean lexer, which only knows `--` comments, so `/- -/` comments stay, and a `/-- -/` comment leaves a `/` behind. The original snippet extractor removed both kinds. The snippet works on lines so that it can skip the `end` lines at the bottom of the file, and on lines it can only find the comments known to Rouge. For example, the snippet for this file used to start at `def leapYear`, and now starts with a line holding only `/`:
   ```lean
   /-- Is it a leap year? -/
   def leapYear (year : Nat) : Bool := year % 4 == 0

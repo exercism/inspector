@@ -3,13 +3,13 @@
 Lean had no representer of its own, so the track used Basic, which splits the code into tokens and renames nothing.
 These are the Lean-specific changes:
 
-- **Line breaks and indentation no longer matter.** Basic kept each line and the depth of its indentation. For example, `def f (x : Nat) : Nat :=` with `x + 1` on the next line used to get a different representation from `def f (x : Nat) : Nat := x + 1`, and now they share one.
-- **Unicode and ASCII spellings are the same.** For example, `def f := λ x ↦ x` and `def f := fun x => x` used to get different representations, and now share one.
-- **`;` and a new line are the same.** For example, a `do` block with `a; b` on one line now shares a representation with the same block with `a` and `b` on separate lines.
+- **Line breaks and indentation no longer matter.** Basic kept each line and the depth of its indentation. For example, `def f (x : Nat) : Nat :=` with `x + 1` on the next line used to get a different representation from `def f (x : Nat) : Nat := x + 1`, and now they share one. Lean's parser reads both as the same definition.
+- **Unicode and ASCII spellings are the same.** For example, `def f := λ x ↦ x` and `def f := fun x => x` used to get different representations, and now share one. Lean reads them as the same symbols.
+- **`;` and a new line are the same.** For example, a `do` block with `a; b` on one line now shares a representation with the same block with `a` and `b` on separate lines. Lean's parser reads both as the same block.
 - **The `end` lines at the end of the file make no difference**, because Lean closes every namespace and section there. For example, `namespace Leap`, `def f := 1` and `end Leap` now share a representation with the same file without `end Leap`.
-- **The spaces inside a tactic proof or a syntax quotation now count.** We keep the text of each tactic, such as `simp [helper]`, and each quotation, such as `` `(x + 1) ``, as it is written, so a name defined by the solution also keeps its spelling there. Basic split them into tokens. For example, `by simp [helper]` and `by simp [ helper ]` used to share a representation, and now they're different.
+- **The spaces inside a tactic proof or a syntax quotation now count.** We keep the text of each tactic, such as `simp [helper]`, and each quotation, such as `` `(x + 1) ``, as it is written, so a name defined by the solution also keeps its spelling there. Basic split them into tokens. For example, `by simp [helper]` and `by simp [ helper ]` used to share a representation, and now they're different. The grammar reads each tactic as one token, so Rosetta can't look inside it, and [suggestions.md](./suggestions.md) proposes parsing tactics.
 - **Each part of a dotted name is renamed on its own.** For example, in `xs.length`, `xs` gets a placeholder if the solution defines it, and `length` keeps its name.
-- **A library method implemented in an instance is renamed everywhere.** For example, if a solution implements `toString` in an instance of `ToString`, every `toString` in the solution gets a placeholder.
+- **A library method implemented in an instance is renamed everywhere.** For example, if a solution implements `toString` in an instance of `ToString`, every `toString` in the solution gets a placeholder. Rosetta renames every name the solution defines, wherever it appears.
 - **In a pattern, a name is a variable unless it's a constructor.** A name counts as a constructor if it is the function of an application, such as `some` in `some x`, a dotted name, or one of `none`, `true` and `false`. For example, in `| some x => x`, `x` gets a placeholder and `some` keeps its name.
 
 ## Global changes
