@@ -1,27 +1,22 @@
-Rosetta replaces Basic for Haskell, because Haskell had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Haskell representer
 
-- Line breaks and indentation make no difference, and nor do explicit braces and semicolons.
-- The Unicode symbols, such as `∷` and `→`, give the same representation as their ASCII spellings.
-- A `package.yaml` submitted with the solution makes no difference.
-- The module's export list now makes a difference.
-- Number spellings with the same value, and a string's common escapes, make no difference.
+Haskell had no representer of its own, so the track used Basic. These are the Haskell-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `f x =` with `x` on the next line and `f x = x` used to get different representations, and now share one.
+- **Explicit braces and semicolons are the same as layout.** For example, `case x of { 0 -> 1; _ -> 2 }` and the same two cases on separate lines now share a representation.
+- **The Unicode symbols, such as `∷` and `→`, are the same as their ASCII spellings.** For example, `f ∷ Int → Int` and `f :: Int -> Int` now share a representation.
+- **A `package.yaml` submitted with the solution makes no difference**, because Rosetta reads only `.hs` files. For example, a solution with `package.yaml` and the same `src/Leap.hs` without it now share a representation.
+- **The module's export list now makes a difference.** Basic dropped the export list from a `module` line written on one line. For example, `module Leap (isLeapYear) where` and `module Leap where` used to share a representation, and now get different ones.
+- **Number spellings with the same value, and a string's common escapes, make no difference.** The list below gives each one.
 
-- Line breaks and indentation make no difference. Basic kept each line and the width of its indentation.
-  `f x =` with `x` on the next line and `f x = x` were two representations. Now they're one.
-- Explicit braces and semicolons share a representation with layout.
-  `case x of { 0 -> 1; _ -> 2 }` and the same two cases on separate lines were two representations. Now they're one.
-- The Unicode symbols share a representation with their ASCII spellings.
-  `f ∷ Int → Int` and `f :: Int -> Int` were two representations. Now they're one.
-- A `package.yaml` submitted with the solution makes no difference, because Rosetta reads only `.hs` files.
-  A solution with `package.yaml` and the same `src/Leap.hs` without it were two representations. Now they're one.
+## Global changes
 
-## Solutions that no longer share a representation
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- The module's export list makes a difference. Basic dropped the export list from a `module` line written on one line.
-  `module Leap (isLeapYear) where` and `module Leap where` were one representation. Now they're two.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
