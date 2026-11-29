@@ -1,12 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for ARM64 assembly.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for ARM64 Assembly
 
-- The snippet leaves out every comment.
+These are the ARM64 Assembly-specific changes:
 
-## What the snippet leaves out
-
-- The snippet leaves out every `//` and `/* */` comment, and every `#` comment at the start of a statement. Snippet-extractor had no rules for ARM64 assembly, so it showed the first 15 lines unchanged.
-  For this file, the snippet started at `// Leap years.` and kept `// the answer`. Now it starts at `.text`, and the `mov` line ends at `#1`:
+- **The snippet leaves out every `//` and `/* */` comment, and every `#` comment at the start of a statement.** The original snippet extractor had no rules for ARM64 Assembly, so it showed the first 15 lines unchanged. For example, the snippet for this file used to start at `// Leap years.` and keep `// the answer`. Now it starts at `.text`, and the `mov` line ends at `#1`:
   ```asm
   // Leap years.
   .text
@@ -16,3 +12,10 @@ Rosetta replaces `exercism/snippet-extractor` for ARM64 assembly.
       mov x0, #1  // the answer
       ret
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

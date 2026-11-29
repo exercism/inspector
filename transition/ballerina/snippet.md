@@ -1,8 +1,11 @@
-Rosetta replaces `exercism/snippet-extractor` for Ballerina.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Ballerina
 
-- The snippet leaves out the comments after the first line of code.
+Ballerina has no changes of its own.
+The original snippet extractor only left out the comments above the first line of code, so the first global change below applies to it. For example, `return 1; // one` inside a function used to keep its comment, and now shows as `return 1;`.
 
-Ballerina is one of the tracks where snippet-extractor only left out the comments above the first line of code, so the README's first difference applies to it.
-For example, `return 1; // one` inside a function kept its comment. Now the snippet shows `return 1;`.
-Ballerina's snippet has no other differences.
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

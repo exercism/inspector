@@ -1,21 +1,21 @@
-Rosetta replaces Basic, the token-based representation that Arturo used before, because Arturo had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Arturo representer
 
-- The names chosen by the student make no difference.
-- Line breaks and commas make no difference.
-- A string in braces shares a representation with the same string in quotes.
+Arturo had no representer of its own, so it used Basic, the token-based representation.
+These are the Arturo-specific changes from Basic:
 
-## Solutions that now share a representation
+- **The names defined by the solution no longer matter.** These are labels such as `total: 0`, the names in `[a b]: ...`, the parameters of functions and methods, literal words such as `'x`, the names given to items by an iterator such as `loop` or `map`, and the type after `define`. For example, `total: year + 1` and `sum: year + 1`, each followed by the name, used to get different representations, and now share one. So do `map xs [x] -> x * 2` and `map xs [item] -> item * 2`.
+- **Line breaks no longer matter.** For example, `x: 1` and `y: 2` on two lines, and `x: 1 y: 2` on one line, now share a representation.
+- **Commas no longer matter**, because Arturo's parser skips them. For example, `x: [1, 2, 3]` and `x: [1 2 3]` now share a representation.
+- **A string in braces on one line and the same string in quotes are the same.** For example, `x: {ab}` and `x: "ab"` now share a representation.
 
-- The names defined by the solution make no difference. These are labels such as `total: 0`, the names in `[a b]: ...`, the parameters of functions and methods, literal words such as `'x`, the names that an iterator such as `loop` or `map` gives its items, and the type after `define`.
-  `total: year + 1` and `sum: year + 1`, each followed by the name, were two representations. Now they're one.
-  `map xs [x] -> x * 2` and `map xs [item] -> item * 2` were two representations. Now they're one.
-- Line breaks make no difference.
-  `x: 1` and `y: 2` on two lines, and `x: 1 y: 2` on one line, were two representations. Now they're one.
-- Commas make no difference, because Arturo's parser skips them.
-  `x: [1, 2, 3]` and `x: [1 2 3]` were two representations. Now they're one.
-- A string in braces on one line shares a representation with the same string in quotes.
-  `x: {ab}` and `x: "ab"` were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

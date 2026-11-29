@@ -1,29 +1,39 @@
-Rosetta replaces `exercism/bash-analyzer` for Bash.
-[The README](../README.md#analyzer) lists the differences that apply to every language.
-Rosetta analyses reverse-string, which is the only exercise with a rule in the old analyzer. Both comments keep their keys and their type, `actionable`.
+# How Rosetta differs from the original Bash analyzer
 
-- Students no longer get ShellCheck's warnings as comments.
-- Only reverse-string solutions get comments. The old analyzer checked every exercise for ShellCheck warnings and the stub's boilerplate comment.
-- `bash.reverse-string.uses_rev` reads the code, so it now catches a `rev` on any branch, and misses a `rev` built at run time.
+Rosetta analyses one Bash exercise, reverse-string, which is the only exercise with a rule in the original analyzer.
+Its two comments keep their keys and their type, `actionable`.
 
-## Comments students no longer get
+## Every exercise
 
-- No comment passes on ShellCheck's warnings. Students can run ShellCheck themselves.
-  `echo $1 | rev` got `bash.shellcheck.generic` for ShellCheck's SC2086, which asks for quotes around `$1`. Now it gets only `bash.reverse-string.uses_rev`.
-- Only reverse-string gets `bash.general.boilerplate_comment`. The old analyzer checked every exercise for the stub's `# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***` line.
-  A two-fer solution that still has that line got `bash.general.boilerplate_comment`. Now it gets no comment.
+There are two comments that students no longer get:
 
-## Comments that fire differently
+- `bash.shellcheck.generic` is gone, because students can run ShellCheck themselves. For example, `echo $1 | rev` used to get it for ShellCheck's SC2086, which asks for quotes around `$1`. Now it gets only `bash.reverse-string.uses_rev`.
+- `bash.general.boilerplate_comment` now only fires on reverse-string. The original analyzer checked every exercise for the stub's `# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***` line. For example, a two-fer solution that still has that line used to get this comment, and now gets no comment.
 
-- `bash.reverse-string.uses_rev` reads the code and finds a `rev` command anywhere in it: in a pipe, with a herestring or inside `$(...)`. The old analyzer ran the script once with the input `input`, with a fake `rev` first on the `PATH`, so it only caught a `rev` that this run reached.
-  This solution got no comment, because `input` is shorter than 1,000 characters. Now it gets `bash.reverse-string.uses_rev`:
-  ```bash
-  if (( ${#1} > 1000 )); then
-    echo "$1" | rev
-  else
-    for (( i = ${#1} - 1; i >= 0; i-- )); do out+=${1:i:1}; done
-    echo "$out"
-  fi
-  ```
-- `bash.reverse-string.uses_rev` misses a `rev` whose name the script builds at run time. The old analyzer caught it, because it ran the script.
-  `cmd=rev; echo "$1" | $cmd` got `bash.reverse-string.uses_rev`. Now it gets no comment.
+## Reverse-string
+
+`bash.reverse-string.uses_rev` now reads the code, and finds a `rev` command anywhere in it: in a pipe, with a herestring or inside `$(...)`. The original analyzer ran the script once with the input `input`, with a fake `rev` first on the `PATH`, so it only caught a `rev` reached by that run.
+
+This means it now fires on more solutions. For example, this solution used to get no comment, because `input` is shorter than 1,000 characters, and now gets `bash.reverse-string.uses_rev`:
+
+```bash
+if (( ${#1} > 1000 )); then
+  echo "$1" | rev
+else
+  for (( i = ${#1} - 1; i >= 0; i-- )); do out+=${1:i:1}; done
+  echo "$out"
+fi
+```
+
+It also fires on fewer solutions, because it misses a `rev` if the script builds its name at run time. The original analyzer caught that, because it ran the script. For example, `cmd=rev; echo "$1" | $cmd` used to get `bash.reverse-string.uses_rev`, and now gets no comment.
+
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#analyzer) for full details):
+
+- Comments that only fire on failing code are removed.
+- Exemplar celebrations are removed. The website will do these for every track.
+- Linter output is no longer passed on.
+- A solution can get several comments. An essential comment ends the analysis.
+- Every comment has a type.
+- Only the main file is analysed, and a file that doesn't parse gets `parse_error`.

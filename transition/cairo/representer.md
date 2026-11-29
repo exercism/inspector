@@ -1,26 +1,23 @@
-Rosetta replaces Basic, the token-based representation that Cairo used before, because Cairo had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Cairo representer
 
-- The names chosen by the student make no difference, including the names of structs, their fields and enum variants.
-- Line breaks and indentation make no difference.
-- Trailing commas, empty statements and shorthand fields share a representation with their longer spellings.
-- `const fn` and `fn` share a representation.
+Cairo had no representer of its own, so it used Basic, the token-based representation.
+These are the Cairo-specific changes from Basic:
 
-## Solutions that now share a representation
+- **The names defined by the solution no longer matter.** These are its modules, types and their type parameters, traits, impls, functions, constants, fields, enum variants, local variables, parameters, and the variables bound by loops, `if let` and patterns. For example, `pub fn add(x: u32)` with `let total = x + 1; total`, and `pub fn plus(y: u32)` with `let sum = y + 1; sum`, used to get different representations, and now share one. So do `struct Point { x: u32 }` and `struct Pt { y: u32 }`.
+- **Line breaks and indentation no longer matter.** For example, `fn f() -> u32 { 1 }` on one line and the same function on three lines now share a representation.
+- **The brackets around the condition of an `if` no longer matter.** For example, `if (a > 1) { true } else { false }` and `if a > 1 { true } else { false }` now share a representation.
+- **A trailing comma after the last item and an empty statement no longer matter.** For example, `fn f(a: u32, b: u32,)` and `fn f(a: u32, b: u32)` now share a representation.
+- **A shorthand field and the field written in full are the same.** For example, `P { x }` and `P { x: x }` now share a representation.
+- **`const` before `fn` no longer matters.** For example, `pub const fn expected_minutes_in_oven() -> u32` and `pub fn expected_minutes_in_oven() -> u32`, with the same body, now share a representation.
 
-- The names defined by the solution make no difference. These are its modules, types and their type parameters, traits, impls, functions, constants, fields, enum variants, local variables, parameters, and the variables bound by loops, `if let` and patterns.
-  `pub fn add(x: u32)` with `let total = x + 1; total`, and `pub fn plus(y: u32)` with `let sum = y + 1; sum`, were two representations. Now they're one.
-  `struct Point { x: u32 }` and `struct Pt { y: u32 }` were two representations. Now they're one.
-- Line breaks and indentation make no difference.
-  `fn f() -> u32 { 1 }` on one line and the same function on three lines were two representations. Now they're one.
-- The brackets around the condition of an `if` make no difference.
-  `if (a > 1) { true } else { false }` and `if a > 1 { true } else { false }` were two representations. Now they're one.
-- A trailing comma after the last item and an empty statement make no difference.
-  `fn f(a: u32, b: u32,)` and `fn f(a: u32, b: u32)` were two representations. Now they're one.
-- A shorthand field shares a representation with the field written in full.
-  `P { x }` and `P { x: x }` were two representations. Now they're one.
-- `const` before `fn` makes no difference.
-  `pub const fn expected_minutes_in_oven() -> u32` and `pub fn expected_minutes_in_oven() -> u32`, with the same body, were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

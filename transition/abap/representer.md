@@ -1,29 +1,25 @@
-Rosetta replaces Basic, the token-based representation that ABAP used before, because ABAP had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original ABAP representer
 
-- The names chosen by the student make no difference.
-- The case of keywords and names makes no difference.
-- Line breaks and indentation make no difference.
-- Chained statements, comparison keywords and `EXPORTING` share a representation with their shorter spellings.
+ABAP had no representer of its own, so it used Basic, the token-based representation.
+These are the ABAP-specific changes from Basic:
 
-## Solutions that now share a representation
+- **The names defined by the solution no longer matter.** These are classes, interfaces, methods, events, forms, parameters, types, structure components, variables, constants, field symbols, inline declarations such as `DATA(x)`, and the names given by `FOR`, `INDEX INTO`, `INIT`, `LET` and group keys. For example, `DATA(total) = year + 1.` and `DATA(sum) = year + 1.` used to get different representations, and now share one.
+- **The case of names and keywords no longer matters.** ABAP ignores it, so Rosetta does too. Strings keep their case. For example, `IF year MOD 4 = 0.` and `if YEAR mod 4 = 0.` now share a representation.
+- **Line breaks and indentation no longer matter.** For example, `IF year MOD 4 = 0. result = abap_true. ENDIF.` on one line and the same statements on three lines now share a representation.
+- **A chained statement and its separate statements are the same.** For example, `DATA: a TYPE i, b TYPE i.` and `DATA a TYPE i. DATA b TYPE i.` now share a representation.
+- **The comparison keywords and their symbols are the same.** `EQ`, `NE`, `LT`, `GT`, `LE` and `GE` share a representation with `=`, `<>`, `<`, `>`, `<=` and `>=`. For example, `xsdbool( year MOD 4 EQ 0 )` and `xsdbool( year MOD 4 = 0 )` now share a representation.
+- **`EXPORTING` no longer matters in a method call with only exported parameters.** For example, `check( EXPORTING year = year )` and `check( year = year )` now share a representation.
+- **The `!` before a parameter's name no longer matters.** For example, `IMPORTING !year TYPE i` and `IMPORTING year TYPE i` now share a representation.
+- **An escape in a string template and the character it stands for are the same.** For example, `|a\nb|` and the same template with a real line break now share a representation.
 
-- The names defined by the solution make no difference. These are classes, interfaces, methods, events, forms, parameters, types, structure components, variables, constants, field symbols, inline declarations such as `DATA(x)`, and the names given by `FOR`, `INDEX INTO`, `INIT`, `LET` and group keys.
-  `DATA(total) = year + 1.` and `DATA(sum) = year + 1.` were two representations. Now they're one.
-- ABAP ignores the case of names and keywords, so the case makes no difference. Strings keep their case.
-  `IF year MOD 4 = 0.` and `if YEAR mod 4 = 0.` were two representations. Now they're one.
-- Line breaks and indentation make no difference.
-  `IF year MOD 4 = 0. result = abap_true. ENDIF.` on one line and the same statements on three lines were two representations. Now they're one.
-- A chained statement shares a representation with its separate statements.
-  `DATA: a TYPE i, b TYPE i.` and `DATA a TYPE i. DATA b TYPE i.` were two representations. Now they're one.
-- `EQ`, `NE`, `LT`, `GT`, `LE` and `GE` share a representation with `=`, `<>`, `<`, `>`, `<=` and `>=`.
-  `xsdbool( year MOD 4 EQ 0 )` and `xsdbool( year MOD 4 = 0 )` were two representations. Now they're one.
-- `EXPORTING` in a method call with only exported parameters makes no difference.
-  `check( EXPORTING year = year )` and `check( year = year )` were two representations. Now they're one.
-- The `!` before a parameter's name makes no difference.
-  `IMPORTING !year TYPE i` and `IMPORTING year TYPE i` were two representations. Now they're one.
-- An escape in a string template shares a representation with the character it stands for.
-  `|a\nb|` and the same template with a real line break were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

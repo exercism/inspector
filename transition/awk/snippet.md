@@ -1,13 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for AWK.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for AWK
 
-- The snippet skips the `@include` and `@load` lines at the top of the file.
-- The snippet keeps a `#` inside a string.
+These are the AWK-specific changes:
 
-## What the snippet leaves out
-
-- The snippet skips the `@include` and `@load` lines at the top of the file, up to the first other statement. Snippet-extractor kept them.
-  For this file, the snippet started at `@load "ordchr"`. Now it starts at `BEGIN {`:
+- **The snippet skips the `@include` and `@load` lines at the top of the file**, up to the first other statement. The original snippet extractor kept them. For example, the snippet for this file used to start at `@load "ordchr"`, and now starts at `BEGIN {`:
   ```awk
   @load "ordchr"
 
@@ -15,8 +10,11 @@ Rosetta replaces `exercism/snippet-extractor` for AWK.
       shift = 13
   }
   ```
+- **The snippet keeps a `#` inside a string.** The original snippet extractor cut the line at the first `#`, wherever it was. For example, `print "#" $1 ", " $2` used to show as `print "`, and now shows in full.
 
-## What the snippet keeps
+## Global changes
 
-- The snippet keeps a `#` inside a string. Snippet-extractor cut the line at the first `#`, wherever it was.
-  `print "#" $1 ", " $2` showed as `print "`. Now it shows in full.
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.
