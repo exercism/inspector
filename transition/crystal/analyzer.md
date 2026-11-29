@@ -1,37 +1,65 @@
-Rosetta replaces `exercism/crystal-analyzer` for Crystal.
-[The README](../README.md#analyzer) lists the differences that apply to every language.
-Rosetta analyses the 16 exercises covered by the old analyzer, with the same comment keys, params and types.
+# How Rosetta differs from the original Crystal analyzer
 
-- Students no longer get Ameba's linter messages (`crystal.ameba.*`).
-- Several rules that the old analyzer gave to almost every solution now give their comment only when it applies, such as castle-dinner's `use_or` and chess-game's reuse comments.
-- Some rules match more spellings, such as `unless` in leap and `//` in sieve.
-- Some rules match less, such as gigasecond's `pow`, which needs `10 ** 9`.
+Rosetta analyses the 16 exercises covered by the original analyzer, with the same comment keys, params and types.
+Ten of them have changes of their own, listed below.
 
-## Comments students no longer get
+## Every exercise
 
-- No comment passes on Ameba's messages. The old analyzer ran Ameba on every solution and gave `crystal.ameba.error`, `crystal.ameba.warning` and `crystal.ameba.convention`.
-  A solution with an unused variable got `crystal.ameba.warning`. Now it gets no comment for it.
+Students no longer get Ameba's linter messages. The original analyzer ran Ameba on every solution and gave `crystal.ameba.error`, `crystal.ameba.warning` and `crystal.ameba.convention`. For example, a solution with an unused variable used to get `crystal.ameba.warning`, and now gets no comment for it.
 
-## Comments that fire differently
+## Castle-dinner
 
-- `crystal.general.reuse` is given if the method doesn't use the helper anywhere. The old analyzer looked for a call to the helper, so it always gave the comment for a constant, such as chess-game's `FILES` and `RANKS`, and for castle-dinner's `check_drink?`.
-  A chess-game `valid_square?` with `RANKS.includes?(rank) && FILES.includes?(file)` got two reuse comments, for `Chess::FILES` and `Chess::RANKS`. Now it gets none.
-- Castle-dinner's `use_or` and `uses_or` look for `||` in `replace_drink`. The old analyzer never found `||`, so it gave `use_or` to every solution.
-  `check_drink?(drink) || "Apple juice"` got `crystal.castle-dinner.use_or`. Now it gets `crystal.castle-dinner.uses_or`.
-- Darts' `uses_hypot` is given for a call to `Math.hypot`. The old analyzer gave it if a method was called on a variable named `hypot`. Darts' `hypot` is now also given for `Math.sqrt`, which its text names.
-  `d = Math.hypot(x, y)` got no comment. Now it gets `crystal.darts.uses_hypot`. `d = Math.sqrt(x * x + y * y)` got no comment. Now it gets `crystal.darts.hypot`.
-- Gigasecond's `pow` is given only for `10 ** 9` (or `10.0 ** 9`), because its text suggests writing the value as `1e9`. The old analyzer gave it for any `**`.
-  `(2 ** 3).seconds` got `crystal.gigasecond.pow`. Now it gets no comment.
-- Navigation-computer's `to_i` is given for any integer literal converted with `to_i`, `to_i64` or a similar method. The old analyzer only looked at the constants `NEPTUNE_DISTANCE`, `MARS_DISTANCE` and `ATMOSPHERE_DISTANCE`.
-  `123.to_i64` in a method got no comment. Now it gets `crystal.navigation-computer.to_i`.
-- Two-fer's `incorrect_default_param` is given if the parameter's default isn't `"you"`. The old analyzer also gave it to a solution with no default.
-  A solution that overloads `two_fer` with one method that takes no parameter and one that takes `name` got `crystal.two-fer.incorrect_default_param`. Now it gets no comment.
-- Crystal-hunter's `true_false` is also given for `!=`, and for a boolean on the left.
-  `true == touching_crystal` got no comment. Now it gets `crystal.crystal-hunter.true_false`.
-- Leap's `do_not_use_if_statement` is also given for `unless`.
-  `unless year % 4 != 0` got no comment. Now it gets `crystal.leap.do_not_use_if_statement`.
-- Sieve's `do_not_use_div_rem` is also given for `//`.
-  `n // d` got no comment. Now it gets `crystal.sieve.do_not_use_div_rem`.
-- Weighing-machine's `missing_method` is given if the class doesn't use `getter precision`, `setter metric` or `property weight`. The comment is essential, so the analysis ends with the first one missing. The old analyzer gave all of the missing ones, and accepted any call with an argument named after the property.
-  A class with `property weight` and hand-written `precision` and `metric=` methods got `missing_method` for `getter` and for `setter`. Now it gets it only for `getter`.
+The following comments have changed:
 
+- `crystal.castle-dinner.use_or` and `crystal.castle-dinner.uses_or` now look for `||` in `replace_drink`. The original analyzer never found `||`, so it gave `use_or` to every solution. For example, `check_drink?(drink) || "Apple juice"` used to get `crystal.castle-dinner.use_or`, and now gets `crystal.castle-dinner.uses_or`.
+- `crystal.general.reuse` now fires on fewer solutions. It fires if the method doesn't use `check_drink?` anywhere. The original analyzer looked for a call to the helper, and always gave the comment for `check_drink?`.
+
+## Chess-game
+
+`crystal.general.reuse` now fires on fewer solutions. It fires if the method doesn't use the helper anywhere. The original analyzer looked for a call to the helper, so it always gave the comment for a constant such as `FILES` or `RANKS`. For example, a `valid_square?` with `RANKS.includes?(rank) && FILES.includes?(file)` used to get two reuse comments, for `Chess::FILES` and `Chess::RANKS`, and now gets none.
+
+## Crystal-hunter
+
+`crystal.crystal-hunter.true_false` now fires on more solutions. It also fires for `!=`, and for a boolean on the left. For example, `true == touching_crystal` used to get no comment, and now gets this one.
+
+## Darts
+
+The following comments now fire on more solutions:
+
+- `crystal.darts.uses_hypot` now fires for a call to `Math.hypot`. The original analyzer gave it if a method was called on a variable named `hypot`. For example, `d = Math.hypot(x, y)` used to get no comment, and now gets this one.
+- `crystal.darts.hypot` now also fires for `Math.sqrt`, which its text names. For example, `d = Math.sqrt(x * x + y * y)` used to get no comment, and now gets this one.
+
+## Gigasecond
+
+`crystal.gigasecond.pow` now fires on fewer solutions. It only fires for `10 ** 9` (or `10.0 ** 9`), because its text suggests writing the value as `1e9`. The original analyzer gave it for any `**`. For example, `(2 ** 3).seconds` used to get this comment, and now gets no comment.
+
+## Leap
+
+`crystal.leap.do_not_use_if_statement` now fires on more solutions, because it also fires for `unless`. For example, `unless year % 4 != 0` used to get no comment, and now gets this one.
+
+## Navigation-computer
+
+`crystal.navigation-computer.to_i` now fires on more solutions. It fires for any integer literal converted with `to_i`, `to_i64` or a similar method. The original analyzer only looked at the constants `NEPTUNE_DISTANCE`, `MARS_DISTANCE` and `ATMOSPHERE_DISTANCE`. For example, `123.to_i64` in a method used to get no comment, and now gets this one.
+
+## Sieve
+
+`crystal.sieve.do_not_use_div_rem` now fires on more solutions, because it also fires for `//`. For example, `n // d` used to get no comment, and now gets this one.
+
+## Two-fer
+
+`crystal.two-fer.incorrect_default_param` now fires on fewer solutions. It fires if the parameter's default isn't `"you"`. The original analyzer also gave it to a solution with no default. For example, a solution that overloads `two_fer` with one method that takes no parameter and one that takes `name` used to get this comment, and now gets no comment.
+
+## Weighing-machine
+
+`crystal.weighing-machine.missing_method` now fires on fewer solutions. It fires if the class doesn't use `getter precision`, `setter metric` or `property weight`. The comment is essential, so the analysis ends with the first one missing. The original analyzer gave all of the missing ones, and accepted any call with an argument named after the property. For example, a class with `property weight` and hand-written `precision` and `metric=` methods used to get `missing_method` for `getter` and for `setter`, and now gets it only for `getter`.
+
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#analyzer) for full details):
+
+- Comments that only fire on failing code are removed.
+- Exemplar celebrations are removed. The website will do these for every track.
+- Linter output is no longer passed on.
+- A solution can get several comments. An essential comment ends the analysis.
+- Every comment has a type.
+- Only the main file is analysed, and a file that doesn't parse gets `parse_error`.

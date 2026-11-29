@@ -1,21 +1,20 @@
-Rosetta replaces `exercism/crystal-representer` for Crystal.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Crystal representer
 
-- The order of methods no longer depends on the names the student chose.
-- `getter :count` and `getter count` share a representation, and so do the `setter` and `property` forms.
-- The empty brackets of a call make no difference, so `g()` and `g` share a representation.
-- The members of an enum and the type variables of a generic type are renamed.
+These are the Crystal-specific changes:
 
-## Solutions that now share a representation
+- **The order of methods no longer depends on the names chosen by the student.** Rosetta and the original representer both sort the methods inside each class, module and struct, and at the top of the file. The original representer sorted them by their names before renaming them, so two solutions that named their methods differently could get different orders. Rosetta sorts them by their code, with the renamed names left out. For example, a class with `def first` returning 1 and `def second` returning 2, and a class with `def zeta` returning 1 and `def alpha` returning 2, used to get different representations, and now share one.
+- **An accessor's name written as a symbol and the name written as a call are the same**, for `getter`, `setter` and `property`. Crystal's parser reads these differently, and the macro gives them the same meaning. For example, `getter :count` and `getter count` now share a representation.
+- **The empty brackets of a call no longer matter.** For example, `g()` and `g` now share a representation.
+- **Rosetta renames the members of an enum, the type variables of a generic type and the type variables of `forall`.** The original representer kept their names. For example, `enum Color` with `Red` and `Green`, and `enum Colour` with `Rot` and `Gruen`, now share a representation. So do `class Box(T)` and `class Box(U)`.
 
-- Rosetta and the old representer both sort the methods inside each class, module and struct, and at the top of the file. The old representer sorted them by their names before renaming them, so two solutions that named their methods differently could get different orders. Rosetta sorts them by their code, with the renamed names left out.
-  A class with `def first` returning 1 and `def second` returning 2, and a class with `def zeta` returning 1 and `def alpha` returning 2, were two representations. Now they're one.
-- An accessor's name written as a symbol shares a representation with the name written as a call, for `getter`, `setter` and `property`. Crystal's parser reads these differently, and the macro gives them the same meaning.
-  `getter :count` and `getter count` were two representations. Now they're one.
-- The empty brackets of a call make no difference.
-  `g()` and `g` were two representations. Now they're one.
-- Rosetta renames the members of an enum, the type variables of a generic type and the type variables of `forall`. The old representer kept their names.
-  `enum Color` with `Red` and `Green`, and `enum Colour` with `Rot` and `Gruen`, were two representations. Now they're one. So were `class Box(T)` and `class Box(U)`.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
