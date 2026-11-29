@@ -1,34 +1,23 @@
-Rosetta replaces Basic for Julia, because Julia had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Julia representer
 
-- Line breaks and indentation make no difference.
-- `for i in xs`, `for i = xs` and `for i ∈ xs` share a representation.
-- `2x` and `2 * x` share a representation.
-- `include("file.jl")` makes no difference, and every Julia file the student submitted counts.
-- A docstring's text counts, down to a space on one of its blank lines.
+Julia had no representer of its own, so the track used Basic. These are the Julia-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `f(x) =` with `x` on the next line and `f(x) = x` used to get different representations, and now share one.
+- **`for i in xs`, `for i = xs` and `for i ∈ xs` are the same.** For example, `for i = 1:3` and `for i in 1:3`, with the same body, now share a representation, and `for i ∈ 1:3` joins them.
+- **A number written before a name is the same as the multiplication.** For example, `y = 2x` and `y = 2 * x` now share a representation.
+- **`include("file.jl")` makes no difference**, as an import doesn't. Basic dropped only the lines that start with `using` or `import`. For example, `include("helper.jl")` followed by `f(x) = x` and `f(x) = x` on its own now share a representation.
+- **Every Julia file the student submits counts.** Basic only read the files listed in `files.solution` in the exercise's `.meta/config.json`. For example, two cater-waiter solutions with the same `cater-waiter.jl`, one of which also submitted the exercise's `sets_categories_data.jl`, used to share a representation, and now get different ones.
+- **A docstring's text counts, down to a space on one of its blank lines**, because a docstring is a string. For example, two nucleotide-count solutions with the same code, one of which has a space on a blank line of its docstring, used to share a representation, and now get different ones.
+- **A function that the solution adds a method to after `import Base: show` counts as defined by the solution**, so it gets a placeholder. A method added with `Base.isless(a, b) = ...` keeps its name. For example, in `import Base: show` and `show(io::IO, c::Clock) = print(io, c.h)`, `show` gets a placeholder.
 
-- Line breaks and indentation make no difference. Basic kept each line and the width of its indentation.
-  `f(x) =` with `x` on the next line and `f(x) = x` were two representations. Now they're one.
-- The three ways to write a loop binding share a representation.
-  `for i = 1:3` and `for i in 1:3`, with the same body, were two representations. Now they're one, and `for i ∈ 1:3` joins them.
-- A number written before a name shares a representation with the multiplication.
-  `y = 2x` and `y = 2 * x` were two representations. Now they're one.
-- `include("file.jl")` makes no difference, as an import doesn't. Basic dropped only the lines that start with `using` or `import`.
-  `include("helper.jl")` followed by `f(x) = x` and `f(x) = x` on its own were two representations. Now they're one.
+## Global changes
 
-## Solutions that no longer share a representation
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Rosetta reads every Julia file that the student submitted. The old representation only read the files listed in `files.solution` in the exercise's `.meta/config.json`.
-  Two cater-waiter solutions with the same `cater-waiter.jl`, one of which also submitted the exercise's `sets_categories_data.jl`, were one representation. Now they're two.
-- A docstring is a string, so its text counts, including the spaces on its blank lines.
-  Two nucleotide-count solutions with the same code, one of which has a space on a blank line of its docstring, were one representation. Now they're two.
-
-## Other changes
-
-- A function that the solution adds a method to after `import Base: show` counts as defined by the solution, so it gets a placeholder. A method added with `Base.isless(a, b) = ...` keeps its name.
-  In `import Base: show` and `show(io::IO, c::Clock) = print(io, c.h)`, `show` gets a placeholder.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
