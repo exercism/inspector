@@ -32,7 +32,33 @@ Kotlin's parser reads each of these pairs as the same program, so Rosetta gives 
 
 ## Analysis
 
-This service doesn't make Kotlin analyses yet, and Kotlin has no old analyzer to compare with.
+The analysis replaces the old Kotlin analyzer (`exercism/kotlin-analyzer`), for two-fer.
+It gives the old comment keys.
+Every comment is actionable, because the old analyzer gave no types.
+The analysis gives no status, and each rule gives its comment on its own. The old analyzer ran its rules in a chain and stopped at the first one that fired, so it gave at most one comment.
+
+These rules are ported as they were:
+
+- `kotlin.two_fer.too_many_function`: the solution defines more than one `twofer`.
+- `kotlin.two_fer.use_nullable_type`: the parameter's type can be null.
+- `kotlin.two_fer.no_string_template`: a `twofer` uses `+` or calls `format`.
+- `kotlin.two_fer.no_need_return`: a `twofer` has a `return`. The track's example solution uses a block body with a `return`, so it gets this comment.
+
+These rules are ported with a change:
+
+- `kotlin.two_fer.wrong_param`: the comment comes if the one `twofer` has more than one parameter. The old analyzer also gave it for no parameters, which can't pass the tests.
+- `kotlin.two_fer.wrong_default_value`: the comment comes if the default is anything other than the string "you". The old analyzer only compared the first part of a string template, so it accepted a default such as `"you$x"`, and gave `no_default_value` for a default that isn't a string.
+- `kotlin.two_fer.use_condition`: a `when` counts too. The old analyzer only counted `if`.
+- `kotlin.two_fer.use_loop`: a `do while` counts too.
+
+These rules are left out:
+
+- `kotlin.general.no_func` and `kotlin.two_fer.no_default_value` only fire on code that fails its tests. With an overload in place of a default, the old analyzer gave `too_many_function`.
+- `kotlin.two_fer.no_inferrence_type` asks for no return type, but the track's stub and example solution both declare `: String`, so every student who keeps the stub's signature would get it.
+- The old analyzer referred every other solution to a mentor with an empty comment, unless it matched the one optimal solution exactly.
+- `kotlin.two_fer.wrong_default_type` was declared, but the old analyzer never gave it.
+
+Website-copy has no text for any Kotlin comment, so the keys have no `.md` files yet.
 
 ## Snippet
 

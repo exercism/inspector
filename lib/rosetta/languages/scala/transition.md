@@ -37,7 +37,35 @@ Scala's parser reads each of these pairs as the same program, so Rosetta gives t
 
 ## Analysis
 
-This service doesn't make Scala analyses yet, and Scala has no old analyzer to compare with.
+The analysis replaces the old Scala analyzer (`exercism/scala-analyzer`), for two-fer and leap.
+It gives the old comment keys.
+Every comment is actionable, because the old analyzer gave no types.
+The analysis gives no status, and each rule gives its comment on its own. The old analyzer reported only the first missing "required" item (the object, the method, the default value, the return type and the interpolation), so a solution that lacked several got one comment.
+
+These rules are ported as they were:
+
+- `scala.general.unnecessary_return`: the solution has a `return`.
+- `scala.general.has_main_function`: the solution defines a `main`.
+- `scala.general.do_not_write_to_console`: the name `println` or `print` appears.
+- `scala.general.hard_coded_test_cases` (two-fer): a string is "Alice" or "Bob".
+- `scala.general.use_string_interpolate` (two-fer): the solution has no interpolated string.
+- `scala.general.unnecessary_function` (two-fer): a `twofer` has no parameters, written with or without the brackets.
+- `scala.two-fer.no_default_param`: no parameter of a `twofer` defaults to "you".
+- `scala.two-fer.empty_default_param`: a parameter of a `twofer` defaults to "".
+- `scala.two-fer.no_conditionals` and `scala.leap.no_conditionals`: the solution has an `if` or a `match`.
+
+These rules are ported with a change:
+
+- `scala.general.no_return_type`: the comment comes if any `twofer` or `leapYear` has no return type. The old analyzer asked for one method with the type `String` or `Boolean`, so an overload with no type got no comment. A passing solution can only declare the right type, so the new rule accepts any type.
+- `scala.two-fer.no_loops` and `scala.leap.no_loops`: a `while` and a `do while` count too. The old analyzer only counted `for`, although the comment is about any loop.
+- `scala.leap.no_date_api_call`: `Year` (as in `java.time.Year.isLeap`) and `GregorianCalendar` count too. The old analyzer only looked for `LocalDate`, and the comment asks the student to avoid every calendar and date class.
+
+These rules are left out:
+
+- `scala.general.failed_parse`, `scala.general.file_not_found`, `scala.general.proper_object_name` and `scala.general.proper_function_name` only fire on code that fails its tests, or that the analysis can't read. So does leap's `scala.general.unnecessary_function`, because a `leapYear` with no parameters can't pass.
+- `scala.general.exercise_not_found` and `scala.general.unexpected_exception` say nothing about the solution.
+- `scala.leap.no_leap_expression` compares the solution with 14 fixed shapes of the leap expression, and the old analyzer's approval compares two-fer with 4 fixed solutions.
+- Leap's `scala.general.hard_coded_test_cases` was declared, but the old analyzer never gave it.
 
 ## Snippet
 

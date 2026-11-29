@@ -17,3 +17,12 @@ module BashStages
 
   def write(tree) = Rosetta::Engine::Serialize.(tree)
 end
+
+# Runs Bash's analysis for an exercise, for the tests of its checks.
+module BashAnalysis
+  # Each comment as its key, with its params if it has any.
+  def comments(slug, source)
+    analysis = Rosetta::Generate.("bash", { "solution.sh" => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]
+    analysis.fetch(:comments).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+  end
+end
