@@ -12,8 +12,9 @@ module FreePascalStages
                                                **FreePascal::Common::Spec.parse_options)
   end
 
-  # GenerateAST's tree for the code.
-  def generate_ast(code) = FreePascal::Common::GenerateAST.(parse(code))
+  # GenerateAST's tree for the code, with the brackets that only group
+  # unwrapped, as the representation sees it (see Engine::PrepareFile).
+  def generate_ast(code) = FreePascal::Common::Spec.unwrap_brackets(FreePascal::Common::GenerateAST.(parse(code)))
 
   # The tree after GenerateAST and the engine's dropping of imports (see
   # Engine::PrepareFile).

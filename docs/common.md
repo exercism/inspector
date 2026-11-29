@@ -160,7 +160,7 @@ Every `Reorder` goes in `representation/`, and so does dropping docstrings, as t
 ## GenerateAST's declarations
 
 These declarations go at the top of `GenerateAST`.
-The engine writes the numbers before the language's own steps, and unwraps the brackets and strips the tokens after them, because the language's steps can still read them.
+The engine writes the numbers before the language's own steps, and strips the tokens after them, because the language's steps can still read them.
 
 ### strip_tokens
 
@@ -183,6 +183,8 @@ keep_tokens ";", in: :block_parameters
 ### unwrap
 
 This declaration replaces each node of these types that has exactly one named child with that child, for brackets that only group.
+The representation unwraps them after the common stages, and its own `Normalise` rules and imports are written for the tree without them.
+The analysis and the common `Normalise` rules see the brackets, so the analysis can comment on brackets that only group.
 
 ```ruby
 unwrap :parenthesized_statements

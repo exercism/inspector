@@ -115,6 +115,14 @@ module Rosetta::Engine
       # new tree (see Engine.run_stage).
       def run_stage(name, tree) = Rosetta::Engine.run_stage(common, name, tree)
 
+      # Unwraps the brackets declared with GenerateAST.unwrap (see
+      # UnwrapBrackets), and returns the new tree.
+      def unwrap_brackets(tree)
+        return tree unless common.const_defined?(:GenerateAST, false)
+
+        UnwrapBrackets.(tree, common::GenerateAST.unwrapped_types)
+      end
+
       # The module that holds Common and the outputs, such as
       # Rosetta::Languages::Ruby.
       def stages = Rosetta::Engine.language_module(self)

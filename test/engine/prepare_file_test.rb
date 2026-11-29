@@ -32,6 +32,34 @@ class PrepareFileTest < Minitest::Test
     assert_equal "(program\n  (assignment x = 1))", prepare(WithGenerateAST::Common::Spec, "require 'set'\nx = 1")
   end
 
+  # A language whose brackets only group.
+  module WithBrackets
+    module Common
+      class Spec < Rosetta::Engine::Language
+        grammar "ruby"
+      end
+
+      class GenerateAST < Rosetta::Engine::GenerateAST
+        unwrap :parenthesized_statements
+
+        def call = tree
+      end
+    end
+
+    module Representation
+      class Spec < Rosetta::Engine::Representation; end
+    end
+  end
+
+  # The analysis runs the common stages, so it sees the brackets, and the
+  # representation unwraps them.
+  def test_only_the_representation_unwraps_the_brackets
+    tree = Rosetta::Engine::Grammar["ruby"].parse("x = (1)")
+    common = Rosetta::Engine::Serialize.(WithBrackets::Common::Spec.run_stage(:GenerateAST, tree))
+    assert_equal "(program\n  (assignment x =\n    (parenthesized_statements \"(\" 1 \")\")))", common
+    assert_equal "(program\n  (assignment x = 1))", prepare(WithBrackets::Common::Spec, "x = (1)")
+  end
+
   # A language that keeps the whole text of a string, and the text between
   # the children of an array.
   module WithText

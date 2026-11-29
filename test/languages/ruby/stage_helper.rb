@@ -4,8 +4,12 @@ require "test_helper"
 module RubyStages
   Ruby = Rosetta::Languages::Ruby
 
-  # GenerateAST's tree for the source.
-  def generate_ast(source) = Ruby::Common::GenerateAST.(Rosetta::Engine::Grammar["ruby"].parse(Rosetta::Engine.clean(source)))
+  # GenerateAST's tree for the source, with the brackets that only group
+  # unwrapped, as the representation sees it (see Engine::PrepareFile).
+  def generate_ast(source)
+    tree = Rosetta::Engine::Grammar["ruby"].parse(Rosetta::Engine.clean(source))
+    Ruby::Common::Spec.unwrap_brackets(Ruby::Common::GenerateAST.(tree))
+  end
 
   # The tree after GenerateAST and the engine's dropping of imports (see
   # Engine::PrepareFile).
