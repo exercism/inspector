@@ -1,32 +1,27 @@
-Rosetta replaces Basic, the token-based representation that Ballerina used before, because Ballerina had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language, apart from the three listed under "What stays the same as Basic" below.
+# How Rosetta differs from the original Ballerina representer
 
-- The names of functions, types, variables and parameters chosen by the student make no difference.
-- Line breaks and indentation make no difference.
-- A `'` before a name, and the spelling of a float without a type suffix, make no difference.
-- Brackets that only group, escapes in strings and the spelling of an integer still make a difference.
+Ballerina had no representer of its own, so it used Basic, the token-based representation.
+These are the Ballerina-specific changes from Basic:
 
-## Solutions that now share a representation
+- **The names of the functions, types, variables and parameters defined by the solution no longer matter.** For example, `function add(int x)` with `int total = x + 1; return total;`, and `function plus(int y)` with `int sum = y + 1; return sum;`, used to get different representations, and now share one. The fields of a record keep their names, because they are names in the data read and written by the code. The names of a resource function keep their names too, because they are part of its URL and HTTP method.
+- **Line breaks and indentation no longer matter.** For example, a function written over three lines and the same function on one line now share a representation.
+- **A `'` before a name no longer matters**, because the quote only lets a name be a keyword. For example, `io:'println(1);` and `io:println(1);` now share a representation.
+- **A float without a type suffix is written as its value.** For example, `return 1.50;` and `return 1.5;` now share a representation, and so do `return 1e3;` and `return 1000.0;`.
 
-- The names of the functions, types, variables and parameters defined by the solution make no difference. The fields of a record keep their names, because they are names in the data that the code reads and writes, and so do the names of a resource function, because they are part of its URL and HTTP method.
-  `function add(int x)` with `int total = x + 1; return total;`, and `function plus(int y)` with `int sum = y + 1; return sum;`, were two representations. Now they're one.
-- Line breaks and indentation make no difference.
-  A function written over three lines and the same function on one line were two representations. Now they're one.
-- A `'` before a name makes no difference, because the quote only lets a name be a keyword.
-  `io:'println(1);` and `io:println(1);` were two representations. Now they're one.
-- A float without a type suffix is written as its value.
-  `return 1.50;` and `return 1.5;` were two representations. Now they're one. So were `return 1e3;` and `return 1000.0;`.
+## Global changes
 
-## What stays the same as Basic
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-Ballerina's grammar only splits the code into tokens, so Rosetta can't tell which brackets only group, and reads only the floats.
+- We strip comments and imports.
+- We normalise names.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
-- Brackets that only group still make a difference.
-  `return (1 + 2);` and `return 1 + 2;` are still two representations.
-- An escape in a string still makes a difference.
-  `"a\tb"` and the same string with a real tab are still two representations.
-- The spelling of an integer still makes a difference.
-  `return 0x1F;` and `return 31;` are still two representations.
+Three of the README's global changes don't apply to Ballerina. Ballerina's grammar only splits the code into tokens, so Rosetta can't tell which brackets only group, and reads only the floats:
+
+- **Brackets that only group still make a difference.** For example, `return (1 + 2);` and `return 1 + 2;` still get different representations.
+- **An escape in a string still makes a difference.** For example, `"a\tb"` and the same string with a real tab still get different representations.
+- **The spelling of an integer still makes a difference.** For example, `return 0x1F;` and `return 31;` still get different representations.
 
 ## Spellings that share a representation
 
