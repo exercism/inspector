@@ -2,13 +2,14 @@
 # The tests call TwoFer.two_fer with a name and without one.
 module Rosetta::Languages::Ruby::Analysis
   class TwoFer < Common
+    guard_explicit_return!
+    guard_indentation!
+
     # Each check can end the analysis with an essential comment, so a check
     # only runs if the checks before it let the solution through.
     def call
       check_structure!
       check_method_signature!
-      check_for_explicit_return!(twofer_method)
-      check_indentation!
       check_for_single_statement_solution!
       check_for_conditional_on_default_argument!
       check_for_reassigned_parameter!

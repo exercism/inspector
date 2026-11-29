@@ -28,6 +28,12 @@ module ToyLanguage
   class Silent < Rosetta::Engine::ExerciseAnalysis
     def call = nil
   end
+
+  class Guarded < Rosetta::Engine::ExerciseAnalysis
+    guards << [:informative!, "toy.guard"]
+
+    def call = informative!("toy.call")
+  end
 end
 
 class ExerciseAnalysisTest < Minitest::Test
@@ -69,6 +75,11 @@ class ExerciseAnalysisTest < Minitest::Test
 
   def test_a_solution_with_nothing_to_comment_on_gets_no_comment
     assert_empty analyse("def greet\nend")
+  end
+
+  def test_guards_run_before_call
+    comments = ToyLanguage::Guarded.(parse("x = 1"), "x = 1")
+    assert_equal(%w[toy.guard toy.call], comments.map { |comment| comment[:comment] })
   end
 
   def test_an_analysis_that_ends_without_a_check_gives_no_comment

@@ -22,12 +22,21 @@ module Rosetta::Engine
 
     TYPES = %w[essential actionable informative celebratory].freeze
 
-    # Runs the analysis, and returns its comments.
+    # Runs the exercise's guards, then its `call`, and returns its comments.
     def self.call(...)
       analysis = new(...)
-      catch(:finished) { analysis.() }
+      catch(:finished) do
+        guards.each { |check, *args| analysis.send(check, *args) }
+        analysis.()
+      end
       analysis.comments
     end
+
+    # The checks turned on by the exercise's guard declarations, such as
+    # Ruby's `guard_explicit_return!`, each with its arguments.
+    def self.guards = @guards ||= []
+
+    def call = nil
 
     def comments = @comments ||= []
 

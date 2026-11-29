@@ -1,0 +1,1 @@
+It looks like some code from the starting stub or from trying out your solution is still here, such as a `# raise` comment, a `debug` call, or code outside the class. Removing it keeps your solution focused on the answer.
