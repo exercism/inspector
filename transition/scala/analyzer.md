@@ -6,10 +6,11 @@ Every other exercise now gets three general comments (see "Every other exercise"
 
 ## Two-fer
 
+### Changes
+
 Students no longer get these comments:
 
 - `scala.general.failed_parse`, `scala.general.proper_object_name` and `scala.general.proper_function_name`, which only fired on code that fails its tests. Students only see the analysis once their tests pass, so these never reached anyone.
-- `scala.general.file_not_found`. The original analyzer only read `src/main/scala/Twofer.scala`, so it gave this comment to a passing solution saved under another name. For example, a solution in `src/main/scala/TwoFerSolution.scala` used to get `scala.general.file_not_found`, and now gets the same comments as it would in `Twofer.scala`.
 
 The following comments now fire on more solutions:
 
@@ -18,6 +19,15 @@ The following comments now fire on more solutions:
   object Twofer:
     def twofer(name: String = "you") = "One for " + name + ", one for me."
   ```
+
+Every comment has changed type to actionable. The original analyzer gave no types, so the website showed every comment as informative.
+
+### Fixes
+
+Students no longer get `scala.general.file_not_found`. The original analyzer only read `src/main/scala/Twofer.scala`, so it gave this comment to a passing solution saved under another name. For example, a solution in `src/main/scala/TwoFerSolution.scala` used to get `scala.general.file_not_found`, and now gets the same comments as it would in `Twofer.scala`.
+
+The following comments now fire on more solutions:
+
 - `scala.general.no_return_type` fires if any `twofer` has no return type. The original analyzer only asked for one `twofer` with the type `String`, so an overload with no type got no comment. For example, this solution used to get `scala.two-fer.no_default_param` and `scala.general.unnecessary_function`, and now also gets `scala.general.no_return_type`:
   ```scala
   object Twofer:
@@ -26,14 +36,14 @@ The following comments now fire on more solutions:
   ```
 - `scala.two-fer.no_loops` fires for a `while` and a `do while` as well as a `for`. The original analyzer only looked for `for`, although the comment is about any loop. For example, a `twofer` with `while i < 0 do i += 1` in its body used to get no comment, and now gets this one.
 
-Every comment has changed type to actionable. The original analyzer gave no types, so the website showed every comment as informative.
-
 ## Leap
+
+### Changes
 
 Students no longer get these comments:
 
 - `scala.leap.no_leap_expression`, which compared the solution with 14 fixed shapes of the leap expression, and referred any other shape to a mentor. For example, `def leapYear(year: Int): Boolean = year % 400 == 0 || (year % 4 == 0 && year % 100 != 0)` used to get this comment, and now gets none. It flagged correct solutions written another way, and mentors and representation feedback cover the approach.
-- `scala.general.failed_parse`, `scala.general.file_not_found`, `scala.general.proper_object_name`, `scala.general.proper_function_name` and leap's `scala.general.unnecessary_function`, which only fired on code that fails its tests, or on a passing solution saved under a name other than `Leap.scala`, as in two-fer.
+- `scala.general.failed_parse`, `scala.general.proper_object_name`, `scala.general.proper_function_name` and leap's `scala.general.unnecessary_function`, which only fired on code that fails its tests.
 
 The following comments now fire on more solutions:
 
@@ -42,13 +52,19 @@ The following comments now fire on more solutions:
   object Leap:
     def leapYear(year: Int) = java.time.LocalDate.of(year, 1, 1).isLeapYear
   ```
+
+Every comment has changed type to actionable, as in two-fer.
+
+### Fixes
+
+- Students no longer get `scala.general.file_not_found` on a passing solution saved under a name other than `Leap.scala`, as in two-fer.
 - `scala.general.no_return_type` fires if any `leapYear` has no return type. The original analyzer only asked for one `leapYear` with the type `Boolean`.
 - `scala.leap.no_loops` fires for a `while` and a `do while` as well as a `for`.
 - `scala.leap.no_date_api_call` fires for `Year` (as in `java.time.Year.isLeap`) and `GregorianCalendar`, as well as `LocalDate`. The comment asks the student to avoid every calendar and date class, but the original analyzer only looked for `LocalDate`.
 
-Every comment has changed type to actionable, as in two-fer.
-
 ## Every other exercise
+
+### Changes
 
 Every Scala exercise apart from two-fer and leap now gets three comments, which the original analyzer never gave on these exercises:
 

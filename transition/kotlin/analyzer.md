@@ -5,6 +5,8 @@ Website-copy has no text for any Kotlin comment, so the keys have no `.md` files
 
 ## Two-fer
 
+### Changes
+
 Students no longer get these comments:
 
 - `kotlin.two_fer.no_inferrence_type` asked for the return type to be left out. The track's stub and example solution both declare `: String`, so every student who kept the stub's signature got it. For example, `fun twofer(name: String = "you"): String = "One for $name, one for me."` used to get this comment, and now gets none.
@@ -19,6 +21,13 @@ The following comments now fire on more solutions:
       return "One for " + name + ", one for me."
   }
   ```
+
+Every comment has changed type to actionable. For example, `kotlin.two_fer.no_string_template` had no type, so the website showed it as informative.
+
+### Fixes
+
+The following comments now fire on more solutions:
+
 - `kotlin.two_fer.wrong_default_value` fires on any default other than the string "you". The original analyzer only compared the first part of a string template, so it accepted a default that starts with "you", and gave `kotlin.two_fer.no_default_value` for a default that isn't a string. For example, `fun twofer(name: String = "you$x")` used to get `kotlin.two_fer.no_inferrence_type`, and now gets `kotlin.two_fer.wrong_default_value`. `const val YOU = "you"` with `fun twofer(name: String = YOU)` used to get `kotlin.two_fer.no_default_value`, and now gets `kotlin.two_fer.wrong_default_value`.
 - `kotlin.two_fer.use_condition` fires on a `when` as well as an `if`. The original analyzer only looked for `if`. For example, this function used to get an empty comment, and now gets `kotlin.two_fer.use_condition`:
   ```kotlin
@@ -26,8 +35,6 @@ The following comments now fire on more solutions:
       else -> "One for $name, one for me."
   }
   ```
-
-Every comment has changed type to actionable. For example, `kotlin.two_fer.no_string_template` had no type, so the website showed it as informative.
 
 ## Global changes
 
