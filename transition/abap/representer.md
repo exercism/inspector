@@ -6,11 +6,11 @@ These are the ABAP-specific changes from Basic:
 - **The names defined by the solution no longer matter.** These are classes, interfaces, methods, events, forms, parameters, types, structure components, variables, constants, field symbols, inline declarations such as `DATA(x)`, and the names given by `FOR`, `INDEX INTO`, `INIT`, `LET` and group keys. For example, `DATA(total) = year + 1.` and `DATA(sum) = year + 1.` used to get different representations, and now share one.
 - **The case of names and keywords no longer matters.** ABAP ignores it, so Rosetta does too. Strings keep their case. For example, `IF year MOD 4 = 0.` and `if YEAR mod 4 = 0.` now share a representation.
 - **Line breaks and indentation no longer matter.** For example, `IF year MOD 4 = 0. result = abap_true. ENDIF.` on one line and the same statements on three lines now share a representation.
-- **A chained statement and its separate statements are the same.** For example, `DATA: a TYPE i, b TYPE i.` and `DATA a TYPE i. DATA b TYPE i.` now share a representation.
-- **The comparison keywords and their symbols are the same.** `EQ`, `NE`, `LT`, `GT`, `LE` and `GE` share a representation with `=`, `<>`, `<`, `>`, `<=` and `>=`. For example, `xsdbool( year MOD 4 EQ 0 )` and `xsdbool( year MOD 4 = 0 )` now share a representation.
-- **`EXPORTING` no longer matters in a method call with only exported parameters.** For example, `check( EXPORTING year = year )` and `check( year = year )` now share a representation.
-- **The `!` before a parameter's name no longer matters.** For example, `IMPORTING !year TYPE i` and `IMPORTING year TYPE i` now share a representation.
-- **An escape in a string template and the character it stands for are the same.** For example, `|a\nb|` and the same template with a real line break now share a representation.
+- **A chained statement and its separate statements are the same.** For example, `DATA: a TYPE i, b TYPE i.` and `DATA a TYPE i. DATA b TYPE i.` now share a representation. ABAP runs a chain the same as the separate statements.
+- **The comparison keywords and their symbols are the same.** `EQ`, `NE`, `LT`, `GT`, `LE` and `GE` share a representation with `=`, `<>`, `<`, `>`, `<=` and `>=`. For example, `xsdbool( year MOD 4 EQ 0 )` and `xsdbool( year MOD 4 = 0 )` now share a representation. Each keyword is another spelling of the same comparison.
+- **`EXPORTING` no longer matters in a method call with only exported parameters.** For example, `check( EXPORTING year = year )` and `check( year = year )` now share a representation. ABAP passes the parameters the same way with or without it.
+- **The `!` before a parameter's name no longer matters.** For example, `IMPORTING !year TYPE i` and `IMPORTING year TYPE i` now share a representation. The `!` only lets a parameter's name be a keyword.
+- **An escape in a string template and the character it stands for are the same.** For example, `|a\nb|` and the same template with a real line break now share a representation. ABAP reads both as the same string.
 
 ## Global changes
 

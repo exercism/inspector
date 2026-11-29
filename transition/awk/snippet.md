@@ -2,7 +2,7 @@
 
 These are the AWK-specific changes:
 
-- **The snippet skips the `@include` and `@load` lines at the top of the file**, up to the first other statement. The original snippet extractor kept them. For example, the snippet for this file used to start at `@load "ordchr"`, and now starts at `BEGIN {`:
+- **The snippet skips the `@include` and `@load` lines at the top of the file**, up to the first other statement. The original snippet extractor kept them. These lines only load libraries, so the snippet now starts at the solution's own code. For example, the snippet for this file used to start at `@load "ordchr"`, and now starts at `BEGIN {`:
   ```awk
   @load "ordchr"
 

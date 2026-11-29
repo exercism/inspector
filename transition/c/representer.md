@@ -5,10 +5,10 @@ These are the C-specific changes from Basic:
 
 - **The names defined by the solution no longer matter.** These are its functions, variables, parameters, types, `struct` and `enum` tags, fields, enumerators, macros and labels. A name not defined by the solution, such as `strlen`, keeps its name. For example, `int add(int x)` with `int total = x + 1; return total;`, and `int plus(int y)` with `int sum = y + 1; return sum;`, used to get different representations, and now share one.
 - **Line breaks and indentation no longer matter.** For example, `int f(void) { return 1; }` on one line and the same function on three lines now share a representation.
-- **An integer that fits in an `int` and has no suffix is written as its value, and so is a decimal without a suffix.** For example, `return 037;` and `return 31;` now share a representation. A number with a suffix keeps its spelling, so `return 1u;` and `return 1;` still get different representations.
-- **Strings written next to each other and the joined string are the same.** For example, `return "a" "b";` and `return "ab";` now share a representation.
-- **The brackets around an assignment used as a condition, and around the operand of `sizeof`, no longer matter.** For example, `if ((a = b))` and `if (a = b)` now share a representation.
-- **A trailing comma after the last item no longer matters.** For example, `int x[] = {1, 2,};` and `int x[] = {1, 2};` now share a representation.
+- **An integer that fits in an `int` and has no suffix is written as its value, and so is a decimal without a suffix.** For example, `return 037;` and `return 31;` now share a representation. A number with a suffix keeps its spelling, so `return 1u;` and `return 1;` still get different representations. The compiler reads both as the same value.
+- **Strings written next to each other and the joined string are the same.** For example, `return "a" "b";` and `return "ab";` now share a representation. The compiler joins them into one string before the program runs.
+- **The brackets around an assignment used as a condition, and around the operand of `sizeof`, no longer matter.** For example, `if ((a = b))` and `if (a = b)` now share a representation. These brackets only group, so the compiler reads the code the same either way.
+- **A trailing comma after the last item no longer matters.** For example, `int x[] = {1, 2,};` and `int x[] = {1, 2};` now share a representation. The compiler ignores it.
 
 Preprocessor lines other than `#include` stay the same as in Basic, including include guards and `#pragma once`. The body of a `#define` stays as its text, so the names inside it keep their names. For example, `#define SQ(x) ((x) * (x))` and `#define SQ(y) ((y) * (y))` still get different representations.
 

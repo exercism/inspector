@@ -6,7 +6,7 @@ Emacs Lisp had no representer of its own, so the track used Basic. These are the
 - **Rosetta renames every name the solution defines, including quoted symbols.** Basic renamed none. Rosetta renames the names of functions, macros, methods, global variables, aliases, errors, structures and classes with their slots and accessors, and every parameter and local variable (bound by `let`, `let*`, `if-let`, `when-let*`, `dolist`, `dotimes`, `seq-let`, `cl-flet`, `cl-labels`, `cl-loop`, `condition-case` and the others). It renames a quoted symbol with the same name too, such as the feature in `(provide 'two-fer)`. For example, `(defun double (n) (* n 2))` followed by `(provide 'double)`, and `(defun twice (m) (* m 2))` followed by `(provide 'twice)`, now share a representation.
 - **`require` forms make no difference.** Rosetta drops them, as imports. Basic kept them. For example, `(require 'cl-lib)` followed by `(defun f (n) n)`, and `(defun f (n) n)` on its own, now share a representation.
 - **A quote mark is the same as the list the reader turns it into.** For example, `(mapcar 'car x)` and `(mapcar (quote car) x)` now share a representation, and so do `#'car` and `(function car)`.
-- **The empty list and `nil` are the same.** For example, `(defun f () ())` and `(defun f () nil)` now share a representation.
+- **The empty list and `nil` are the same.** For example, `(defun f () ())` and `(defun f () nil)` now share a representation. The Emacs Lisp reader reads `()` as `nil`.
 - **Every Emacs Lisp solution will get a new representation**, because Emacs Lisp's version goes from Basic's 5 to 6.
 
 ## Global changes
