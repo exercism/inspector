@@ -1,28 +1,22 @@
-Rosetta replaces Basic for D. D had no representer of its own, so the track used Basic.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original D representer
 
-- Line breaks no longer make a difference.
-- Rosetta renames every name the solution defines, and Basic renamed none.
-- Strings and numbers are read as their values, so `` `a` `` and `"a"`, and `0x1F` and `31`, are the same.
-- `=> x` and `{ return x; }` share a representation, and so do other spellings that D reads as the same.
-- Every D solution will get a new representation.
+D had no representer of its own, so the track used Basic. These are the D-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Line breaks no longer make a difference.** For example, `bool f(int y) { return y > 1; }` on one line and the same function with its `{` on a line of its own used to get different representations, and now share one.
+- **Rosetta renames every kind of name the solution defines.** Basic renamed none. Rosetta renames the module, functions, types, enum members, constants, aliases, template parameters, variables, parameters (including those of function literals), `foreach` variables, caught exceptions and labels. For example, `foreach (i; xs) { writeln(i); }` and `foreach (j; xs) { writeln(j); }` used to get different representations, and now share one. `writeln` keeps its name.
+- **A function body after `=>` is the same as the body in braces with `return`.** For example, `int f(int x) => x * 2;` and `int f(int x) { return x * 2; }` used to get different representations, and now share one.
+- **Brackets around a function literal's single parameter make no difference.** For example, `xs.map!((x) => x * 2)` and `xs.map!(x => x * 2)` now share a representation.
+- **Brackets around a single template argument make no difference.** For example, `s.to!int` and `s.to!(int)` now share a representation.
+- **Every D solution will get a new representation**, because D's version goes from Basic's 5 to 6.
 
-- Line breaks make no difference. Basic kept them.
-  `bool f(int y) { return y > 1; }` on one line and the same function with its `{` on a line of its own were two representations. Now they're one.
-- Rosetta renames every kind of name the solution defines: its module, functions, types, enum members, constants, aliases, template parameters, variables, parameters (including those of function literals), `foreach` variables, caught exceptions and labels.
-  `foreach (i; xs) { writeln(i); }` and `foreach (j; xs) { writeln(j); }` were two representations. Now they're one, and `writeln` keeps its name.
-- A function body after `=>` shares a representation with the same body in braces with `return`.
-  `int f(int x) => x * 2;` and `int f(int x) { return x * 2; }` were two representations. Now they're one.
-- Brackets around a function literal's single parameter make no difference.
-  `xs.map!((x) => x * 2)` and `xs.map!(x => x * 2)` were two representations. Now they're one.
-- Brackets around a single template argument make no difference.
-  `s.to!int` and `s.to!(int)` were two representations. Now they're one.
+## Global changes
 
-## Other changes
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Every D solution will get a new representation, because D's version goes from Basic's 5 to 6.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

@@ -1,8 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for D.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for D
 
-- The snippet skips the module declaration and the imports at the top of the file. Snippet-extractor had no rules for D, so it showed them.
-  For this file, the snippet started at `module leap;`. Now it starts at `bool isLeap(int year)`:
+These are the D-specific changes:
+
+- **The snippet skips the module declaration and the imports at the top of the file.** The original snippet extractor had no rules for D, so it showed them. For example, the snippet for this file used to start at `module leap;`, and now starts at `bool isLeap(int year)`:
   ```d
   module leap;
 
@@ -14,3 +14,10 @@ Rosetta replaces `exercism/snippet-extractor` for D.
       return year % 4 == 0;
   }
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.
