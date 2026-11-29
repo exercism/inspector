@@ -3,6 +3,12 @@ Rosetta replaces `exercism/kotlin-analyzer` for Kotlin.
 Rosetta analyses two-fer, the only exercise covered by the old analyzer, and gives the old comment keys.
 Website-copy has no text for any Kotlin comment, so the keys have no `.md` files yet.
 
+- No comment asks students to leave out the return type, which every solution with the stub's signature got.
+- No solution gets the old empty comment for a mentor.
+- A solution can get several comments, and every comment is actionable.
+- `kotlin.two_fer.wrong_default_value` fires on any default other than "you".
+- `kotlin.two_fer.use_condition` fires on a `when` as well as an `if`.
+
 ## Comments students no longer get
 
 - No comment asks for the return type to be left out. The track's stub and example solution both declare `: String`, so every student who kept the stub's signature got it.

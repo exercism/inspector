@@ -1,6 +1,12 @@
 Rosetta replaces Basic for Groovy, because Groovy had no representer of its own.
 [The README](../README.md#representer) lists the differences that apply to every language.
 
+- A call without brackets shares a representation with the same call with brackets.
+- A closure after a call's brackets shares a representation with the same closure inside them.
+- `def`, `var` and leaving out `def` after `static` give the same representation.
+- Map keys with and without quotes, and the two `for` loops over a collection, give the same representation.
+- Quote styles, escapes and number spellings that give the same value give the same representation.
+
 ## Solutions that now share a representation
 
 - A call without brackets shares a representation with the same call with brackets.
@@ -22,7 +28,7 @@ Groovy's parser reads each of these pairs as the same program, so Rosetta gives 
 Basic gave each pair two representations.
 
 - Quote style: `'you'` → `"you"`, `'''you'''` → `"you"`, `"""you"""` → `"you"`, and `/you/` → `"you"`.
-- An escape and the character it stands for: `"A"` → `"A"`, `"\101"` → `"A"`, `'it\'s'` → `"it's"`, and `/a\/b/` → `"a/b"`. A slashy string reads only the escape of its own delimiter, so `/\d/` keeps its backslash.
+- An escape and the character it stands for: `"\u0041"` → `"A"`, `"\101"` → `"A"`, `'it\'s'` → `"it's"`, and `/a\/b/` → `"a/b"`. A slashy string reads only the escape of its own delimiter, so `/\d/` keeps its backslash.
 - Braces around an interpolation: `"a${b}"` → `"a$b"`, and `"a${b.c}"` → `"a$b.c"`.
 - Number spelling: `1_000` → `1000`, `0x1F` → `31`, `017` → `15`, `0b11` → `3`, `1.50` → `1.5`, `1e3` → `1000.0` and `1.5G` → `1.5`. A `Long`, a `BigInteger`, a `Float` and a `Double` keep their suffix, so `1`, `1L`, `1G`, `1.0f` and `1.0d` stay apart.
 - The case of a number's suffix: `1.5F` → `1.5f`, `1D` → `1.0d`, `1l` → `1L` and `1g` → `1G`.
