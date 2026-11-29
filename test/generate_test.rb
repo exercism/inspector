@@ -55,7 +55,7 @@ class GenerateTest < Minitest::Test
   end
 
   def test_a_track_without_analysis_rules_gets_not_supported
-    output = Rosetta::Generate.("python", { "a.py" => "x = 1" }, outputs: %i[analysis])[:analysis]
+    output = Rosetta::Generate.("haskell", { "a.hs" => "x = 1" }, outputs: %i[analysis])[:analysis]
     assert_equal "not_supported", output[:error]
   end
 
