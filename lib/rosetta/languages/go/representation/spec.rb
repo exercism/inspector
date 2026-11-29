@@ -26,5 +26,11 @@ module Rosetta::Languages::Go::Representation
     imports 'import "{{_}}"',       # «import "strings"»
             'import {{_}} "{{_}}"', # «import s "strings"»
             'import . "{{_}}"'      # «import . "strings"»
+
+    # Go allows only declarations at the top of a file, so the engine tries
+    # a pattern for a declaration after a package clause, and a pattern for
+    # a statement or an expression inside a function.
+    pattern_contexts "package p\n{{pattern}}\n",               # «func F() {}»
+                     "package p\nfunc f() {\n{{pattern}}\n}\n" # «count++»
   end
 end
