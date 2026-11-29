@@ -1,6 +1,6 @@
 # Suggestions for MIPS
 
-[`transition/mips/representer.md`](../../../transition/mips/representer.md) says how Rosetta treats MIPS differently from Basic, which MIPS used before.
+[`transition/mips/representer.md`](./representer.md) says how Rosetta treats MIPS differently from Basic, which MIPS used before.
 These are changes that could improve it.
 None of them is made, because a change to MIPS's own behaviour needs the maintainers to decide it.
 
