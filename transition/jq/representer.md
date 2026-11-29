@@ -2,13 +2,13 @@
 
 jq had no representer of its own, so the track used Basic. These are the jq-specific changes from Basic:
 
-- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `.x` with `| .y` on the next line and `.x | .y` used to get different representations, and now share one.
-- **A field and an index with the same string are the same.** For example, `.["optional ingredients"]` and `."optional ingredients"` now share a representation, and so do `.a` and `.["a"]`.
-- **An object key with and without quotes, and a key given on its own, are the same.** For example, `{a}`, `{"a": .a}` and `{a: .a}` now share a representation, and so do `. as {$a} | $a` and `. as {a: $a} | $a`.
-- **`x?` and `try x` are the same.** For example, `.a?` and `try .a` now share a representation.
-- **`elif` is the same as an `if` inside the `else`, and an `if` without an `else` is the same as the `if` with `else .`.** For example, `if . then 1 end` and `if . then 1 else . end` now share a representation.
+- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `.x` with `| .y` on the next line and `.x | .y` used to get different representations, and now share one. jq's parser reads both as the same filter.
+- **A field and an index with the same string are the same.** For example, `.["optional ingredients"]` and `."optional ingredients"` now share a representation, and so do `.a` and `.["a"]`. jq reads `.a` as short for `.["a"]`.
+- **An object key with and without quotes, and a key given on its own, are the same.** For example, `{a}`, `{"a": .a}` and `{a: .a}` now share a representation, and so do `. as {$a} | $a` and `. as {a: $a} | $a`. jq reads each of these as the same object.
+- **`x?` and `try x` are the same.** For example, `.a?` and `try .a` now share a representation. jq reads `x?` as short for `try x`.
+- **`elif` is the same as an `if` inside the `else`, and an `if` without an `else` is the same as the `if` with `else .`.** For example, `if . then 1 end` and `if . then 1 else . end` now share a representation. jq's parser reads each pair as the same code.
 - **A variable keeps its `$`**, so a variable and a function with the same name stay apart. For example, in `def x: 1; . as $x | $x`, `$x` and `x` get different placeholders.
-- **In a solution that tree-sitter-jq can't parse, `last | add` and `last|add` no longer share a representation.** tree-sitter-jq can't parse a pipe in an object's value without brackets, such as `{total: last | add}`, so a solution with one gets Basic's representation. jq has no Rouge lexer, so Basic splits such a solution only at spaces. For example, two bird-count solutions with `{total: last | add}` and `{total: last|add}` used to share a representation, and now get different ones.
+- **In a solution that tree-sitter-jq can't parse, `last | add` and `last|add` no longer share a representation.** tree-sitter-jq can't parse a pipe in an object's value without brackets, such as `{total: last | add}`, so a solution with one gets Basic's representation. jq has no Rouge lexer, so Basic splits such a solution only at spaces. For example, two bird-count solutions with `{total: last | add}` and `{total: last|add}` used to share a representation, and now get different ones. This only affects the solutions that tree-sitter-jq can't parse (21 of the 400 golden solutions), and [suggestions.md](./suggestions.md) proposes trying a newer grammar for them.
 
 ## Global changes
 

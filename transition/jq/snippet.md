@@ -2,7 +2,7 @@
 
 These are the jq-specific changes:
 
-- **The snippet skips the `module`, `import` and `include` directives at the top of the file.** The original snippet extractor skipped only the comments above them. For example, the snippet for this file used to start at `module {name: "leap"};`, and now starts at `.year | (. % 4 == 0)`:
+- **The snippet skips the `module`, `import` and `include` directives at the top of the file.** The original snippet extractor skipped only the comments above them. This lets the card start with the student's own code. For example, the snippet for this file used to start at `module {name: "leap"};`, and now starts at `.year | (. % 4 == 0)`:
   ```jq
   module {name: "leap"};
   import "lib" as lib;
