@@ -89,10 +89,10 @@ module Rosetta::Engine
     end
   end
 
-  # A Normalise stage turns spellings that Rosetta treats as the
-  # same into one, and removes code that makes no difference to a solution
-  # working. It lists its rules with the verbs below, and the rules take
-  # code patterns (see CodePattern):
+  # A Normalise stage writes syntactic sugar that Rosetta treats as the same in
+  # one form, and removes code that makes no difference to a solution working.
+  # It lists its rules with the verbs below, and the rules take code patterns
+  # (see CodePattern):
   #
   #   class Normalise < Rosetta::Engine::Normalise
   #     drop_calls_to :puts

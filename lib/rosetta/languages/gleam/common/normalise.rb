@@ -2,7 +2,7 @@
 # docs/writing-generate-ast.md defines the helpers.
 # Remember that all solutions pass the tests and we don't need to run the code,
 # so normalising only has to keep what a mentor would comment on. These rules
-# give one form to spellings that every output treats as the same.
+# give one form to syntactic sugar that every output treats as the same.
 module Rosetta::Languages::Gleam::Common
   class Normalise < Rosetta::Engine::Normalise
     def call

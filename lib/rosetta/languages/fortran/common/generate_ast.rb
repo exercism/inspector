@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that a Fortran compiler's parser gives, where names and
-# keywords ignore case and each operator has one spelling.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that a Fortran compiler's parser gives,
+# where names and keywords ignore case and each operator has one form.
 module Rosetta::Languages::Fortran::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the brackets, separators and line continuations, because they
@@ -102,8 +102,8 @@ module Rosetta::Languages::Fortran::Common
       end
     end
 
-    # Write every name in lower case, because Fortran ignores the case of
-    # names. The grammar spells the keywords in lower case already.
+    # Write every name in lower case, because Fortran ignores the case of names.
+    # The grammar writes the keywords in lower case already.
     # Total = SUM(Values)  ->  total = sum(values)
     # IMPLICIT NONE  ->  implicit none
     def write_names_in_lower_case!
@@ -142,8 +142,8 @@ module Rosetta::Languages::Fortran::Common
       value && "#{Rosetta::Engine::Numbers.write_decimal(value)}#{'d0' if letter == 'd'}"
     end
 
-    # Write each relational operator as its symbol, because Fortran reads
-    # the two spellings as the same operator.
+    # Write each relational operator as its symbol, because Fortran reads both
+    # forms as the same operator.
     # a .eq. b  ->  a == b
     # a .ge. b  ->  a >= b
     def write_relational_operators_as_symbols!

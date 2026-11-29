@@ -1,10 +1,10 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# a simpler tree. 8th code is mostly a flat list of words, and the grammar
-# only gives structure to definitions, conditionals, loops, quotations and
-# JSON literals.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into a simpler tree. 8th code is mostly a flat list of words,
+# and the grammar only gives structure to definitions, conditionals, loops,
+# quotations and JSON literals.
 module Rosetta::Languages::Eighth::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the tokens that sit in a fixed place, because the node types

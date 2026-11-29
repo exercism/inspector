@@ -14,8 +14,8 @@ The application is deployed on AWS Lambda, accepts a request (see "Deployment"),
 ## Representations
 
 A representation is a normal form of a student's solution.
-Rosetta drops everything that makes no difference to the solution working, such as comments and imports, gives one spelling to code that means the same thing, and replaces the names the solution defines with placeholders.
-Two solutions with the same approach then get the same representation, so the website can group them, and a mentor's feedback on one solution reaches every solution in its group.
+Rosetta drops everything that makes no difference to the solution working, such as comments and imports, writes each piece of syntactic sugar in one form, and replaces the names the solution defines with placeholders.
+Two solutions with the same approach then generate the same representation, so the website can group them, and a mentor's feedback on one solution reaches every solution in its group.
 
 Each language with a `common/spec.rb` in its folder in [`lib/rosetta/languages/`](./lib/rosetta/languages/) has a language of its own in Rosetta, which parses its solutions with [tree-sitter][tree-sitter].
 Every other track gets Basic, a simpler representation that splits the code into tokens with the track's [Rouge][rouge] lexer and drops only comments, spacing and some imports.
@@ -95,7 +95,7 @@ Rosetta::Generate.("ruby", solution_files, outputs: %i[representation snippet], 
 ## How it works
 
 For a language with a grammar, Rosetta parses each file with tree-sitter, and then runs the language's stages on the tree.
-The stages drop code that makes no difference and write different spellings of the same code as one.
+The stages drop code that makes no difference and write each piece of syntactic sugar in one form.
 For the representation, Rosetta then joins the files, sorts code that can come in any order and replaces names with placeholders.
 The engine makes the decisions that apply to every language, and each language declares only what the engine can't know, such as which code counts as an import.
 [docs/how-it-works.md](./docs/how-it-works.md) lists every step.

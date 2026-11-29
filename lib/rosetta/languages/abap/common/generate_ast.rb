@@ -1,9 +1,10 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that the ABAP compiler's parser gives, where names and
-# keywords ignore case and each chained statement is a statement of its own.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that the ABAP compiler's parser gives,
+# where names and keywords ignore case and each chained statement is a statement
+# of its own.
 module Rosetta::Languages::Abap::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the full stops, colons, commas and brackets, because they are
@@ -151,7 +152,7 @@ module Rosetta::Languages::Abap::Common
     end
 
     # Write every name in lower case, because ABAP ignores the case of names.
-    # The grammar spells the keywords in lower case already.
+    # The grammar writes the keywords in lower case already.
     # Result = Year MOD 4.  ->  result = year MOD 4.
     def write_names_in_lower_case!
       each_node(tree) do |node, _|
@@ -159,8 +160,8 @@ module Rosetta::Languages::Abap::Common
       end
     end
 
-    # Write each comparison keyword as its symbol, because ABAP reads the two
-    # spellings as the same operator.
+    # Write each comparison keyword as its symbol, because ABAP reads both forms
+    # as the same operator.
     # a EQ b  ->  a = b
     # a GE b  ->  a >= b
     def write_comparison_keywords_as_symbols!

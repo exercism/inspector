@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the data that Scheme's reader gives, and marks the names that each form
-# defines.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the data that Scheme's reader gives, and marks the names
+# that each form defines.
 module Rosetta::Languages::Scheme::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the brackets, because the node types already show them. The
@@ -79,7 +79,7 @@ module Rosetta::Languages::Scheme::Common
       end
     end
 
-    # Write each character the same way however its name is spelled,
+    # Write each character the same way, whatever name it is written with,
     # because the reader reads them as the same character. A name that this
     # stage doesn't read keeps its text.
     # #\Space  ->  #\space

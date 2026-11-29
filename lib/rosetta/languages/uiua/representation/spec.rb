@@ -19,7 +19,7 @@ module Rosetta::Languages::Uiua::Representation
             '~ "{{path}}" ~ {{...items}}',          # «~ "lib.ua" ~ Double»
             '{{lib}} ~ "{{path}}" ~ {{...items}}'   # «Lib ~ "lib.ua" ~ Double»
 
-    # Spell each placeholder in a code pattern as a name, such as `Lib‼`.
+    # Write each placeholder in a code pattern as a name, such as `Lib‼`.
     # A name can't end in `__`, and a word in lower case is a primitive.
     placeholder_suffix "‼"
   end

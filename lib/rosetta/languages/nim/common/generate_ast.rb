@@ -1,9 +1,10 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that Nim's own parser gives, where operators and commands
-# are calls and names ignore case after their first letter.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that Nim's own parser gives, where
+# operators and commands are calls and names ignore case after their first
+# letter.
 module Rosetta::Languages::Nim::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the brackets, commas and other punctuation, because they are
@@ -194,9 +195,9 @@ module Rosetta::Languages::Nim::Common
       end
     end
 
-    # Write each name with its first letter as it is, and the rest in lower
-    # case without underscores, because Nim reads all these spellings as one
-    # name. Keep the case of the first letter, which Nim reads.
+    # Write each name with its first letter as it is, and the rest in lower case
+    # without underscores, because Nim ignores the case of the rest of a name
+    # and its underscores. Keep the case of the first letter, which Nim reads.
     # helloWorld  ->  helloworld
     # hello_World  ->  helloworld
     # HelloWorld  ->  Helloworld

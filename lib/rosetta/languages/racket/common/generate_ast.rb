@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the forms that Racket's reader gives, and marks the names that each form
-# defines.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the forms that Racket's reader gives, and marks the names
+# that each form defines.
 module Rosetta::Languages::Racket::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the brackets, because Racket reads `()`, `[]` and `{}` as the
@@ -110,8 +110,8 @@ module Rosetta::Languages::Racket::Common
 
     def value_of(pieces) = pieces.sum("") { |piece| ESCAPES.fetch(piece, piece) }
 
-    # Write each boolean and character one way, because the reader reads
-    # these spellings as the same value.
+    # Write each boolean and character one way, because the reader reads all
+    # these forms as the same value.
     #
     # #true  ->  #t
     # #F  ->  #f

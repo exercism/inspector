@@ -10,7 +10,7 @@ For a language with a folder of its own, Rosetta:
 
 1. Parses each file with the language's tree-sitter grammar. It skips files without one of the language's extensions, and test and config files, and turns Windows line endings into plain line breaks. If a file doesn't parse, the solution gets Basic's representation instead (see "Basic" below).
 2. Drops what makes no difference to the solution working, such as comments, brackets that only group, and imports. Every solution that Rosetta sees passes its tests, so this code can't change what a mentor says about it.
-3. Rewrites different spellings of the same code into one, such as Ruby's `x if y` into a block `if`, or `1_000` into `1000`.
+3. Rewrites each piece of syntactic sugar into one form, such as Ruby's `x if y` into a block `if`, or `1_000` into `1000`.
 4. Joins the files into one tree, in an order that depends only on their code. A file's name is never part of the representation, so renaming or reordering files doesn't change it.
 5. Replaces every name the solution defines with a placeholder, wherever the name appears.
 6. Writes the tree out as an indented s-expression.

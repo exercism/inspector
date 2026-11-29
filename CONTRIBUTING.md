@@ -19,14 +19,14 @@ Every solution that Rosetta sees passes its tests.
 So Rosetta can throw away any code that makes no difference to the solution working, such as comments, imports, brackets that only group, and the way a number or a string is written.
 Two solutions that differ only in such code would pass the same tests in the same way, and a mentor would give them the same feedback.
 
-The same goes for two spellings that the language's own parser reads as the same program, such as an optional trailing comma or `;`, braces around a single statement, or keyword case in a case-insensitive language.
-Each language's `transition/<language>/representer.md` lists the spellings that its representation treats as the same, in a section called "Syntactic sugar that generates the same representation" (see [Ruby's](./transition/ruby/representer.md#syntactic-sugar-that-generates-the-same-representation), for example).
-If you make the representation treat another pair of spellings as the same, add it to that list.
+The same goes for syntactic sugar that the language's own parser reads as the same program, such as an optional trailing comma or `;`, braces around a single statement, or keyword case in a case-insensitive language.
+Each language's `transition/<language>/representer.md` lists the syntactic sugar that its representation treats as the same, in a section called "Syntactic sugar that generates the same representation" (see [Ruby's](./transition/ruby/representer.md#syntactic-sugar-that-generates-the-same-representation), for example).
+If you make another piece of syntactic sugar generate the same representation, add it to that list.
 
-A merge is accepted in `differences.yml` if the solutions differ only in names, whitespace, comments, imports, quote style, how a number is written, brackets that only group, or spellings listed in the language's `transition/<language>/representer.md`.
+A merge is accepted in `differences.yml` if the solutions differ only in names, whitespace, comments, imports, quote style, how a number is written, brackets that only group, or syntactic sugar listed in the language's `transition/<language>/representer.md`.
 Any other kind of difference stays undecided until iHiD decides.
 
-Two solutions should get the same representation if a mentor would give them the same feedback, and different representations otherwise.
+Two solutions should generate the same representation if a mentor would give them the same feedback, and different representations otherwise.
 A merge is only harmful if a mentor would comment differently on the two solutions.
 
 Names follow from the same principle, and give one rule: **rename every name the solution defines, wherever it appears.**
@@ -69,11 +69,11 @@ A fixture test checks Rosetta's output for one solution against files that sit b
 Each one lives in `test/fixtures/<track>/<name>/`, and holds:
 
 - The input files, which are the solution being tested.
-- `equivalent.<ext>`: code that should get the same representation as the input. Take the input, rename the names the student chose, change the formatting, and use other spellings that the representation treats as the same.
+- `equivalent.<ext>`: code that should generate the same representation as the input. Take the input, rename the names the student chose, change the formatting, and use other syntactic sugar that the representation treats as the same.
 - `expected_mapping.json`: the mapping from placeholders to the names they replace.
 - `expected_representation.txt` (optional): the expected output, for a fixture that gives the output by hand and not as code.
 
-A new language adds a few fixtures that cover its main rules, such as renaming names, dropping comments and imports, and the spellings listed in its `transition/<language>/representer.md`.
+A new language adds a few fixtures that cover its main rules, such as renaming names, dropping comments and imports, and the syntactic sugar listed in its `transition/<language>/representer.md`.
 Request tests are separate. They live in `test/fixtures/requests/<track>/<name>/` and are described in step 4.
 
 Then create `test/languages/<track>_test.rb`:
@@ -94,9 +94,9 @@ end
 
 `upstream_tests` (in [`test/test_helper.rb`](./test/test_helper.rb)) checks three things for every fixture:
 
-1. Equivalence: the input and `equivalent.<ext>` get the same representation.
+1. Equivalence: the input and `equivalent.<ext>` generate the same representation.
 2. Mapping: the names renamed are the ones in `expected_mapping.json`.
-3. Distinctness: two fixtures get the same representation exactly when they have the same expected output.
+3. Distinctness: two fixtures generate the same representation exactly when they have the same expected output.
 
 Every fixture must pass.
 If Rosetta deliberately differs from a fixture, add a deviation that says how and why:
@@ -115,7 +115,7 @@ DEVIATIONS = {
 - `replace`: text in `equivalent.<ext>` to replace with other text, for names that Rosetta renames and the fixture keeps.
 - `add` and `remove`: names to add to or remove from the mapping in `expected_mapping.json`.
 - `parse_error: true`: the input has a syntax error that tree-sitter rejects, so it gets Basic's representation. The test checks that, and nothing else.
-- `merges_with`: other fixtures that Rosetta gives the same representation, although their expected outputs differ. Use it only for solutions that differ in code that makes no difference to them working, such as imports.
+- `merges_with`: other fixtures that generate the same representation as this one, although their expected outputs differ. Use it only for solutions that differ in code that makes no difference to them working, such as imports.
 - `why`: the reason. Every deviation needs one.
 
 If a fixture's mapping lacks names that Rosetta renames (it keeps the names of library methods, even if the solution defines them), list the fixture in `upstream_tests`'s `renamed:` argument, with one reason for all of them in `renamed_why:`.
@@ -164,7 +164,7 @@ languages/ruby/
 - `representation/` also holds the stages that only the representation needs.
 - `analysis/` also holds the Normalise stage that only the analysis needs, an `ExerciseAnalysis` with the questions and helpers shared by every exercise, and one analysis for each exercise, named after the exercise's slug ([docs/analysis.md](./docs/analysis.md) describes them). Give each exercise's analysis a test file in `test/languages/<track>/`, such as `two_fer_analysis_test.rb`.
 
-A rewrite goes in `common/normalise.rb` only if it hides no spelling that an analysis rule would need. If you aren't sure, put it in `representation/normalise.rb`.
+A rewrite goes in `common/normalise.rb` only if no analysis rule needs to see the syntactic sugar that it hides. If you aren't sure, put it in `representation/normalise.rb`.
 Every `Reorder` goes in `representation/`, and so does dropping docstrings, as the analysis may read them.
 
 Every file uses the compact module form:
@@ -216,7 +216,7 @@ Check the grammar's `queries/locals.scm` and `queries/tags.scm`, which mark the 
 The engine runs the stages and its own steps in this order:
 
 1. The engine drops the comments declared in `common/spec.rb` from each file.
-2. `common/generate_ast.rb` runs on each file. It turns tree-sitter's tree, which has every token, into the tree given by the language's own parser. It turns spellings that the parser treats as one into one tree (for Ruby, these include heredocs and strings, `%w[]` and arrays, and `do ... end` and braces). The declarations at the top of the class strip tokens, unwrap brackets that only group and write numbers as their values (see "GenerateAST's declarations" below).
+2. `common/generate_ast.rb` runs on each file. It turns tree-sitter's tree, which has every token, into the tree given by the language's own parser. It turns syntactic sugar that the parser treats as one program into one tree (for Ruby, these include heredocs and strings, `%w[]` and arrays, and `do ... end` and braces). The declarations at the top of the class strip tokens, unwrap brackets that only group and write numbers as their values (see "GenerateAST's declarations" below).
 3. `common/normalise.rb` runs on each file. It applies the equivalences that a human has decided for the language and that every output wants.
 4. The engine drops the imports from each file.
 5. `representation/normalise.rb` runs on each file. It applies the equivalences and removals that only the representation wants.
@@ -255,10 +255,10 @@ Each language file follows the style of Ruby's [`common/normalise.rb`](./lib/ros
 The comment at the top of a file says briefly why the stage exists.
 For example, all solutions pass the tests and the code is never run, so reordering only exists to group students who list things in a different order.
 The comment above each rule or method is an instruction that says what to do, such as "Mark each method..." or "Reorder the methods and other code inside classes and modules".
-Add the reason only if it isn't obvious, usually because the difference can't change whether a passing solution works, or because the language's parser treats the two spellings as one.
+Add the reason only if it isn't obvious, usually because the difference can't change whether a passing solution works, or because the language's parser reads the two pieces of syntactic sugar as the same program.
 Then show an example of the effect, in the comment block above the rule.
 Write one example per line, and use `->` for a rule that changes code from one form to another (`# if (a) return 1;  ->  if (a) { return 1; }`).
-Use `==` only where two spellings end up the same and neither is the form that the rule writes, mainly for sorting (`# {"a": 1, "b": 2} == {"b": 2, "a": 1}`).
+Use `==` only where two pieces of code end up the same and neither is the form that the rule writes, mainly for sorting (`# {"a": 1, "b": 2} == {"b": 2, "a": 1}`).
 For anything bigger, write "e.g. We convert:" followed by the code, then "internally into:" followed by the result.
 Keep the examples short, and check each one against what the code does.
 Leave no blank line between a comment and the code it describes.

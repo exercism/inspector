@@ -1,8 +1,8 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that SQLite's own parser gives.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that SQLite's own parser gives.
 module Rosetta::Languages::Sqlite::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the keywords that sit in a fixed place, because the node types
@@ -82,7 +82,7 @@ module Rosetta::Languages::Sqlite::Common
       end
     end
 
-    # Write each operator with two spellings in one way, because SQLite's
+    # Write each operator that has two forms in one of them, because SQLite's
     # tokenizer reads `==` as `=` and `<>` as `!=`.
     # a == b  ->  a = b
     # a <> b  ->  a != b

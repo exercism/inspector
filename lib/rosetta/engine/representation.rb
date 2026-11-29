@@ -83,8 +83,8 @@ module Rosetta::Engine
       # its own (see docs/code-patterns.md).
       def pattern_contexts(*contexts) = (@pattern_contexts ||= []).concat(contexts)
 
-      # The text that ends each placeholder's spelling in a code pattern,
-      # such as `name__` for `{{name}}` (see docs/code-patterns.md).
+      # The text that ends each placeholder's name in a code pattern, such as
+      # `name__` for `{{name}}` (see docs/code-patterns.md).
       def placeholder_suffix(suffix = nil)
         return @placeholder_suffix || "__" unless suffix
 

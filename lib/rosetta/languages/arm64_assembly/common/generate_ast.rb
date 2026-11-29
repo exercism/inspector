@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# a simpler tree, which gives one form to the spellings that the assembler
-# reads as the same program.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into a simpler tree, which gives one form to the syntactic
+# sugar that the assembler reads as the same program.
 module Rosetta::Languages::Arm64Assembly::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the punctuation, because the node types and fields already show it.
@@ -104,8 +104,8 @@ module Rosetta::Languages::Arm64Assembly::Common
       end
     end
 
-    # Write `.global` as `.globl`, because the assembler accepts both
-    # spellings of the same directive.
+    # Write `.global` as `.globl`, because the assembler reads both names as the
+    # same directive.
     # .global main  ->  .globl main
     def write_global_as_globl!
       captured(tree, '(directive name: (directive_name ".global") @name)').each { |name| name.text = ".globl" }

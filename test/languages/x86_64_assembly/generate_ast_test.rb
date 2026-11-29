@@ -1,7 +1,7 @@
 require_relative "stage_helper"
 
 # Tests x86-64 assembly's GenerateAST stage, which gives one tree to code that
-# differs only in layout and the spellings that NASM reads the same way.
+# differs only in layout and the syntactic sugar that NASM reads the same way.
 class X8664AssemblyGenerateASTTest < Minitest::Test
   include X8664AssemblyStages
 

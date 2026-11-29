@@ -1,10 +1,10 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the words that Tcl's own parser reads, where each word that has no
-# substitutions is its string value, and marks the names that each command
-# defines.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the words that Tcl's own parser reads, where each word
+# that has no substitutions is its string value, and marks the names that each
+# command defines.
 module Rosetta::Languages::Tcl::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the keywords that sit in a fixed place, because the node types

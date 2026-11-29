@@ -1,7 +1,7 @@
 require_relative "stage_helper"
 
-# Tests Rust's Normalise stage, which gives one form to spellings that Rust
-# reads the same way.
+# Tests Rust's Normalise stage, which gives one form to syntactic sugar that
+# Rust reads the same way.
 class RustNormaliseTest < Minitest::Test
   include RustStages
 

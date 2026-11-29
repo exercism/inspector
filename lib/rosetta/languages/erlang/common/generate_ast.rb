@@ -1,8 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that Erlang's own parser (erl_parse) gives.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that Erlang's own parser (erl_parse)
+# gives.
 module Rosetta::Languages::Erlang::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the keywords that sit in a fixed place, because the node types
@@ -56,7 +57,7 @@ module Rosetta::Languages::Erlang::Common
       "\\'" => "'"
     }.freeze
 
-    # Erlang's reserved words, which an atom can only spell in quotes.
+    # Erlang's reserved words, which can only be atoms in quotes.
     RESERVED_WORDS = [
       "after", "and", "andalso", "band", "begin", "bnot", "bor", "bsl", "bsr", "bxor", "case", "catch", "cond",
       "div", "else", "end", "fun", "if", "let", "maybe", "not", "of", "or", "orelse", "receive", "rem", "try",

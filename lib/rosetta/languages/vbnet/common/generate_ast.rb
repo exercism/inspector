@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that VB.NET's own parser (Roslyn) gives, where names and
-# keywords ignore case.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that VB.NET's own parser (Roslyn) gives,
+# where names and keywords ignore case.
 module Rosetta::Languages::VBNet::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the brackets, separators and other punctuation, because they are
@@ -185,10 +185,10 @@ module Rosetta::Languages::VBNet::Common
 
     ### Names ###
 
-    # Write every name in lower case, because VB.NET ignores the case of
-    # names, and drop the brackets that let a name spell a keyword. The
-    # grammar spells the keywords one way already. A number with a type
-    # character keeps its text, so that is written in lower case too.
+    # Write every name in lower case, because VB.NET ignores the case of names,
+    # and drop the brackets that let a keyword be used as a name. The grammar
+    # writes each keyword one way already. A number with a type character keeps
+    # its text, so that is written in lower case too.
     #
     # Dim Total = SUM(Values)  ->  Dim total = sum(values)
     # [Select]  ->  select

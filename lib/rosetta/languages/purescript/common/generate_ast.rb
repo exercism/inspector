@@ -1,8 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that the PureScript compiler's parser gives.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that the PureScript compiler's parser
+# gives.
 module Rosetta::Languages::PureScript::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the keywords that sit in a fixed place, because the node types
@@ -20,7 +21,7 @@ module Rosetta::Languages::PureScript::Common
     strip_tokens "-", only_in: [:exp_negation, :pat_negation]
 
     # Strip the brackets, separators and arrows, because they are layout.
-    # The compiler reads the Unicode spellings the same as the ASCII ones.
+    # The compiler reads the Unicode symbols the same as the ASCII ones.
     # f [a, b]  ->  (exp_apply f (exp_array a b))
     # \x → x  ->  (exp_lambda (pat_name x) x)
     strip_tokens "(", ")", "[", "]", "{", "}", ";", "|", "=", ":", "::", "∷", "->", "→", "<-", "←", "=>", "⇒",

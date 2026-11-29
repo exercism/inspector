@@ -29,7 +29,7 @@ module Rosetta::Languages::Nim::Representation
             "include {{...}}",               # «include helpers»
             "export {{...}}"                 # «export sqrt»
 
-    # Spell each placeholder in a code pattern as `wordplaceholder`, because
+    # Write each placeholder in a code pattern as `wordplaceholder`, because
     # Nim's grammar can't read a name that ends in an underscore, and
     # GenerateAST writes names in lower case.
     placeholder_suffix "placeholder"
