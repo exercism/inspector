@@ -2,7 +2,7 @@
 
 These are the Standard ML-specific changes:
 
-- **The snippet skips the `open` declarations at the top of the file**, up to the first other declaration. The original snippet extractor had no rules for Standard ML, so it showed them. For example, the snippet for this file used to start at `(* Leap years. *)` and `open Int`, and now starts at `fun isLeap year`:
+- **The snippet skips the `open` declarations at the top of the file**, up to the first other declaration. The original snippet extractor had no rules for Standard ML, so it showed them. Imports don't show how the solution works, so the snippet now starts with its own code. For example, the snippet for this file used to start at `(* Leap years. *)` and `open Int`, and now starts at `fun isLeap year`:
   ```sml
   (* Leap years. *)
   open Int

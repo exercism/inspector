@@ -2,7 +2,7 @@
 
 These are the Swift-specific changes:
 
-- **The snippet skips the imports at the top of the file**, up to the first other statement. The original snippet extractor showed them. For example, the snippet for this file used to start at `import Foundation`, and now starts at `func isLeap`:
+- **The snippet skips the imports at the top of the file**, up to the first other statement. The original snippet extractor showed them. Imports don't show how the solution works, so the snippet now starts with its own code. For example, the snippet for this file used to start at `import Foundation`, and now starts at `func isLeap`:
   ```swift
   import Foundation
 

@@ -2,7 +2,7 @@
 
 These are the Scheme-specific changes:
 
-- **The snippet skips the `import`, `use-modules` and `define-module` forms at the top of the file**, up to the first other form. The original snippet extractor showed them. For example, the snippet for this file used to start at `(define-module (leap)`, and now starts at `(define (leap? year)`:
+- **The snippet skips the `import`, `use-modules` and `define-module` forms at the top of the file**, up to the first other form. The original snippet extractor showed them. These forms only load and export code, so the snippet now starts with the solution's own code. For example, the snippet for this file used to start at `(define-module (leap)`, and now starts at `(define (leap? year)`:
   ```scheme
   (define-module (leap)
     #:export (leap?))

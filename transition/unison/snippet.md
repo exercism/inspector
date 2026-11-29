@@ -2,7 +2,7 @@
 
 These are the Unison-specific changes:
 
-- **The snippet keeps a `use` clause inside a definition.** The original snippet extractor left out every line that started with `use`, wherever it was. The snippet now skips only the `use` clauses at the top of the file, up to the first other statement. For example, the snippet for this file used to leave out `use Nat +`, and now keeps it:
+- **The snippet keeps a `use` clause inside a definition.** The original snippet extractor left out every line that started with `use`, wherever it was. The snippet now skips only the `use` clauses at the top of the file, up to the first other statement, and keeps the rest of the code as it was written. For example, the snippet for this file used to leave out `use Nat +`, and now keeps it:
   ```unison
   use List map
 
