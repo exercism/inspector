@@ -4,9 +4,9 @@ D had no representer of its own, so the track used Basic. These are the D-specif
 
 - **Line breaks no longer make a difference.** For example, `bool f(int y) { return y > 1; }` on one line and the same function with its `{` on a line of its own used to get different representations, and now share one.
 - **Rosetta renames every kind of name the solution defines.** Basic renamed none. Rosetta renames the module, functions, types, enum members, constants, aliases, template parameters, variables, parameters (including those of function literals), `foreach` variables, caught exceptions and labels. For example, `foreach (i; xs) { writeln(i); }` and `foreach (j; xs) { writeln(j); }` used to get different representations, and now share one. `writeln` keeps its name.
-- **A function body after `=>` is the same as the body in braces with `return`.** For example, `int f(int x) => x * 2;` and `int f(int x) { return x * 2; }` used to get different representations, and now share one.
-- **Brackets around a function literal's single parameter make no difference.** For example, `xs.map!((x) => x * 2)` and `xs.map!(x => x * 2)` now share a representation.
-- **Brackets around a single template argument make no difference.** For example, `s.to!int` and `s.to!(int)` now share a representation.
+- **A function body after `=>` is the same as the body in braces with `return`.** For example, `int f(int x) => x * 2;` and `int f(int x) { return x * 2; }` used to get different representations, and now share one. D reads both as the same function.
+- **Brackets around a function literal's single parameter make no difference.** For example, `xs.map!((x) => x * 2)` and `xs.map!(x => x * 2)` now share a representation. The brackets are optional around a single parameter.
+- **Brackets around a single template argument make no difference.** For example, `s.to!int` and `s.to!(int)` now share a representation. D reads both as the same template argument.
 - **Every D solution will get a new representation**, because D's version goes from Basic's 5 to 6.
 
 ## Global changes
