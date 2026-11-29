@@ -8,7 +8,7 @@ Website-copy has no text for any Kotlin comment, so the keys have no `.md` files
 Students no longer get these comments:
 
 - `kotlin.two_fer.no_inferrence_type` asked for the return type to be left out. The track's stub and example solution both declare `: String`, so every student who kept the stub's signature got it. For example, `fun twofer(name: String = "you"): String = "One for $name, one for me."` used to get this comment, and now gets none.
-- The original analyzer gave an empty comment, which referred the solution to a mentor, to every solution that passed its other rules and didn't match its one optimal solution. For example, `fun twofer(name: String = "you") = "One for $name, one for me.".trim()` used to get an empty comment, and now gets none.
+- The original analyzer gave an empty comment, which referred the solution to a mentor, to every solution that passed its other rules and didn't match its one optimal solution. For example, `fun twofer(name: String = "you") = "One for $name, one for me.".trim()` used to get an empty comment, and now gets none. The website no longer reads the analysis's status, and the comment flagged correct solutions written another way.
 - `kotlin.general.no_func` and `kotlin.two_fer.no_default_value` only fired on solutions that fail their tests, so they're gone. `kotlin.two_fer.wrong_param` no longer fires on a `twofer` with no parameters, for the same reason. For example, `fun twofer() = "One for you, one for me."` on its own used to get `kotlin.two_fer.wrong_param`, and now gets no comment.
 
 The following comments now fire on more solutions:
