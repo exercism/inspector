@@ -11,7 +11,7 @@ The counts come from a text search of the 400 golden solutions.
 2. **Drop the class's `FINAL` and `CREATE PUBLIC` options, and treat the `PUBLIC`, `PROTECTED` and `PRIVATE` sections as one.** The tests only call the public methods, so where a helper method or attribute is declared makes no difference to whether the solution works. 292 golden solutions have a `PRIVATE SECTION`.
 3. **Drop `me->` before an attribute or method of the class itself.** `me->count` and `count` are the same attribute, unless a local variable has the same name. 11 golden solutions use `me->`.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 4. **Write `ADD 1 TO x` and `x = x + 1` as `x += 1`.** All three change `x` in the same way. 7 golden solutions use `ADD`, 48 use `+=`, and 72 use the long form.
 5. **Write `'X'` as `abap_true`, and `' '` or `''` as `abap_false`.** `abap_true` is a constant with the value `'X'`, and `abap_false` is a blank. 42 golden solutions use `abap_true`, and 6 compare with `'X'`.

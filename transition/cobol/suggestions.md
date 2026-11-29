@@ -5,7 +5,7 @@ These are changes that could improve it.
 None of them is in Rosetta yet, because a change to COBOL's own behaviour needs a human to decide it.
 The counts come from a text search of the 193 golden solutions, so they are approximate.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 1. **Write an `END-IF` before a full stop as nothing.** A full stop ends every open `IF`, so `IF A MOVE 1 TO X END-IF.` and `IF A MOVE 1 TO X.` are the same program. Today they stay apart, because a mentor might comment on the explicit scope terminator. 62 golden solutions end an `IF` with `END-IF.`. The same goes for `END-PERFORM.`, `END-EVALUATE.` and the other scope terminators.
 2. **Drop an empty ENVIRONMENT DIVISION or CONFIGURATION SECTION header.** `ENVIRONMENT DIVISION.` with nothing after it makes no difference to the program, and the compiler reads the program the same without it. 112 golden solutions have an ENVIRONMENT DIVISION, and 109 of them are empty, or hold only the REPOSITORY paragraph that Rosetta drops.

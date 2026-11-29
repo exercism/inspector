@@ -11,16 +11,16 @@ None of them is made, because a change to Elixir's own behaviour needs the maint
 3. **Rename parametrised types and callbacks.** `@type t(a) :: ...` and `@callback f(x) :: y` define `t` and `f`, but only a type without parameters counts as a definition. No golden solution has a parametrised type, and every callback in the golden data is implemented with a `def`, which renames it.
 4. **Rename attributes that are set but never read.** An attribute counts as defined only if the solution reads it, so that Elixir's own attributes (`@impl`, `@behaviour`, `@enforce_keys`) keep their names without a list.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
-Elixir's parser gives each of these pairs the same tree. No golden solution writes the second spelling, so they stay apart:
+Elixir's parser gives each of these pairs the same tree. No golden solution writes the second form, so they stay apart:
 
 5. A charlist and its list of code points, such as `'ab'` and `[97, 98]`. Only `''` is `[]`.
 6. `try(do: a, rescue: (e -> e))` and `try do a rescue e -> e end`. Only `do:` and `else:` are read as blocks.
 7. `["a b": 1]` and `[{:"a b", 1}]`, and `%{m | :a => 1}` and `%{m | a: 1}`.
 8. **Read every escape.** Only `\n`, `\t`, `\r`, `\s`, `\e`, `\0`, `\\`, `\"`, `\'` and `\#` are read, so `"\x41"` and `"A"`, and `"A"` and `"A"`, stay apart.
 
-## Spellings that are merged today
+## Syntactic sugar that is merged today
 
 9. `Mod.f` and `Mod.f()` get the same tree, because Elixir's parser gives them one. A mentor might suggest the brackets, which the formatter adds.
 

@@ -14,7 +14,7 @@ The counts come from the 388 golden solutions.
 5. **Drop the empty brackets before a trailing lambda.** `xs.forEach() { println(it) }` and `xs.forEach { println(it) }` make the same call.
 6. **Drop the `: Unit` return type.** `fun f(): Unit { }` and `fun f() { }` declare the same function.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 7. **Put braces around the body of each `if`, `else`, `when` branch and loop.** `if (a) b() else c()` and `if (a) { b() } else { c() }` mean the same, and a block's value is its last expression. Java and Wren do this with `add_braces_to`.
 8. **Write `it` and a lambda's single named parameter the same way.** `xs.map { it * 2 }` and `xs.map { x -> x * 2 }` are the same lambda. The engine would rename `x` and keep `it`, so they stay apart today. 146 golden solutions use `it` and 128 name a lambda parameter, so this could join many solutions.

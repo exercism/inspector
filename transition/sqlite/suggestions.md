@@ -10,7 +10,7 @@ The counts come from the 328 golden solutions.
 1. **Drop the sqlite shell's dot-commands.** Six golden solutions start with lines such as `.mode csv` or `.import data.csv bob`, which repeat the setup that the tests already do. They aren't SQL, so a mentor would ignore them.
 2. **Drop `ASC` after an `ORDER BY` term.** `ORDER BY a ASC` and `ORDER BY a` sort the same way, because ascending is the default. SQLite's parser marks the two differently, so they stay apart today. 11 golden solutions write `ASC`.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 3. **Read a double-quoted text as a string if no column has that name.** SQLite reads `"single-square"` as a name if the table has such a column, and as the string `'single-square'` otherwise. 126 golden solutions use double quotes, mostly for strings such as `WHERE task = "total"`. Rosetta never reads the exercise's schema, so today a double-quoted text gets a node of its own and stays apart from both a name and a string.
 4. **Read a double-quoted name in any case.** SQLite matches `"Input"` to the column `input`, as it does for names without quotes. Today a double-quoted name keeps its case.

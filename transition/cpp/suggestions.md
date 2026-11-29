@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to C++'s own behaviour needs the maintainers to decide it.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 1. **Drop brackets that only group.** `(a % 4 == 0) && b` and `a % 4 == 0 && b` mean the same, and the tree's shape already shows the grouping. Most other languages drop these brackets.
 2. **Read character literals as values.** `'A'`, `'\x41'` and `'\101'` are the same character, and only strings are read today.

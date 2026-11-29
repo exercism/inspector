@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to Haskell's own behaviour needs the maintainers to decide it.
 
-## Spellings that GHC reads as the same
+## Syntactic sugar that GHC reads as the same
 
 1. **Group operators by their fixity.** The grammar reads every chain of operators from the right, so `a * b + c` comes out as `a * (b + c)`. Rosetta therefore keeps the brackets around an operator expression inside another one, and `a + (b * c)` stays apart from `a + b * c`, although GHC reads them the same. Regrouping by the Prelude's fixities, as F#'s GenerateAST does, would merge them. A solution can declare its own fixities, so regrouping would have to read `infixl` and `infixr` declarations too.
 2. **Read a tight dot before arguments as composition.** `f.g x` means `f . (g x)`, but the grammar reads it as a record field applied to `x`, so it stays apart from `f . g x`. Today only a tight dot with no arguments after it, such as `not.isSpace`, is composition.

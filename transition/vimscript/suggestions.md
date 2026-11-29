@@ -9,9 +9,9 @@ None of them is made, because a change to Vimscript's own behaviour needs the ma
 1. **Represent Vim9 script.** Five golden solutions are Vim9 script, and they get Basic's representation, because the grammar reads `def`, `var` and the types as plain words. Basic also keeps their `#` comments, because Rouge's Vimscript lexer only knows `"` comments. A grammar that parses Vim9 script would give them a tree, and `comment_text` could drop their comments in the meantime.
 2. **Rename the names in commands the grammar doesn't know.** The grammar reads the arguments of commands such as `lockvar` as words, so `lockvar s:prototype` keeps the name `prototype` while the rest of the solution renames it. One golden solution (custom-set) uses `lockvar`.
 
-## Spellings that Vim reads as the same
+## Syntactic sugar that Vim reads as the same
 
-3. **Write a method call as a call.** Vim runs `a:list->sort()` as `sort(a:list)`, and `x->f(y)` as `f(x, y)`. Today the two spellings stay apart. 79 method calls appear in the golden solutions. Mentors may comment on the choice.
+3. **Write a method call as a call.** Vim runs `a:list->sort()` as `sort(a:list)`, and `x->f(y)` as `f(x, y)`. Today the method call and the plain call stay apart. 79 method calls appear in the golden solutions. Mentors may comment on the choice.
 4. **Write a member access with a name as an index.** For a dictionary, `d.key` is `d['key']`. The grammar can't tell a dictionary from a string, for which `d.key` is a concatenation, so the two stay apart. Rosetta also renames a member name the solution assigns to (`let self.count = 0`), and keeps a key written as a string (`{'count': 0}`), so the same member can have a placeholder in one solution and its name in another.
 5. **Write a number key as a string.** Vim turns each dictionary key into a string, so `{1: 'a'}` and `{'1': 'a'}` are the same dictionary.
 6. **Treat `+1` and `+ 1` as the same.** Rosetta writes the number `+1` as `1`, and keeps `+ 1` as a plus sign on `1`. They have the same value.

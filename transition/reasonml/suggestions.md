@@ -5,7 +5,7 @@ These are changes that could improve it.
 None of them is made, because a change to ReasonML's own behaviour needs the maintainers to decide it.
 The counts come from the 178 golden solution files.
 
-## Spellings that Reason's parser may read as the same
+## Syntactic sugar that Reason's parser may read as the same
 
 1. **Write `let f(x) = e` as `let f = (x) => e`.** Both define the same function. 1 golden solution uses the first form.
 2. **Write `f(())` as `f()`.** Both call `f` with the unit value. No golden solution passes `()` in brackets.

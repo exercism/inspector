@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to C#'s own behaviour needs the maintainers to decide it.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 1. **Write every .NET type name as its keyword.** Only `String` becomes `string`. `Int32` and `int`, or `Boolean` and `bool`, name the same type, so they could become one too. No golden solution is split by this.
 2. **Drop the brackets around a lambda's single parameter.** `(x) => x` and `x => x` mean the same, and Roslyn's simplifier can drop the brackets.

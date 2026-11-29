@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to F#'s own behaviour needs the maintainers to decide it.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 The F# compiler's parser gives each of these pairs the same tree, but the grammar doesn't, so they stay apart:
 

@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to Crystal's own behaviour needs the maintainers to decide it.
 
-## Spellings that the parser reads as the same
+## Syntactic sugar that the parser reads as the same
 
 1. **Write a ternary as an `if`.** Crystal's parser reads `a ? b : c` as `if a; b; else; c; end`. Today the two stay apart.
 2. **Write an `elsif` as an `if` inside an `else`.** The parser reads `if a; b; elsif c; d; end` as `if a; b; else; if c; d; end; end`.

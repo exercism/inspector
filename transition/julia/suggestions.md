@@ -14,10 +14,10 @@ The counts come from the 392 golden solutions.
 5. **Drop type annotations on parameters and return values.** `f(x::Int)` and `f(x)` behave the same for a solution that passes its tests, unless the solution defines several methods for one function and relies on dispatch. This needs care for that reason.
 6. **Drop the `Base.` before a function that a solution extends.** `Base.show(io::IO, c::Clock)` and `show(io::IO, c::Clock)` after `import Base: show` define the same method. Today the first keeps `show` and the second renames it.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 7. **Write a short function and a `function` block the same way.** `f(x) = x + 1` and `function f(x) x + 1 end` define the same method. Julia's parser gives them different heads (`=` and `function`), so they stay apart today.
-8. **Write an anonymous function the same way in every spelling.** `x -> x + 1` and `function (x) x + 1 end` make the same function.
+8. **Write an anonymous function the same way, whichever syntactic sugar it uses.** `x -> x + 1` and `function (x) x + 1 end` make the same function.
 9. **Write `if` and a ternary the same way.** `a ? b : c` and `if a b else c end` give the same value.
 10. **Write a `do` block and an anonymous function argument the same way.** `map(xs) do x x * 2 end` and `map(x -> x * 2, xs)` make the same call.
 11. **Write keyword arguments in a call the same way.** In a call, `f(a; b = 1)` and `f(a, b = 1)` pass `b` as a keyword either way. In a function's signature they differ, so this would apply only to calls.

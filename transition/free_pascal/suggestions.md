@@ -10,7 +10,7 @@ The counts come from the 103 golden solution files.
 1. **Drop the `interface` section's declarations.** Every unit repeats each function's header in its `interface` section, and the tests need those headers, so a solution can't leave them out. Today a solution's headers count twice. All 103 golden solutions have an `interface` section.
 2. **Drop `const` before a parameter.** `function f(const s: string)` and `function f(s: string)` give the same result, because a solution that compiles never assigns to a `const` parameter. 100 golden solutions use `const` parameters, and the exercises' stubs write them. A mentor may comment on `const`, which is the reason to keep it.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 3. **Write `a += b` as `a := a + b`.** Free Pascal's parser turns `+=`, `-=`, `*=` and `/=` into the longer form. 13 golden solutions use one of them.
 4. **Write a call with empty brackets without them.** `Halt()` and `Halt` call the same procedure. 4 golden solutions write empty brackets. A bare name can also be a variable, so the rule could only drop the brackets.

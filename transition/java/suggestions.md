@@ -4,11 +4,11 @@
 These are changes that could improve it.
 None of them is made, because a change to Java's own behaviour needs the maintainers to decide it.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 1. **Read character literals and text blocks as values.** `'\u0041'` and `'A'` are the same character, and a text block has the same value as a string with the same text. Only regular strings are read today. No golden solution writes either with an escape.
 2. **Drop `this.` before a member.** `this.count` and `count` name the same field when no parameter or local variable has that name, and the engine already gives a field and a parameter with the same name one placeholder. C# drops `this.`.
-3. **Read hexadecimal decimals as values.** `0x1p3` and `8.0` are the same `double`, and only decimal spellings are read today.
+3. **Read hexadecimal decimals as values.** `0x1p3` and `8.0` are the same `double`, and today Rosetta reads only decimals written in base 10.
 
 ## Names
 

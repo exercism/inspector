@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to Rust's own behaviour needs the maintainers to decide it.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 1. **Read character literals as values.** `'\''` and `'\x27'` are the same character, but only strings are read today.
 2. **Drop a `return` at the end of a function.** `return x;` as a function's last statement and a final `x` give the same result, and Clippy asks for the second.

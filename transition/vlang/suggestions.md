@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to V's own behaviour needs the maintainers to decide it.
 
-## Spellings that V reads as the same
+## Syntactic sugar that V reads as the same
 
 1. **Drop `module main`.** V's parser gives a file without a module clause the module `main`, so `module main` changes nothing. Today a solution without it stays apart from one with it. One golden solution (nucleotide-count, meteoraxv) has no module clause.
 2. **Read `'$a.b'` as `'${a.b}'`.** V's parser reads a `$` followed by a field access as an interpolation of that field. Today only `$name` on its own is read as an interpolation, and the rest stays as it is written. No golden solution uses the longer form.

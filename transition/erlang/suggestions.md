@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to Erlang's own behaviour needs the maintainers to decide it.
 
-## Spellings that Erlang's compiler reads as the same
+## Syntactic sugar that Erlang's compiler reads as the same
 
 1. **Expand the solution's macros.** Erlang's preprocessor replaces `?LIMIT` with the code given in `-define(LIMIT, 10).` before the parser sees it, so `X > ?LIMIT` and `X > 10` compile to the same code. Today the macro stays a call to a macro. One golden solution (isogram) defines a macro.
 2. **Write `?MODULE` as the module's name.** `?MODULE:f()` and `leap:f()` call the same function in the module `leap`.

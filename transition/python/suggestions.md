@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to Python's own behaviour needs the maintainers to decide it.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 1. **Drop a stray `pass`.** A `pass` in a body that has other statements does nothing, but it keeps a solution apart from the same code without it. 7 golden solutions have one.
 2. **Merge `u"a"` and `"a"`, and an f-string with no substitutions and a plain string.** Python's parser records the `u` prefix and the f-string, so they stay apart, although `u"a"` and `"a"` are the same string, and so are `f"a"` and `"a"`. No golden solution writes either.

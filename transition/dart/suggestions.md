@@ -3,7 +3,7 @@
 These are improvements to Dart's representation for the maintainers to discuss.
 None of them is in Rosetta yet.
 
-- **Arrow bodies.** `int f() => 1;` and `int f() { return 1; }` stay apart, and so do `(x) => x` and `(x) { return x; }`. Writing an arrow body as a block that returns its expression would make them the same. The two spellings run the same way, but a mentor might comment on a long body written as an arrow.
+- **Arrow bodies.** `int f() => 1;` and `int f() { return 1; }` stay apart, and so do `(x) => x` and `(x) { return x; }`. Writing an arrow body as a block that returns its expression would make them the same. The two pieces of syntactic sugar run the same way, but a mentor might comment on a long body written as an arrow.
 - **Optional `new` and `const`.** `new Duration(seconds: 1)` and `Duration(seconds: 1)` stay apart, and so does a `const` inside a list that is already `const`. Since Dart 2, both keywords are optional in these places and change nothing, so dropping them would make the solutions the same.
 - **Local variable types.** `var x = 1;`, `int x = 1;` and `final x = 1;` stay apart. The first two give `x` the same type, so they could become one. Merging `final` with them is a larger decision, because a mentor might suggest `final` for a variable that never changes.
 - **Explicit `this`.** Inside a class, `this.count` and `count` stay apart when no local variable is called `count`. Dropping `this.` there would make them the same, but Rosetta would have to know which names are local in each method.

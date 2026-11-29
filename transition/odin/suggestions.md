@@ -10,11 +10,11 @@ The counts come from a text search of the 160 golden solutions.
 1. **Drop `@(private)` and other attributes that only change visibility or linking.** A helper's visibility makes no difference to whether the solution works. 3 golden solutions use `@(private)`, and 7 use an attribute of some kind.
 2. **Drop `#partial` and other tags that only change what the compiler checks.** `#partial switch` only turns off the check that every case is handled. 2 golden solutions use it.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 3. **Write `x: T = v` as `x := T(v)`, and `x: int = 0` as `x := 0`.** Both declare a variable of the same type with the same value. 14 golden solutions declare a variable with both a type and a value.
 4. **Write `x: T` as `x := T{}`, or the other way round.** Both declare a variable that holds the zero value of `T`. 25 golden solutions declare a variable with a type and no value.
-5. **Write `proc(a: int, b: int)` as `proc(a, b: int)`.** Both declare two parameters of the same type. 16 golden solutions use each spelling.
+5. **Write `proc(a: int, b: int)` as `proc(a, b: int)`.** Both declare two parameters of the same type. 16 golden solutions use each of them.
 6. **Write `cast(T)x` as `T(x)`.** Both convert `x` to `T`. 2 golden solutions use `cast`, and 32 use a conversion such as `f64(x)`.
 7. **Write `x = x + 1` as `x += 1`.** Both change `x` in the same way. 3 golden solutions use the long form, and 54 use an operator such as `+=`.
 8. **Write `else { if c { ... } }` as `else if c { ... }`.** Both run the same code, but Odin's parser reads the first as a block that holds an `if`.

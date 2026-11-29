@@ -5,7 +5,7 @@ These are changes that could improve it.
 None of them is in Rosetta yet, because a change to Pharo Smalltalk's own behaviour needs a human to decide it.
 The counts come from a text search of the 115 golden solutions, so they are approximate.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 1. **Drop the method categories.** A category such as `{ #category : #accessing }` above a method only files the method in the browser, so `{ #category : #accessing }` and `{ #category : 'as yet unclassified' }` make no difference to the solution working. Today two solutions with the same code and different categories stay apart. The golden solutions have 381 method categories.
 2. **Drop the `#category`, `#package` and `#tag` of a class header.** These name the package that holds the class, as in `#category : #'Exercise@TwoFer'`, and make no difference to the solution working. Most golden solutions use the exercise's own package, so this would merge few of them.

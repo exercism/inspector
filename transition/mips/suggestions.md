@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to MIPS's own behaviour needs the maintainers to decide it.
 
-## Spellings that the assembler reads as the same
+## Syntactic sugar that the assembler reads as the same
 
 1. **Write each register by its name.** The assembler reads `$0` as `$zero` and `$8` as `$t0`. The golden solutions use `$0` 134 times. Today `add $t0, $t1, $0` and `add $t0, $t1, $zero` stay apart. Mentors may comment on numbered registers, so this is a judgement call.
 2. **Write an address without an offset with the offset `0`.** The assembler reads `lw $t1, ($t0)` as `lw $t1, 0($t0)`. The golden solutions use the short form 86 times.

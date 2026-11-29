@@ -5,7 +5,7 @@ These are changes that could improve it.
 None of them is made, because a change to jq's own behaviour needs the maintainers to decide it.
 The counts come from the 379 golden solutions that parse.
 
-## Spellings that mean the same
+## Syntactic sugar that means the same
 
 1. **Write `1` and `1.0` the same way.** jq stores every number as a decimal, so the two give the same results in arithmetic and comparisons. jq 1.7 can print a literal as it is written, so `1.0` on its own prints as `1.0`. No golden solution writes a whole number with `.0`.
 2. **Write `..` as a call to `recurse`.** jq's parser reads `..` as `recurse`, so the two run the same code. 1 golden solution uses `..` and 1 calls `recurse`.
