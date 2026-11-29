@@ -31,7 +31,7 @@ Common Lisp's reader reads each of these pairs as the same forms, so Rosetta giv
 - Symbol case: `(CAR x)` → `(car x)`, and `:Key` → `:key`.
 - A quote mark and the form it stands for: `'(1 2)` → `(quote (1 2))`, and `#'car` → `(function car)`.
 - `#'` before a lambda: `#'(lambda (y) y)` → `(lambda (y) y)`.
-- The spellings of `nil`: `NIL`, `()`, `'()` and `'nil` → `nil`.
+- Syntactic sugar for `nil`: `NIL`, `()`, `'()` and `'nil` → `nil`.
 - The `cl` package on a symbol: `cl:car` and `common-lisp:car` → `car`.
 - The name of the standard package: `:common-lisp` → `:cl`.
 - `#:` before a keyword: `#:p` → `:p`.

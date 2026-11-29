@@ -26,7 +26,7 @@ OCaml's parser reads each of these pairs as the same program, so Rosetta gives t
 Basic gave each pair two representations.
 
 - Quote style: `{|you|}` → `"you"`, and `{x|you|x}` → `"you"`.
-- An escape and the character it stands for: `{|say "hi"|}` → `"say \"hi\""`. Rosetta reads `\n`, `\t`, `\r`, `\b`, `\\`, `\"`, `\'` and `\ `, and any other escape keeps its spelling. A character keeps its text, so `'a'` and `"a"` stay apart.
+- An escape and the character it stands for: `{|say "hi"|}` → `"say \"hi\""`. Rosetta reads `\n`, `\t`, `\r`, `\b`, `\\`, `\"`, `\'` and `\ `, and any other escape stays as written. A character keeps its text, so `'a'` and `"a"` stay apart.
 - A backslash at the end of a line inside a string: `"a\` followed by a new line and `b"` → `"ab"`.
 - Number syntax: `1_000` → `1000`, `0x1F` → `31`, `0o17` → `15`, `0b101` → `5`, `1.` → `1.0`, `1.50` → `1.5` and `1e3` → `1000.`. An integer stays apart from a float, and a number with a type suffix, such as `10L`, keeps its text.
 - Brackets that only group: `(a * b) + c` → `a * b + c`, `g (x)` → `g x`, and `begin a * b end` → `(a * b)`.

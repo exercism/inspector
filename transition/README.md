@@ -18,7 +18,7 @@ Each language's files list only that language's own differences.
 
 ### Summary
 
-- **Representer:** We strip comments and imports, normalise names, quote style, number spelling and grouping brackets.
+- **Representer:** We strip comments and imports, normalise names, quote style, number syntax and grouping brackets.
 - **Analyzer:** We've removed comments on failing solutions (never shown to students) and exemplar-matching celebratory comments (we'll do this globally at the website level instead).
 - **Analyzer:** a solution can get a single essential comment or several other comments (analyzers were split on this, but this was the desired original behaviour).
 - **Analyzer:** only the solution's main file is analysed.
@@ -34,7 +34,7 @@ As a reminder, the purpose of representations is to group solutions that are mat
 - **Imports.** We strip these too. A solution that passes its tests has already loaded what it needs, so its imports don't tell us anything about its approach. In Ruby, `require "set"` followed by `x = Set.new` is the same as `x = Set.new` on its own.
 - **Names.** We replace every name the student defines with a placeholder, so `def f(a) = a` and `def g(b) = b` are the same. Names that come from the language or a library keep their names, so `xs.size` stays `xs.size`.
 - **Quote style.** If a language has several ways to quote a string, we treat them all the same. In Ruby, `'you'` and `"you"` are the same, and so are `"a\sb"` and `"a b"`.
-- **Number spelling.** If a language has several ways to write a number, we treat them the same, as long as the language reads them as the same value of the same type. In Ruby, `1_000`, `1000` and `0x3E8` are the same, but `1000` and `1000.0` are not (one is an integer and the other a float).
+- **Number syntax.** If a language has several ways to write a number, we treat them the same, as long as the language reads them as the same value of the same type. In Ruby, `1_000`, `1000` and `0x3E8` are the same, but `1000` and `1000.0` are not (one is an integer and the other a float).
 - **Grouping brackets.** Brackets that only group make no difference, so in Ruby `x = (a * b) + c` and `x = a * b + c` are the same.
 - **File names and order.** We read every source file the student submits (apart from tests and config), and join them in an order based on their code. So the same code split into `leap.rb` and `helper.rb`, or into `leap.rb` and `utils.rb`, is the same.
 - **Line endings.** Windows (`\r\n`) and Unix (`\n`) line endings are the same.

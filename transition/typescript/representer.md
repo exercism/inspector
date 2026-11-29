@@ -2,7 +2,7 @@
 
 These are the TypeScript-specific changes:
 
-- **A string is its value.** The original representer printed each string's source text as well as its value, so it kept different spellings apart. For example, `const x = 'a';`, `const x = "a";` and ``const x = `a`;`` used to get different representations, and now generate the same representation. So do `const x = "\x41";` and `const x = "A";`.
+- **A string is its value.** The original representer printed each string's source text as well as its value, so it kept different syntactic sugar apart. For example, `const x = 'a';`, `const x = "a";` and ``const x = `a`;`` used to get different representations, and now generate the same representation. So do `const x = "\x41";` and `const x = "A";`.
 - **A number is its value.** JavaScript has one number type, so `1_000`, `1000.0`, `1e3` and `0x3E8` are the same number. The original representer printed each number's source text too. For example, `const x = 1_000;` and `const x = 0x3E8;` used to get different representations, and now generate the same representation.
 - **Empty statements make no difference.** The original representer kept each one. The empty parts of a `for`, as in `for (;; i++)`, still count. For example, `const x = 1;;` and `const x = 1;` now generate the same representation.
 - **A private name such as `#count` gets a placeholder**, because the solution defines it. The original representer kept it. For example, `class A { #count = 0; f() { return this.#count; } }` and `class A { #n = 0; f() { return this.#n; } }` now generate the same representation.
@@ -22,7 +22,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 TypeScript's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-The old representer did the same, apart from quote style, escapes, number spelling and empty statements.
+The old representer did the same, apart from quote style, escapes, number syntax and empty statements.
 
 - Quote style: `'you'` → `"you"`, and `` `you` `` → `"you"`.
 - An escape in a string and the character it stands for: `"\x41"` → `"A"`, `"\u{41}"` → `"A"`, `'it\'s'` → `"it's"`, and `"a\nb"` → a template with a real line break.

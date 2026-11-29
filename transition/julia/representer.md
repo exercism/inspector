@@ -27,7 +27,7 @@ Basic gave each pair two representations.
 - Quote style: `"""you"""` → `"you"`. A triple-quoted string that spans lines keeps its text as written, because Julia removes its indentation.
 - An escape and the character it stands for: `"\u41"` → `"A"`, and `'\u41'` → `'A'`. A character stays apart from a string with the same text, and prefixed strings, such as `r"a"` and `raw"a"`, keep their text.
 - Brackets around an interpolated name: `"a$(b)"` → `"a$b"`.
-- Number syntax: `1_000` → `1000`, `1.50` → `1.5`, `1.` → `1.0` and `1e3` → `1000.0`. Hexadecimal, octal and binary integers and `Float32`s keep their text, because their spelling sets their type, so `0x1F` and `31` stay apart.
+- Number syntax: `1_000` → `1000`, `1.50` → `1.5`, `1.` → `1.0` and `1e3` → `1000.0`. Hexadecimal, octal and binary integers and `Float32`s keep their text, because the way they're written sets their type, so `0x1F` and `31` stay apart.
 - Brackets that only group: `(a * b) + c` → `a * b + c`.
 - A trailing comma after the last item: `[1, 2,]` → `[1, 2]`, `(1, 2,)` → `(1, 2)` and `f(a, b,)` → `f(a, b)`.
 - A `;` at the end of a statement: `a = 1;` → `a = 1`. The `;` before keyword arguments and the `;` in a matrix stay.

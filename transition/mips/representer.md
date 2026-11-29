@@ -25,7 +25,7 @@ Basic gave each pair two representations.
 
 - Operands split by spaces or by commas: `addi $t0 $zero 400` → `addi $t0, $zero, 400`.
 - Number syntax: `0x1F` → `31`, `010` → `8` and `1.50` → `1.5`. The assembler reads a number that starts with `0` as octal.
-- An escape and the character it stands for: `"a\n"` → `"a` followed by a line break and `"`. Rosetta reads `\n`, `\t`, `\\` and `\"`, and any other escape keeps its spelling. A character keeps its quotes, so `'A'` and `65` stay apart.
+- An escape and the character it stands for: `"a\n"` → `"a` followed by a line break and `"`. Rosetta reads `\n`, `\t`, `\\` and `\"`, and any other escape stays as written. A character keeps its quotes, so `'A'` and `65` stay apart.
 - A space before the brackets of a macro call: `store ('A')` → `store('A')`.
 - Brackets after a macro with no arguments: `clear()` → `clear`.
 - A space before a label's colon: `loop :` → `loop:`.

@@ -23,7 +23,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 F#'s parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-The original representer did the same for escapes, number spelling, the `|` before the first case and the separators in a list, because it printed the code again with Fantomas.
+The original representer did the same for escapes, number syntax, the `|` before the first case and the separators in a list, because it printed the code again with Fantomas.
 
 - Quote style: `@"a""b"` → `"a\"b"`, and `"""a"b"""` → `"a\"b"`.
 - An escape and the character it stands for: `"\x41"` → `"A"`, and `"B"` → `"B"`.

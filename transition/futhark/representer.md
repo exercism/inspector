@@ -9,7 +9,7 @@ These are the Futhark-specific changes from Basic:
 - **The `in` between two `let`s no longer matters.** For example, `let a = 1 in let b = 2 in b` and `let a = 1 let b = 2 in b` now generate the same representation. Futhark's parser reads both as the same code.
 - **A comma after the last item no longer matters.** For example, `[1, 2,]` and `[1, 2]` now generate the same representation, and so do `{a = 1,}` and `{a = 1}`. Futhark's parser ignores the comma.
 - **A number keeps its type suffix.** We write each number as its value, so `0x80u32` and `128u32` now generate the same representation, but `1i32`, `1i64` and `1` stay apart. Numbers of different types can behave differently, so Basic kept them apart too.
-- **Only `\n` escapes are read.** Any other escape keeps its spelling, and a character such as `'a'` stays apart from the string `"a"`. Basic kept every escape as written, and a character and a string are different types.
+- **Only `\n` escapes are read.** Any other escape stays as written, and a character such as `'a'` stays apart from the string `"a"`. Basic kept every escape as written, and a character and a string are different types.
 
 ## Global changes
 

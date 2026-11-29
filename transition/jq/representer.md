@@ -30,6 +30,6 @@ Basic gave each pair two representations.
 - `?` and `try`: `.a?` → `try .a`.
 - `elif` and an `if` inside the `else`: `if . then 1 elif . then 2 else 3 end` → `if . then 1 else if . then 2 else 3 end end`.
 - An `if` without an `else`: `if . then 1 end` → `if . then 1 else . end`.
-- An escape and the character it stands for: `"a\nb"` → the string with a real line break. Rosetta reads `\n`, `\"` and `\\`, and any other escape keeps its spelling.
+- An escape and the character it stands for: `"a\nb"` → the string with a real line break. Rosetta reads `\n`, `\"` and `\\`, and any other escape stays as written.
 - Number syntax: `.8` → `0.8`, `1.50` → `1.5` and `1e3` → `1000.0`. `1` and `1.0` stay apart.
 - Brackets that only group: `{a: (.b)}` → `{a: .b}`, and `. * (2)` → `. * 2`.

@@ -7,7 +7,7 @@ These are the Odin-specific changes:
 - **A `do` is the same as braces.** For example, `if x > 1 do return 1` and `if x > 1 { return 1 }` used to get different representations, and now generate the same representation. Odin's parser reads both as the same block.
 - **The two ternaries are the same.** For example, `return 1 if b > 0 else 2` and `return b > 0 ? 1 : 2` now generate the same representation. Both pick the same value in the same way.
 - **A single result in brackets is the same as one without.** For example, `proc() -> (int)` and `proc() -> int` now generate the same representation. The brackets of a type assertion such as `v.(int)` still count.
-- **Raw strings and escapes are read as their text.** For example, `` x :: `a` `` and `x :: "\x61"` used to get different representations, and now generate the same representation. An escape for a byte above 127, such as `"\xff"`, keeps its spelling.
+- **Raw strings and escapes are read as their text.** For example, `` x :: `a` `` and `x :: "\x61"` used to get different representations, and now generate the same representation. An escape for a byte above 127, such as `"\xff"`, stays as written.
 - **Every name the solution defines is renamed**, including its package, procedures, structs, unions, enums and their values, constants, struct fields, labels, named results and polymorphic names such as `$T`. `_` keeps its name, and so does the alias of an import, such as `str` in `import str "core:strings"`.
 
 ## Global changes

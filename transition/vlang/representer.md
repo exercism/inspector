@@ -23,7 +23,7 @@ Additionally, there are several global changes that apply (see the [transition R
 V's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 
 - Quote style: `"you"` → `'you'`.
-- A raw string and its escaped spelling: `r'a\n'` → `'a\\n'`.
+- A raw string and the same string with escapes: `r'a\n'` → `'a\\n'`.
 - An escape in a string and the character it stands for: `'\x41'` → `'A'`.
 - Braces around a name in a string: `'$name!'` → `'${name}!'`.
 - Number syntax: `1_000` → `1000`, `0x1F` → `31`, `0o17` → `15`, `017` → `15`, `0b11` → `3` and `1.50` → `1.5`.

@@ -8,7 +8,7 @@ These are the PureScript-specific changes:
 - **The Unicode symbols are the same as the ASCII ones**, because the compiler reads them the same. This covers `∷`, `→`, `←`, `⇒` and `∀`. For example, `f :: Int → Int` and `f :: Int -> Int` now generate the same representation.
 - **Brackets around an operator expression still count**, because the grammar reads every chain of operators from the left, whatever the operators' fixity. Other brackets that only group no longer matter. For example, `f x = g ((h x))` and `f x = g (h x)` now generate the same representation, and `(a + b) * c` and `a + b * c` are still different.
 - **A record pun is the same as the field written in full**, in a record and in a pattern. For example, `f x = { x }` and `f x = { x: x }` now generate the same representation.
-- **Strings written in different ways are the same.** Rosetta reads the `\n`, `\r`, `\t`, `\\`, `\"` and `\'` escapes, and any other escape keeps its spelling. For example, `f = """you"""` and `f = "you"` now generate the same representation. A character keeps its quotes, so `'a'` and `"a"` are still different.
+- **Strings written in different ways are the same.** Rosetta reads the `\n`, `\r`, `\t`, `\\`, `\"` and `\'` escapes, and any other escape stays as written. For example, `f = """you"""` and `f = "you"` now generate the same representation. A character keeps its quotes, so `'a'` and `"a"` are still different.
 - **Numbers written in different ways are the same.** For example, `f = 0xFF` and `f = 255` now generate the same representation, and so do `1_000` and `1000`. `1` and `1.0` are still different, because PureScript reads `1` as an Int and `1.0` as a Number.
 
 ## Global changes

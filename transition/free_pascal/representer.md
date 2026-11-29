@@ -6,9 +6,9 @@ Free Pascal had no representer of its own, so the track used Basic, which splits
 These are the Free Pascal-specific changes from Basic:
 
 - **The case of keywords and library names no longer matters**, because Free Pascal ignores it. We write them all in lower case, and strings keep their case. For example, `Result := IntToStr(Year)` and `result := inttostr(year)` used to get different representations, and now generate the same representation.
-- **`otherwise` and `else` in a `case` are the same.** For example, `case x of 1: a; otherwise b end` and `case x of 1: a; else b end` now generate the same representation. Free Pascal reads `otherwise` as another spelling of `else`.
+- **`otherwise` and `else` in a `case` are the same.** For example, `case x of 1: a; otherwise b end` and `case x of 1: a; else b end` now generate the same representation. Free Pascal reads `otherwise` as syntactic sugar for `else`.
 - **A `;` before `end` no longer matters.** For example, `begin a; b; end` and `begin a; b end` now generate the same representation. Pascal reads the extra `;` as an empty statement.
-- **A character code is the same as the character it stands for**, and so is `''` inside a string. For example, `S := 'it''s' + #65` and `S := 'it'#39's' + 'A'` now generate the same representation. A code above 127, such as `#200`, keeps its spelling, because its value depends on the string type. Free Pascal reads each pair as the same string.
+- **A character code is the same as the character it stands for**, and so is `''` inside a string. For example, `S := 'it''s' + #65` and `S := 'it'#39's' + 'A'` now generate the same representation. A code above 127, such as `#200`, stays as written, because its value depends on the string type. Free Pascal reads each pair as the same string.
 
 ## Global changes
 

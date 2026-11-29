@@ -7,7 +7,7 @@ These are the Ruby-specific changes:
 - **`private def` and a `private` line are the same.** `private def a = 1` and `private` followed by `def a = 1` now generate the same representation, and the same goes for `protected` and `public`.
 - **Every Ruby file the student submits counts.** The original representer only read the files listed in the exercise's `.meta/config.json`, so a solution with an extra `helper.rb` used to generate the same representation as one without it. Now they're different, because the code in the extra file is part of how the solution works.
 - **`|a,|` and `|a|` are now different**, because `|a,|` takes an array's first element. `pairs.map { |a,| a }` and `pairs.map { |a| a }` used to generate the same representation.
-- **Rare escapes keep their spelling.** We only read the escapes used in real solutions (`\n`, `\t`, `\s`, `\e`, `\0`, `\\`, `\"`, `\'` and `\#`), so `x = "\x41"` and `x = "A"` no longer generate the same representation.
+- **Rare escapes stay as written.** We only read the escapes used in real solutions (`\n`, `\t`, `\s`, `\e`, `\0`, `\\`, `\"`, `\'` and `\#`), so `x = "\x41"` and `x = "A"` no longer generate the same representation.
 - **`f.(x)` now gets a representation**, the same as `f.call(x)`. The original representer crashed on it.
 - **Methods made by `attr_reader`, `attr_writer` and `attr_accessor` keep their names.** In `attr_reader :size` and `def area = size * 2`, the original representer replaced `size` in `area` with a placeholder. Now `size` stays. The groups are the same as before, because the original representer kept the name in `attr_reader :size` too.
 
@@ -28,10 +28,10 @@ The old representer did the same, apart from brackets that only group and the `.
 - Quote style: `'you'` → `"you"`, `%q(you)` → `'you'`, `%Q(you)` → `"you"` and `?a` → `"a"`.
 - An escape and the character it stands for: `'a\'b'` → `"a'b"`, and `"a\sb"` → `"a b"`.
 - A heredoc and the string it makes: `<<~TEXT` with the indented line `hello` → `"hello\n"`.
-- Symbol spelling: `:"a"` → `:a`.
+- Symbol syntax: `:"a"` → `:a`.
 - Word lists: `%w[a b]` → `["a", "b"]`, and `%i[a b]` → `[:a, :b]`.
 - Hash keys: `{:a => 1}` → `{a: 1}`, `{"a": 1}` → `{a: 1}` and `{a:}` → `{a: a}`.
-- Regex spelling: `%r{a}` → `/a/`, and `/a/mi` → `/a/im`.
+- Regex syntax: `%r{a}` → `/a/`, and `/a/mi` → `/a/im`.
 - Number syntax: `1_000` → `1000`, `0x1F` → `31`, `037` → `31`, `0o37` → `31`, `0b11` → `3`, `0d10` → `10`, `1.50` → `1.5` and `1e3` → `1000.0`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`.
 - Brackets around a call's arguments: `puts(x)` → `puts x`, and `a.b()` → `a.b`.

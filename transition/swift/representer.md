@@ -24,8 +24,8 @@ Additionally, there are several global changes that apply (see the [transition R
 Swift's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 Basic kept each of them as it was written.
 
-- A raw string and its plain spelling: `#"a"#` → `"a"`, and `#"a\n"#` → `"a\\n"`.
-- A multi-line string and its one-line spelling: `"""` with the line `a` between the quotes → `"a"`.
+- A raw string and the same string in plain quotes: `#"a"#` → `"a"`, and `#"a\n"#` → `"a\\n"`.
+- A multi-line string and the same string on one line: `"""` with the line `a` between the quotes → `"a"`.
 - An escape in a string and the character it stands for: `"\u{41}"` → `"A"`, and `"a\tb"` → the string with a real tab.
 - Number syntax: `1_000` → `1000`, `0x1F` → `31`, `0o10` → `8`, `0b11` → `3`, `1.50` → `1.5` and `1e3` → `1000.0`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`, `if (x > 1)` → `if x > 1`, and `"a\((n))"` → `"a\(n)"`.

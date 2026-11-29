@@ -8,10 +8,10 @@ These are the Perl-specific changes:
 - **`use strict`, `use warnings` and the export lists no longer matter.** This also covers `no strict`, `no warnings`, `use lib`, every `use` or `require` of a module, and `our @EXPORT`, `our @EXPORT_OK` and `our %EXPORT_TAGS`. The other pragmas still count, such as `use v5.38`, `use feature`, `use experimental`, `use integer` and `use constant`, because they change how Perl reads the code. For example, a package with `use strict; use warnings; use Exporter 'import'; our @EXPORT_OK = qw(f);` before `sub f { 1 }` now generates the same representation as the same package without those lines. These lines only turn on checks and list exports, so they say nothing about the solution's approach.
 - **Brackets around a call's arguments no longer matter.** For example, `print("hi")` and `print "hi"` now generate the same representation, and so do `$obj->name()` and `$obj->name`.
 - **`foreach` and `for` are the same.** For example, `foreach my $x (@w) { print $x }` and `for my $x (@w) { print $x }` now generate the same representation. Perl reads the two words as the same keyword.
-- **Strings written in different ways are the same.** Single quotes, double quotes, `q{}`, `qq{}`, a heredoc, a `qw()` list and a word before `=>` all generate the same representation as the same strings in quotes. A double-quoted string reads its `\n`, `\t`, `\r`, `\\`, `\"`, `\$` and `\@` escapes, and any other escape keeps its spelling. For example, `return 'Ding!'` and `return "Ding!"` now generate the same representation, and so do `my @w = qw(a b)` and `my @w = ('a', 'b')`.
+- **Strings written in different ways are the same.** Single quotes, double quotes, `q{}`, `qq{}`, a heredoc, a `qw()` list and a word before `=>` all generate the same representation as the same strings in quotes. A double-quoted string reads its `\n`, `\t`, `\r`, `\\`, `\"`, `\$` and `\@` escapes, and any other escape stays as written. For example, `return 'Ding!'` and `return "Ding!"` now generate the same representation, and so do `my @w = qw(a b)` and `my @w = ('a', 'b')`.
 - **Numbers written in different ways are the same.** For example, `return 1_000` and `return 1000` now generate the same representation, and so do `0x1F` and `31`. `1.0` and `1` are still different, because Perl stores them in different ways.
 - **An arrow between subscripts no longer matters.** For example, `$x->[0]->[1]` and `$x->[0][1]` now generate the same representation.
-- **The spelling of a regular expression no longer matters.** For example, `m/a/` and `/a/` now generate the same representation, and so do `y/a/b/` and `tr/a/b/`, and `/a/ix` and `/a/xi`.
+- **Syntactic sugar in a regular expression no longer matters.** For example, `m/a/` and `/a/` now generate the same representation, and so do `y/a/b/` and `tr/a/b/`, and `/a/ix` and `/a/xi`.
 
 ## Global changes
 
@@ -39,4 +39,4 @@ Perl's parser reads each of these pairs as the same program, so Rosetta gives th
 - A trailing comma after the last item: `(1, 2,)` → `(1, 2)`.
 - An arrow between subscripts: `$x->[0]->[1]` → `$x->[0][1]`.
 - `foreach` and `for`: `foreach my $x (@_)` → `for my $x (@_)`.
-- The spelling of a regular expression: `m/a/` → `/a/`, `m{a}` → `/a/`, `y/a/b/` → `tr/a/b/`, and the order of its flags, `/a/ix` → `/a/xi`.
+- Regular expression syntax: `m/a/` → `/a/`, `m{a}` → `/a/`, `y/a/b/` → `tr/a/b/`, and the order of its flags, `/a/ix` → `/a/xi`.

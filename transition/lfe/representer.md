@@ -28,6 +28,6 @@ Basic gave each pair two representations.
 - A quote mark and the form it stands for: `'ok` → `(quote ok)`, `'(1 2)` → `(quote (1 2))`, `` `(a ,b ,@c) `` → `(backquote (a (comma b) (comma-at c)))`, and `#'f/2` → `(function f 2)`.
 - A symbol between bars and the same symbol without them: `|abc|` → `abc`.
 - The two ways to write a binary of a string: `#"abc"` → `#B("abc")`.
-- An escape in a string and the character it stands for: `"a\nb"` → the same string with a real line break. Rosetta reads `\n`, `\t`, `\\` and `\"`, and a string with any other escape keeps its spelling.
+- An escape in a string and the character it stands for: `"a\nb"` → the same string with a real line break. Rosetta reads `\n`, `\t`, `\\` and `\"`, and a string with any other escape stays as written.
 - The two ways to write a character: `#\x41;` → `#\A`.
 - Number syntax: `#x1F` → `31`, `#16r1F` → `31`, `#b101` → `5`, `#o17` → `15` and `1.50` → `1.5`. `1` and `1.0` stay apart.

@@ -8,7 +8,7 @@ These are the Pharo-specific changes:
 - **Line breaks and extra `.` between statements no longer matter.** For example, `who: name [ | t | t := name. ^ t ]` on one line and the same method over four lines now generate the same representation, and so do `self foo.. ^ 1.` and `self foo. ^ 1`.
 - **A trailing `,` in a class header or method category no longer matters.** For example, a class header that ends with `#category : #'Exercise@TwoFer',` now generates the same representation as one that ends with `#category : #'Exercise@TwoFer'`.
 - **A symbol in quotes is the same as the symbol without them.** For example, `^ #'foo'` and `^ #foo` now generate the same representation.
-- **The spellings of a literal array are the same.** A word in a literal array is the same as the word as a symbol, and a nested array is the same with or without its `#`. For example, `^ #(foo at:put: +)` and `^ #(#foo #at:put: #+)` now generate the same representation, and so do `^ #((1 2))` and `^ #(#(1 2))`.
+- **Syntactic sugar in a literal array makes no difference.** A word in a literal array is the same as the word as a symbol, and a nested array is the same with or without its `#`. For example, `^ #(foo at:put: +)` and `^ #(#foo #at:put: #+)` now generate the same representation, and so do `^ #((1 2))` and `^ #(#(1 2))`.
 - **Numbers written in different ways are the same.** For example, `^ 16rFF` and `^ 255` now generate the same representation, and so do `^ 1.50` and `^ 1.5`. `1` and `1.0` are still different. A number with an exponent and no point, such as `1e10`, and a scaled decimal, such as `1.5s2`, keep their text.
 
 ## Global changes

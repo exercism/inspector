@@ -34,4 +34,4 @@ Basic kept each of them as it was written.
 - The optional `then` and `else` of `if`: `if {$a} then {b} else {c}` → `if {$a} {b} {c}`.
 - Braces around a list of one name: `proc f a {}` → `proc f {a} {}`, and `foreach x $l {}` → `foreach {x} $l {}`.
 - Brackets that only group in an expression: `expr {($a * $b) + 1}` → `expr {$a * $b + 1}`.
-- Number spelling in an expression: `0x1F` → `31`, `0b101` → `5`, `0o17` → `15`, `.5` → `0.5` and `1e3` → `1000.0`.
+- Number syntax in an expression: `0x1F` → `31`, `0b101` → `5`, `0o17` → `15`, `.5` → `0.5` and `1e3` → `1000.0`.

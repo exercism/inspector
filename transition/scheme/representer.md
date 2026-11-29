@@ -31,5 +31,5 @@ Basic kept each of them as it was written.
 - A quote mark and its form: `'x` → `(quote x)`, `` `(a ,y) `` → `(quasiquote (a (unquote y)))`, and `,@y` → `(unquote-splicing y)`.
 - An escape in a string and the character it stands for: `"a\nb"` → the string with a real line break.
 - The case of a character's name: `#\Space` → `#\space`, and `#\NEWLINE` → `#\newline`.
-- Boolean spelling: `#true` → `#t`, and `#false` → `#f`.
+- Boolean syntax: `#true` → `#t`, and `#false` → `#f`.
 - Number syntax: `#x1F` → `31`, `#b101` → `5`, `#d10` → `10`, `+7` → `7`, `1.50` → `1.5` and `1e3` → `1000.0`.

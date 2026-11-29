@@ -6,7 +6,7 @@ These are the Python-specific changes:
 - **The name given with `as` in an import keeps its name.** Rosetta drops every import, so the solution never defines the alias. The original representer kept imports and renamed the alias. For example, `import numpy as np` with `np.sum(a)`, and `import numpy as n` with `n.sum(a)`, used to generate the same representation, and now don't. Most solutions use the usual alias, such as `np`, so a split like this only means a mentor sees one more solution.
 - **`from __future__` imports still count, although Rosetta drops every other import**, because they change how Python reads the file. For example, `from __future__ import annotations` above a function still gives a different representation from the function on its own.
 - **`self` and Python's built-in names are renamed when the solution defines them.** The original representer kept names such as `self`, `sum`, `list` and `next`. For example, `def f(list): return list` and `def f(xs): return xs` now generate the same representation, and so do a method that uses `self` and the same method that uses `this`.
-- **Rare escapes keep their spelling.** We only read `\n`, `\t`, `\r`, `\a`, `\b`, `\f`, `\v`, `\\`, `\'`, `\"` and a backslash before a line break. The original representer read every escape. For example, `return "\x41"` and `return "A"` used to generate the same representation, and now don't.
+- **Rare escapes stay as written.** We only read `\n`, `\t`, `\r`, `\a`, `\b`, `\f`, `\v`, `\\`, `\'`, `\"` and a backslash before a line break. The original representer read every escape. For example, `return "\x41"` and `return "A"` used to generate the same representation, and now don't.
 - **A decimal keeps every digit.** Python rounds a float to 17 significant figures, so the original representer gave `77555998125.445779` and `77555998125.44579` one representation. Now they're different.
 
 ## Global changes
@@ -24,7 +24,7 @@ Python's parser reads each of these pairs as the same program, so Rosetta gives 
 The original representer did the same.
 
 - Quote style: `'you'` → `"you"`, and `'''you'''` → `'you'`.
-- A raw string and its escaped spelling: `r"a\n"` → `"a\\n"`.
+- A raw string and the same string with escapes: `r"a\n"` → `"a\\n"`.
 - An escape and the character it stands for: `'a\'b'` → `"a'b"`.
 - The case of a string's prefix: `B"a"` → `b"a"`, and `F"{b}"` → `f"{b}"`.
 - Strings written next to each other: `"a" "b"` → `"ab"`.

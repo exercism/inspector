@@ -24,7 +24,7 @@ The Emacs Lisp reader reads each of these pairs as the same program, so Rosetta 
 Basic kept each of them as it was written.
 
 - Number syntax: `1.` → `1`, `+7` → `7`, `#x1F` → `31`, `#b11` → `3`, `#o17` → `15`, `#24r1k` → `44`, `1.50` → `1.5` and `1e3` → `1000.0`. An integer stays apart from a float, so `1` and `1.0` stay apart.
-- An escape in a string and the text it stands for: `"a\nb"` → a string with a real line break, and `"a\` followed by a line break and `b"` → `"ab"`. An escape that Rosetta doesn't read keeps its spelling.
-- Character spelling: `?\(` → `?(`, `?\x41` → `?A`, and `? ` → `?\s`. A character stays apart from the number it reads as, so `?a` and `97` stay apart.
+- An escape in a string and the text it stands for: `"a\nb"` → a string with a real line break, and `"a\` followed by a line break and `b"` → `"ab"`. Any other escape stays as written.
+- Character syntax: `?\(` → `?(`, `?\x41` → `?A`, and `? ` → `?\s`. A character stays apart from the number it reads as, so `?a` and `97` stay apart.
 - A quote mark and its list: `'x` → `(quote x)`, and `#'car` → `(function car)`.
 - The empty list: `()` → `nil`.

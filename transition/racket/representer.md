@@ -8,7 +8,7 @@ These are the Racket-specific changes from Basic:
 - **Line breaks, `#|...|#` blocks and forms commented out with `#;` no longer matter.** For example, `(define x 1)` and `(define x #;(old) 1)` now generate the same representation.
 - **The kind of bracket no longer matters**, because Racket reads `()`, `[]` and `{}` as the same list. For example, `(let ([x 1]) x)` and `(let ((x 1)) x)` used to get different representations, and now generate the same representation.
 - **A quote mark and the form it stands for are the same.** For example, `'a` and `(quote a)` now generate the same representation, and so do `` `x `` and `(quasiquote x)`.
-- **The spellings of a boolean or a character no longer matter.** For example, `#true` and `#t` now generate the same representation, and so do `#\linefeed` and `#\newline`.
+- **Syntactic sugar for booleans and characters no longer matters.** For example, `#true` and `#t` now generate the same representation, and so do `#\linefeed` and `#\newline`.
 - **A string is written as its value.** Its `\n`, `\t`, `\"`, `\\` and other one-letter escapes are read, so a here string and a string with the same text now generate the same representation. Any other escape stays as it is written.
 - **A number is written as its value, and exact numbers stay apart from inexact ones.** For example, `2/4` and `1/2` now generate the same representation. `1` and `1.0` still get different representations, because Racket reads `1` as exact and `1.0` as inexact.
 
@@ -28,8 +28,8 @@ Basic kept each of them as written.
 
 - The kind of bracket: `[name "you"]` → `(name "you")`, and `{list 1}` → `(list 1)`.
 - A quote mark and the form it stands for: `'a` → `(quote a)`, and `` `(a ,b) `` → `(quasiquote (a (unquote b)))`.
-- Boolean spelling: `#true` → `#t`, and `#F` → `#f`.
-- Character spelling: `#\linefeed` → `#\newline`, `#\null` → `#\nul`, `#\ ` → `#\space`, `#\101` → `#\A` and `#\u41` → `#\A`.
+- Boolean syntax: `#true` → `#t`, and `#F` → `#f`.
+- Character syntax: `#\linefeed` → `#\newline`, `#\null` → `#\nul`, `#\ ` → `#\space`, `#\101` → `#\A` and `#\u41` → `#\A`.
 - A here string and the string with the same text: `#<<END` with the line `a"b` → `"a\"b"`.
 - Number syntax: `#x1F` → `31`, `#b11` → `3`, `1.50` → `1.5`, `1.` → `1.0`, `1e3` → `1000.0`, `2/4` → `1/2` and `4/2` → `2`.
 - The case of a hash's kind: `#HASH((a . 1))` → `#hash((a . 1))`.

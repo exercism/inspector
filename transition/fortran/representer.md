@@ -9,7 +9,7 @@ These are the Fortran-specific changes from Basic:
 - **Line breaks and `&` continuations no longer matter.** For example, `r = a .and. &` with `b` on the next line used to get a different representation from `r = a .and. b`, and now they generate the same representation. Fortran's parser reads both as the same statement.
 - **The name after `end`, and the kind of unit it ends, no longer matter.** For example, `end function is_leap_year`, `end function` and `end` used to give three representations, and now give one. Fortran's parser reads all three as the same end of the unit.
 - **`.eq.` and `==` are the same**, and so are `.ne.`, `.lt.`, `.le.`, `.gt.` and `.ge.` and their symbols. For example, `mod(year, 400) .EQ. 0` and `mod(year, 400) == 0` now generate the same representation. Fortran defines each pair as the same operator.
-- **`(/ 1, 2 /)` and `[1, 2]` are the same array.** For example, `x = (/ 1, 2 /)` and `x = [1, 2]` now generate the same representation. Both are spellings of Fortran's array constructor.
+- **`(/ 1, 2 /)` and `[1, 2]` are the same array.** For example, `x = (/ 1, 2 /)` and `x = [1, 2]` now generate the same representation. Both are syntactic sugar for Fortran's array constructor.
 - **A keyword with or without its space is the same.** For example, `else if (x < 0) then` and `elseif (x < 0) then` now generate the same representation. Fortran treats the space in keywords such as `else if` and `end do` as optional.
 
 ## Global changes

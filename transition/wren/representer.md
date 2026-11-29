@@ -23,7 +23,7 @@ Additionally, there are several global changes that apply (see the [transition R
 
 Wren's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 
-- A raw string and its plain spelling: `"""you"""` → `"you"`, and `"""a\n"""` → `"a\\n"`.
+- A raw string and the same string in plain quotes: `"""you"""` → `"you"`, and `"""a\n"""` → `"a\\n"`.
 - An escape in a string and the character it stands for: `"\u0041"` → `"A"`, and `"a\nb"` → the string with a real line break.
 - Number syntax: `0x1F` → `31`, `1.50` → `1.5`, `1e3` → `1000` and `1.0` → `1`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`.

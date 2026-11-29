@@ -9,7 +9,7 @@ These are the JavaScript-specific changes:
 - **A template string and a string with the same value are the same.** Rosetta reads the escapes in a template string. The original representer read the escapes in other strings, but printed a template's escapes as written. For example, `` const x = `a\nb`; `` and `const x = "a\nb";` now generate the same representation.
 - **Library methods and properties keep their names.** The original representer gave a placeholder to every name apart from a short list, such as `toString`, `parseInt` and the `Math` functions. For example, `const f = (w) => w.toUpperCase();` and `const f = (w) => w.toLocaleUpperCase();` used to generate the same representation, and now get different ones. The library methods a solution calls are part of its approach, so a mentor may comment on them.
 - **The keys of an object keep their names**, because a key is a property name and not a variable. The original representer gave each key a placeholder. For example, `const x = { a: 1 };` and `const x = { b: 1 };` used to generate the same representation, and now get different ones.
-- **Rosetta reads only the common escapes**: `\n`, `\t`, `\r`, `\b`, `\f`, `\v`, `\0`, `\\`, the quotes, `\$`, `\xHH`, `\uHHHH`, `\u{H}` and a backslash at the end of a line. Any other escape keeps its spelling. The original representer read every escape. For example, `const x = "\q";` and `const x = "q";` used to generate the same representation, and now get different ones.
+- **Rosetta reads only the common escapes**: `\n`, `\t`, `\r`, `\b`, `\f`, `\v`, `\0`, `\\`, the quotes, `\$`, `\xHH`, `\uHHHH`, `\u{H}` and a backslash at the end of a line. Any other escape stays as written. The original representer read every escape. For example, `const x = "\q";` and `const x = "q";` used to generate the same representation, and now get different ones.
 
 ## Global changes
 
@@ -23,7 +23,7 @@ Additionally, there are several global changes that apply (see the [transition R
 ## Syntactic sugar that generates the same representation
 
 JavaScript's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-The old representer did the same, apart from number spelling and the template strings above.
+The old representer did the same, apart from number syntax and the template strings above.
 
 - Quote style: `'you'` → `"you"`, and `` `you` `` → `"you"`.
 - An escape and the character it stands for: `"\x41"` → `"A"`, `"\u0041"` → `"A"`, `"\u{41}"` → `"A"`, and `'it\'s'` → `"it's"`.

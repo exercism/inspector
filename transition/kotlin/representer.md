@@ -28,7 +28,7 @@ Basic gave each pair two representations.
 - Braces around a name in a string: `"a${b}"` → `"a$b"`.
 - Number syntax: `1_000` → `1000`, `0x1F` → `31`, `0b101` → `5`, `1.50` → `1.5` and `1e3` → `1000.0`.
 - The case of a number's suffix: `1.5F` → `1.5f`, `1U` → `1u` and `1UL` → `1uL`.
-- Number spelling with a suffix: `1_000L` → `1000L`, and `0x10L` → `16L`.
+- Number syntax with a suffix: `1_000L` → `1000L`, and `0x10L` → `16L`.
 - Backticks around a name: `` `n` `` → `n`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`, and `(Int)` → `Int` in a type.
 - A trailing comma after the last item: `listOf(1, 2,)` → `listOf(1, 2)`.

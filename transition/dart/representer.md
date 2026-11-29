@@ -23,7 +23,7 @@ Dart's parser reads each of these pairs as the same program, so Rosetta gives th
 Basic kept each of them as it was written.
 
 - Quote style: `'you'` → `"you"`, and `'''you'''` → `'you'`.
-- A raw string and its escaped spelling: `r'a\n'` → `'a\\n'`.
+- A raw string and the same string with escapes: `r'a\n'` → `'a\\n'`.
 - An escape and the character it stands for: `'\x41'` → `'A'`.
 - Number syntax: `1_000` → `1000`, `0x1F` → `31`, `010` → `10`, `1.50` → `1.5` and `1e3` → `1000.0`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`.

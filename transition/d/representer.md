@@ -24,7 +24,7 @@ D's parser reads each of these pairs as the same program, so Rosetta gives them 
 Basic kept each of them as it was written.
 
 - Quote style: `` `a` `` → `"a"`, and `q{a < b}` → `"a < b"`.
-- A raw string and its escaped spelling: `r"a\b"` → `"a\\b"`.
+- A raw string and the same string with escapes: `r"a\b"` → `"a\\b"`.
 - An escape and the character it stands for: `"\x41"` → `"A"`, and `"A"` → `"A"`.
 - Number syntax: `1_000` → `1000`, `0x1F` → `31`, `0b11` → `3`, `1.50` → `1.5` and `1e3` → `1000.0`. A number with a suffix, such as `10L` or `1.5f`, keeps its text, and so does a string with a suffix, such as `"a"d`.
 - Brackets that only group: `(y % 4 == 0) && b` → `y % 4 == 0 && b`.

@@ -24,7 +24,7 @@ R's parser reads each of these pairs as the same program, so Rosetta gives them 
 Basic kept each of them as written.
 
 - Quote style: `'you'` → `"you"`.
-- A raw string and its escaped spelling: `r"(a\n)"` → `"a\\n"`.
+- A raw string and the same string with escapes: `r"(a\n)"` → `"a\\n"`.
 - An escape and the character it stands for: `'a\'b'` → `"a'b"`.
 - Number syntax: `1.50` → `1.5`, `1.0` → `1`, `0x1F` → `31`, `1e3` → `1000` and `0x1FL` → `31L`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`. R's parser keeps them, but they only change whether a value is printed at the top level, which a passing solution never relies on.

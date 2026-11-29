@@ -26,7 +26,7 @@ The GNU assembler reads each of these pairs as the same program, so Rosetta give
 
 - An immediate with or without its `#`: `mov x0, #1` → `mov x0, 1`, and `ldr x1, [x0, #8]` → `ldr x1, [x0, 8]`.
 - The three ways to define a constant: `.set SIZE, 8` → `.equ SIZE, 8`, and `SIZE = 8` → `.equ SIZE, 8`.
-- The two spellings of the same directive: `.global main` → `.globl main`.
+- Two names for the same directive: `.global main` → `.globl main`.
 - The case of mnemonics, registers, shifts, extends, arrangements and conditions: `MOV X0, X1, LSL #2` → `mov x0, x1, lsl #2`, `B.EQ done` → `b.eq done`, and `v0.16B` → `v0.16b`.
 - A character with or without its closing quote: `'a` → `'a'`.
 - Number syntax: `0x1F` → `31`, `0b101` → `5` and `010` → `8`.

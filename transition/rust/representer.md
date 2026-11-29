@@ -27,7 +27,7 @@ Additionally, there are several global changes that apply (see the [transition R
 
 Rust's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 
-- A raw string and its escaped spelling: `r"a\n"` → `"a\\n"`.
+- A raw string and the same string with escapes: `r"a\n"` → `"a\\n"`.
 - An escape in a string and the character it stands for: `"\x41"` → `"A"`, and `"\u{41}"` → `"A"`.
 - Number syntax: `1_000` → `1000`, `0x1F` → `31`, `1.50` → `1.5`, `1e3` → `1000.0`, `1_000_u32` → `1000u32` and `2.0_f64` → `2.0f64`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`.

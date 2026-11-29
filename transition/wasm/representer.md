@@ -28,7 +28,7 @@ One of the README's global changes doesn't apply to WebAssembly:
 
 WebAssembly's text format reads each of these pairs as the same module, so Rosetta gives them one representation.
 
-- A folded instruction and its plain spelling: `(i32.add (local.get $a) (i32.const 1))` → `local.get $a i32.const 1 i32.add`.
+- A folded instruction and the same instructions written in order: `(i32.add (local.get $a) (i32.const 1))` → `local.get $a i32.const 1 i32.add`.
 - A folded `if` and a flat one: `(if (result i32) (local.get $a) (then (i32.const 1)) (else (i32.const 2)))` → `local.get $a if (result i32) i32.const 1 else i32.const 2 end`.
 - An empty `else`: `(if (local.get $a) (then nop) (else))` → `(if (local.get $a) (then nop))`.
 - Several types in one group: `(param i32 i64)` → `(param i32) (param i64)`.

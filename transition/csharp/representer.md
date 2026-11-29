@@ -18,7 +18,7 @@ Additionally, there are several global changes that apply (see the [transition R
 
 C#'s parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 
-- A verbatim string and its escaped spelling: `@"a""b"` → `"a\"b"`, and `@"a\n"` → `"a\\n"`.
+- A verbatim string and the same string with escapes: `@"a""b"` → `"a\"b"`, and `@"a\n"` → `"a\\n"`.
 - An escape in a string and the character it stands for: `"\x41"` → `"A"`, and `"\u0041"` → `"A"`.
 - Number syntax: `1_000` → `1000`, `0x1F` → `31`, `0b11` → `3`, `1.50` → `1.5` and `1e3` → `1000.0`.
 - The case of a `float` or `double` suffix: `1.5D` → `1.5d`, and `1E7F` → `10000000.0f`.

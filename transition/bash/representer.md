@@ -9,7 +9,7 @@ These are the Bash-specific changes from Basic:
 - **Backquotes and `$(...)` are the same, and so are `$[...]` and `$((...))`.** For example, ``x=`date` `` and `x=$(date)` now generate the same representation.
 - **The `(` before a `case` pattern no longer matters.** For example, `(a) b ;;` and `a) b ;;` now generate the same representation.
 - **Single quotes, double quotes and `$'...'` are the same for a string with the same value.** For example, `echo 'a b'` and `echo "a b"` now generate the same representation. In double quotes, Rosetta reads the escapes `\"`, `\\`, `\$` and `` \` ``, and drops a `\` at the end of a line. In `$'...'`, it reads `\n`, `\t`, `\r`, `\\`, `\'` and `\"`, and keeps a string with any other escape as it is written. A double-quoted string that holds an expansion stays apart from the bare expansion, and an unquoted word stays apart from a quoted string, so `echo "$x"` and `echo $x` still get different representations.
-- **Numbers inside arithmetic are written as their values**, as Bash reads them. For example, `$(( 010 ))` and `$(( 8 ))` now generate the same representation. Outside arithmetic, Bash reads a number as text, so it keeps its spelling, and `x=010` and `x=8` still get different representations.
+- **Numbers inside arithmetic are written as their values**, as Bash reads them. For example, `$(( 010 ))` and `$(( 8 ))` now generate the same representation. Outside arithmetic, Bash reads a number as text, so it stays as written, and `x=010` and `x=8` still get different representations.
 - **Every `source` and `.` command counts as an import.** For example, `source ./utils.bash` followed by `echo 1`, and `echo 1` on its own, now generate the same representation.
 
 ## Global changes
@@ -32,8 +32,8 @@ Bash's parser reads each of these pairs as the same program, so Rosetta gives th
 - The `;;` before `esac`: `a) b ;;` and then `esac` → `a) b` and then `esac`.
 - The `(` before a `case` pattern: `(a) b ;;` → `a) b ;;`.
 - Backquotes and `$(...)`: `` `date` `` → `$(date)`.
-- The old arithmetic spelling: `$[1 + 2]` → `$((1 + 2))`.
+- The old arithmetic syntax: `$[1 + 2]` → `$((1 + 2))`.
 - Brackets that only group in arithmetic: `(( (a * b) + c ))` → `(( a * b + c ))`.
 - Quote style: `'a b'` → `"a b"`, and `$'a\tb'` → the same string written with a real tab.
 - An escape in double quotes and the character it stands for: `"\$x"` → `'$x'`, and a `\` at the end of a line inside double quotes → nothing.
-- Number spelling in arithmetic: `0x1F` → `31`, `010` → `8` and `2#101` → `5`.
+- Number syntax in arithmetic: `0x1F` → `31`, `010` → `8` and `2#101` → `5`.

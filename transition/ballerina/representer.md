@@ -21,11 +21,11 @@ Three of the README's global changes don't apply to Ballerina. Ballerina's gramm
 
 - **Brackets that only group still make a difference.** For example, `return (1 + 2);` and `return 1 + 2;` still get different representations.
 - **An escape in a string still makes a difference.** For example, `"a\tb"` and the same string with a real tab still get different representations.
-- **The spelling of an integer still makes a difference.** For example, `return 0x1F;` and `return 31;` still get different representations.
+- **How an integer is written still makes a difference.** For example, `return 0x1F;` and `return 31;` still get different representations.
 
 ## Syntactic sugar that generates the same representation
 
 Ballerina's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 
 - A `'` before a name: `io:'println(1)` → `io:println(1)`.
-- The spelling of a float without a type suffix: `1.50` → `1.5`, and `1e3` → `1000.0`.
+- How a float without a type suffix is written: `1.50` → `1.5`, and `1e3` → `1000.0`.

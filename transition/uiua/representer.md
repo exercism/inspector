@@ -29,7 +29,7 @@ Basic kept each of them as it was written.
 - A primitive's name and its glyph: `reverse` → `⇌`, `under un datetime` → `⍜°datetime` and `pi` → `π`.
 - A short name of a primitive: `ne` → `≠`, `flat` → `♭` and `fst` → `⊢`.
 - The start of a primitive's name: `rev` → `⇌` and `abs` → `⌵`.
-- An ASCII spelling of a primitive: `*` → `×`, `%` → `÷` and `` ` `` → `¯`.
+- An ASCII form of a primitive: `*` → `×`, `%` → `÷` and `` ` `` → `¯`.
 - A subscript written with `__`: `+__2` → `+₂` and `+__¯1` → `+₋₁`.
 - The ASCII binding arrows: `F = +1` → `F ← +1`, and `F ←~ +1` and `F =~ +1` → `F ↚ +1`.
 - An escape in a string or a character and the character it stands for: `"a\sb"` → `"a b"`, `@\s` → `@ ` and `"a\tb"` → a string with a tab.

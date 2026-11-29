@@ -8,7 +8,7 @@ Groovy had no representer of its own, so the track used Basic. These are the Gro
 - **A map key or named argument written as a name is the same as the key in quotes.** For example, `[a: 1]` and `['a': 1]` now generate the same representation. Groovy reads a key written as a name as a string.
 - **The two loops over a collection are the same.** For example, `for (x : xs) { println x }` and `for (x in xs) { println x }` now generate the same representation. Groovy reads `:` and `in` in a `for` loop the same way.
 - **The braces around an interpolated name or property make no difference.** For example, `"a${b}"` and `"a$b"` now generate the same representation, and so do `"${a.b}"` and `"$a.b"`. Groovy reads each pair as the same string.
-- **Quote styles, escapes and number spellings that give the same value give the same representation.** The list below gives each one.
+- **Quote styles, escapes and number syntax that give the same value generate the same representation.** The list below gives each one.
 
 ## Global changes
 
