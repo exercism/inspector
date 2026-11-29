@@ -3,10 +3,10 @@
 Ballerina had no representer of its own, so it used Basic, the token-based representation.
 These are the Ballerina-specific changes from Basic:
 
-- **The names of the functions, types, variables and parameters defined by the solution no longer matter.** For example, `function add(int x)` with `int total = x + 1; return total;`, and `function plus(int y)` with `int sum = y + 1; return sum;`, used to get different representations, and now share one. The fields of a record keep their names, because they are names in the data read and written by the code. The names of a resource function keep their names too, because they are part of its URL and HTTP method.
-- **Line breaks and indentation no longer matter.** For example, a function written over three lines and the same function on one line now share a representation.
-- **A `'` before a name no longer matters**, because the quote only lets a name be a keyword. For example, `io:'println(1);` and `io:println(1);` now share a representation.
-- **A float without a type suffix is written as its value.** For example, `return 1.50;` and `return 1.5;` now share a representation, and so do `return 1e3;` and `return 1000.0;`. Ballerina reads both as the same value.
+- **The names of the functions, types, variables and parameters defined by the solution no longer matter.** For example, `function add(int x)` with `int total = x + 1; return total;`, and `function plus(int y)` with `int sum = y + 1; return sum;`, used to get different representations, and now generate the same representation. The fields of a record keep their names, because they are names in the data read and written by the code. The names of a resource function keep their names too, because they are part of its URL and HTTP method.
+- **Line breaks and indentation no longer matter.** For example, a function written over three lines and the same function on one line now generate the same representation.
+- **A `'` before a name no longer matters**, because the quote only lets a name be a keyword. For example, `io:'println(1);` and `io:println(1);` now generate the same representation.
+- **A float without a type suffix is written as its value.** For example, `return 1.50;` and `return 1.5;` now generate the same representation, and so do `return 1e3;` and `return 1000.0;`. Ballerina reads both as the same value.
 
 ## Global changes
 

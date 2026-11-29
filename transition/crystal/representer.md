@@ -2,17 +2,17 @@
 
 These are the Crystal-specific changes:
 
-- **The order of methods no longer depends on the names chosen by the student.** Rosetta and the original representer both sort the methods inside each class, module and struct, and at the top of the file. The original representer sorted them by their names before renaming them, so two solutions that named their methods differently could get different orders. Rosetta sorts them by their code, with the renamed names left out. For example, a class with `def first` returning 1 and `def second` returning 2, and a class with `def zeta` returning 1 and `def alpha` returning 2, used to get different representations, and now share one.
-- **An accessor's name written as a symbol and the name written as a call are the same**, for `getter`, `setter` and `property`. Crystal's parser reads these differently, and the macro gives them the same meaning. For example, `getter :count` and `getter count` now share a representation.
-- **The empty brackets of a call no longer matter.** For example, `g()` and `g` now share a representation.
-- **Rosetta renames the members of an enum, the type variables of a generic type and the type variables of `forall`.** The original representer kept their names. For example, `enum Color` with `Red` and `Green`, and `enum Colour` with `Rot` and `Gruen`, now share a representation. So do `class Box(T)` and `class Box(U)`.
+- **The order of methods no longer depends on the names chosen by the student.** Rosetta and the original representer both sort the methods inside each class, module and struct, and at the top of the file. The original representer sorted them by their names before renaming them, so two solutions that named their methods differently could get different orders. Rosetta sorts them by their code, with the renamed names left out. For example, a class with `def first` returning 1 and `def second` returning 2, and a class with `def zeta` returning 1 and `def alpha` returning 2, used to get different representations, and now generate the same representation.
+- **An accessor's name written as a symbol and the name written as a call are the same**, for `getter`, `setter` and `property`. Crystal's parser reads these differently, and the macro gives them the same meaning. For example, `getter :count` and `getter count` now generate the same representation.
+- **The empty brackets of a call no longer matter.** For example, `g()` and `g` now generate the same representation.
+- **Rosetta renames the members of an enum, the type variables of a generic type and the type variables of `forall`.** The original representer kept their names. For example, `enum Color` with `Red` and `Green`, and `enum Colour` with `Rot` and `Gruen`, now generate the same representation. So do `class Box(T)` and `class Box(U)`.
 
 ## Global changes
 
 Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
 - We strip comments and imports.
-- We normalise names, quote style, number spelling and grouping brackets.
+- We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
 - A solution that doesn't parse gets a representation from Basic.
 
@@ -23,7 +23,7 @@ The old representer did the same, apart from brackets that only group, the empty
 
 - Quote style: `%q(you)` → `"you"`, `%(a b)` → `"a b"`, and `%w(a b)` → `["a", "b"]`.
 - An escape and the character it stands for: `"\x41"` → `"A"`, and `"\u{41}"` → `"A"`.
-- Number spelling: `1_000` → `1000`, `0x1F` → `31`, `0b11` → `3`, `1.50` → `1.5` and `1e3` → `1000.0`.
+- Number syntax: `1_000` → `1000`, `0x1F` → `31`, `0b11` → `3`, `1.50` → `1.5` and `1e3` → `1000.0`.
 - A suffix that names the number's default type: `1_i32` → `1`, and `2.0_f64` → `2.0`.
 - Brackets that only group: `(a * b) + c` → `a * b + c`.
 - Brackets around a call's arguments: `puts(x)` → `puts x`, and `f()` → `f`.

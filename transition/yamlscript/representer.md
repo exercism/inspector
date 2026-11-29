@@ -4,19 +4,19 @@ YAMLScript had no representer of its own, so it used Basic, the token-based repr
 Rosetta writes the forms that the YAMLScript compiler gives before it hands them to Clojure.
 These are the YAMLScript-specific changes from Basic:
 
-- **The names defined by the solution no longer matter.** These are functions, parameters, the variables of assignments, the names bound by `let`, `loop`, `for` and similar forms, and the names that a vector takes apart. Names that the solution doesn't define keep their names, such as `map` and `str/join`. A name inside an interpolated string keeps its text, because the grammar gives the string as one token. For example, `defn f(total): total` and `defn g(sum): sum` used to get different representations, and now share one.
-- **Line breaks and indentation no longer matter, and nor do brackets that only group an operator expression.** For example, `(x % 4) == 0` and `x % 4 == 0` now share a representation.
-- **A mapping pair, a call and a list are the same call**, because the compiler turns each into the same Clojure form. For example, `die: 'a'`, `die('a')` and `(die 'a')` now share a representation. The list below has more of these.
-- **Every `use:` counts as an import.** For example, `use: clojure.string` followed by a function, and the same function on its own, now share a representation.
-- **Every string is written as its value.** For example, `'a'` and `"a"` now share a representation. An interpolated string such as `"One for $name"` keeps its text, and stays apart from the same text in single quotes, which doesn't interpolate.
-- **Every number is written as its value.** `017` is the octal 15, as Clojure reads it. An integer stays apart from a decimal. For example, `0.90` and `0.9` now share a representation.
+- **The names defined by the solution no longer matter.** These are functions, parameters, the variables of assignments, the names bound by `let`, `loop`, `for` and similar forms, and the names that a vector takes apart. Names that the solution doesn't define keep their names, such as `map` and `str/join`. A name inside an interpolated string keeps its text, because the grammar gives the string as one token. For example, `defn f(total): total` and `defn g(sum): sum` used to get different representations, and now generate the same representation.
+- **Line breaks and indentation no longer matter, and nor do brackets that only group an operator expression.** For example, `(x % 4) == 0` and `x % 4 == 0` now generate the same representation.
+- **A mapping pair, a call and a list are the same call**, because the compiler turns each into the same Clojure form. For example, `die: 'a'`, `die('a')` and `(die 'a')` now generate the same representation. The list below has more of these.
+- **Every `use:` counts as an import.** For example, `use: clojure.string` followed by a function, and the same function on its own, now generate the same representation.
+- **Every string is written as its value.** For example, `'a'` and `"a"` now generate the same representation. An interpolated string such as `"One for $name"` keeps its text, and stays apart from the same text in single quotes, which doesn't interpolate.
+- **Every number is written as its value.** `017` is the octal 15, as Clojure reads it. An integer stays apart from a decimal. For example, `0.90` and `0.9` now generate the same representation.
 
 ## Global changes
 
 Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
 - We strip comments and imports.
-- We normalise names, quote style, number spelling and grouping brackets.
+- We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
 - A solution that doesn't parse gets a representation from Basic.
 
@@ -40,4 +40,4 @@ The YAMLScript compiler turns each of these pairs into the same Clojure, so Rose
 - A chain of one operator, with or without brackets around it: `(1 <= x <= 3)` → `1 <= x <= 3`. A bracket inside the chain keeps its own expression, so `(a + b) + c` and `a + b + c` stay apart.
 - Quote style: `'It''s'` → `"It's"`.
 - The escapes `\\`, `\"`, `\n` and `\t`, and the characters they stand for: `"a\tb"` → the same string written with a real tab.
-- Number spelling: `0.90` → `0.9`, `1e3` → `1000.0` and `017` → `15`.
+- Number syntax: `0.90` → `0.9`, `1e3` → `1000.0` and `017` → `15`.

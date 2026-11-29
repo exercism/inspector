@@ -28,7 +28,7 @@ Each language's files list only that language's own differences.
 
 As a reminder, the purpose of representations is to group solutions that are materially the same in approach and technique. These can then have comments written and applied to anyone that submits something in this pattern, and the comments should be about the approach/techniques. Representations are **not** intended to suggest that two solutions are **identical**. There might be valid feedback a mentor would give to one but not the other (e.g. we might normalise `x == false`, which could be better written as `!x` in a language), but we do not care about that from the perspective of representations - we care about the bigger picture of a solution. Because all solutions that reach this point pass the tests, we know that the student's code is functional, even if not fully optimal.
 
-#### Solutions that now share a representation
+#### Solutions that now generate the same representation
 
 - **Comments and blank lines.** We strip them, so `x = 1 # the answer` and `x = 1` are the same.
 - **Imports.** We strip these too. A solution that passes its tests has already loaded what it needs, so its imports don't tell us anything about its approach. In Ruby, `require "set"` followed by `x = Set.new` is the same as `x = Set.new` on its own.
