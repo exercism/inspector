@@ -2,7 +2,7 @@
 
 These are the Vim script-specific changes:
 
-- **The snippet skips `scriptencoding` and `vim9script` at the top of the file**, up to the first other statement. The original snippet extractor kept them. For example, the snippet for this file used to start at `scriptencoding utf-8`, and now starts at `function! Truncate(phrase) abort`:
+- **The snippet skips `scriptencoding` and `vim9script` at the top of the file**, up to the first other statement. The original snippet extractor kept them. These lines only tell Vim how to read the file, so the snippet now starts with the solution's own code. For example, the snippet for this file used to start at `scriptencoding utf-8`, and now starts at `function! Truncate(phrase) abort`:
   ```vim
   scriptencoding utf-8
 
