@@ -18,3 +18,16 @@ module ElmStages
   # The code as the body of a function in a module.
   def wrap(body) = "module M exposing (f)\n\nf x y =\n#{body.gsub(/^/, '    ')}\n"
 end
+
+# Runs Elm's analysis for an exercise, for the tests of its checks.
+module ElmAnalysis
+  # The key of each comment.
+  def comments(slug, source)
+    analysis = Rosetta::Generate.("elm", { "src/Solution.elm" => source }, outputs: [:analysis], exercise_slug: slug)[:analysis]
+    analysis.fetch(:comments).map { |comment| comment[:comment] }
+  end
+
+  # The comments on the code, as the body of a module that exposes
+  # everything.
+  def analyse(code) = comments(slug, "module Solution exposing (..)\n\n#{code}\n")
+end
