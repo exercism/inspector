@@ -2,12 +2,12 @@
 
 Groovy had no representer of its own, so the track used Basic. These are the Groovy-specific changes from Basic:
 
-- **A call without brackets is the same as the call with brackets.** For example, `collection.collect func` and `collection.collect(func)` used to get different representations, and now share one.
-- **A closure after a call's brackets is the same as the closure inside them.** For example, `list.inject(0) { s, x -> s + x }` and `list.inject(0, { s, x -> s + x })` now share a representation.
-- **`def`, `var` and leaving out `def` after `static` are the same.** For example, `static def colors = ["black", "brown"]` and `static colors = ["black", "brown"]` now share a representation.
-- **A map key or named argument written as a name is the same as the key in quotes.** For example, `[a: 1]` and `['a': 1]` now share a representation.
-- **The two loops over a collection are the same.** For example, `for (x : xs) { println x }` and `for (x in xs) { println x }` now share a representation.
-- **The braces around an interpolated name or property make no difference.** For example, `"a${b}"` and `"a$b"` now share a representation, and so do `"${a.b}"` and `"$a.b"`.
+- **A call without brackets is the same as the call with brackets.** For example, `collection.collect func` and `collection.collect(func)` used to get different representations, and now share one. Groovy's parser reads both as the same call.
+- **A closure after a call's brackets is the same as the closure inside them.** For example, `list.inject(0) { s, x -> s + x }` and `list.inject(0, { s, x -> s + x })` now share a representation. Groovy passes the closure as the last argument either way.
+- **`def`, `var` and leaving out `def` after `static` are the same.** For example, `static def colors = ["black", "brown"]` and `static colors = ["black", "brown"]` now share a representation. Groovy reads them all as the same declaration.
+- **A map key or named argument written as a name is the same as the key in quotes.** For example, `[a: 1]` and `['a': 1]` now share a representation. Groovy reads a key written as a name as a string.
+- **The two loops over a collection are the same.** For example, `for (x : xs) { println x }` and `for (x in xs) { println x }` now share a representation. Groovy reads `:` and `in` in a `for` loop the same way.
+- **The braces around an interpolated name or property make no difference.** For example, `"a${b}"` and `"a$b"` now share a representation, and so do `"${a.b}"` and `"$a.b"`. Groovy reads each pair as the same string.
 - **Quote styles, escapes and number spellings that give the same value give the same representation.** The list below gives each one.
 
 ## Global changes
