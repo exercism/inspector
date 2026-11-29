@@ -12,7 +12,7 @@ These are the Rust-specific changes:
 - **An empty statement is dropped.** For example, `let a = 1;;` and `let a = 1;` now share a representation.
 - **The order of items no longer matters, in a file, an impl, a trait or a module.** We sort the items by their code, with the renamed names left out, and each attribute moves with its item. The original representer sorted only the items of a file and of an impl, and sorted them by their names, so two solutions that named things differently could be sorted differently. For example, `impl S { fn a() -> u8 { 1 } fn b() -> u8 { 2 } }` and `impl S { fn y() -> u8 { 2 } fn z() -> u8 { 1 } }` now share a representation.
 - **A name in a pattern that starts with a capital letter keeps its name**, because it refers to an enum variant, a struct or a constant, such as `None`, `Ok` in `Ok(v)` or `Less`. We rename it if the solution defines it, such as one of the solution's own enum variants. The original representer kept `Some` and `None`, and renamed every other name in a pattern. For example, `match x { Less => 1, _ => 0 }` and `match x { Greater => 1, _ => 0 }` used to share a representation, and now they're different.
-- **Every Rust file the student submits counts.** The original representer only read `src/lib.rs`, so a solution that put some of its code in `src/helper.rs` used to share a representation with one that didn't have that code at all. Now they're different.
+- **Every Rust file the student submits counts.** The original representer only read `src/lib.rs`, so a solution that put some of its code in `src/helper.rs` used to share a representation with one that didn't have that code at all. Now they're different, because the code in the extra file is part of how the solution works.
 
 ## Global changes
 
