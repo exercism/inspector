@@ -14,7 +14,7 @@ module RubyStages
   def write(tree) = Rosetta::Engine::Serialize.(tree)
 end
 
-# Runs Ruby's analysis for an exercise, for the tests of its rules.
+# Runs Ruby's analysis for an exercise, for the tests of its checks.
 module RubyAnalysis
   # Each comment as its key, with its params if it has any.
   def comments(slug, source)

@@ -151,6 +151,7 @@ languages/ruby/
   representation/reorder.rb     Ruby::Representation::Reorder
   analysis/spec.rb              Ruby::Analysis::Spec
   analysis/normalise.rb         Ruby::Analysis::Normalise
+  analysis/exercise_analysis.rb Ruby::Analysis::ExerciseAnalysis
   analysis/two_fer.rb           Ruby::Analysis::TwoFer
   snippet/spec.rb               Ruby::Snippet::Spec
   transition.md
@@ -162,7 +163,7 @@ languages/ruby/
 - `snippet/spec.rb` declares the snippet's `version` and what to leave out of it (see step 5).
 - `common/` also holds the stages that every output needs, which are the representation and the analysis.
 - `representation/` also holds the stages that only the representation needs.
-- `analysis/` also holds the Normalise stage that only the analysis needs, and one file of rules for each exercise, named after the exercise's slug ([docs/analysis.md](./docs/analysis.md) describes the rules). Give each exercise's rules a test file in `test/languages/<track>/`, such as `two_fer_analysis_test.rb`.
+- `analysis/` also holds the Normalise stage that only the analysis needs, an `ExerciseAnalysis` with the questions and helpers shared by every exercise, and one analysis for each exercise, named after the exercise's slug ([docs/analysis.md](./docs/analysis.md) describes them). Give each exercise's analysis a test file in `test/languages/<track>/`, such as `two_fer_analysis_test.rb`.
 
 A rewrite goes in `common/normalise.rb` only if it hides no spelling that an analysis rule would need. If you aren't sure, put it in `representation/normalise.rb`.
 Every `Reorder` goes in `representation/`, and so does dropping docstrings, as the analysis may read them.

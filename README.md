@@ -24,9 +24,9 @@ Every other track gets Basic, a simpler representation that splits the code into
 ## Analysis
 
 The analysis gives the student comments on their solution, in the format used by Exercism's analyzers.
-Each exercise with an analysis has a file of rules. A rule describes code with code patterns (code in the language itself, with placeholders such as `{{name}}`), and adds a comment when the solution matches them.
+Each exercise with an analysis has a class with a list of checks. Each check asks questions about the solution, answered with code patterns (code in the language itself, with placeholders such as `{{name}}`), and can end the analysis with a comment.
 Only Ruby has an analysis so far.
-[docs/analysis.md](./docs/analysis.md) describes the output and how to write the rules.
+[docs/analysis.md](./docs/analysis.md) describes the output and how to write an analysis.
 
 ## Snippets
 

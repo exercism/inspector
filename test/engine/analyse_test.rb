@@ -3,7 +3,7 @@ require "test_helper"
 class AnalyseTest < Minitest::Test
   Analysis = Rosetta::Languages::Ruby::Analysis::Spec
 
-  def test_runs_the_exercises_rules_on_the_main_file
+  def test_runs_the_exercises_analysis_on_the_main_file
     files = { "a_helper.rb" => "x = 1", "leap.rb" => "class Year\n  def self.leap?(y) = Date.leap?(y)\nend\n" }
     config = { ".meta/config.json" => '{"files": {"solution": ["leap.rb"]}}' }
     assert_equal(["ruby.leap.std_lib"], analyse("leap", files, config).map { |comment| comment[:comment] })
@@ -14,7 +14,7 @@ class AnalyseTest < Minitest::Test
     assert_equal(["ruby.leap.std_lib"], analyse("leap", files).map { |comment| comment[:comment] })
   end
 
-  def test_an_exercise_without_rules_gets_no_comments
+  def test_an_exercise_without_an_analysis_gets_no_comments
     assert_empty analyse("bob", { "bob.rb" => "def x(" })
   end
 

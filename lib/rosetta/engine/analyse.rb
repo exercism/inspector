@@ -1,9 +1,9 @@
 module Rosetta::Engine
   # Analyses a solution in its language, and returns the comments of
-  # the exercise's rules (see AnalysisRules). An exercise with no rules gets
-  # no comments.
+  # the exercise's analysis (see ExerciseAnalysis). An exercise with no
+  # analysis gets no comments.
   #
-  # The rules look at the solution's main file (see FindMainFile). The
+  # The analysis looks at the solution's main file (see FindMainFile). The
   # engine parses it, and runs the language's common GenerateAST and
   # Normalise stages and the analysis's own Normalise stage on it. The
   # analysis keeps the imports, and the student's names.
@@ -15,10 +15,10 @@ module Rosetta::Engine
     initialize_with :analysis, :exercise_slug, :solution_files, :exercise_files
 
     def call
-      rules = analysis.rules_for(exercise_slug)
-      return [] unless rules
+      exercise = analysis.analysis_for(exercise_slug)
+      return [] unless exercise
 
-      rules.(tree, source)
+      exercise.(tree, source)
     end
 
     private

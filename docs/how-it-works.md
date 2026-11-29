@@ -49,9 +49,9 @@ Basic also represents a solution that its language's grammar can't parse, and it
 ## The analysis
 
 Ruby also has an analysis, which gives the student comments on their solution.
-It runs the stages in `common/` and the analysis's own `analysis/normalise.rb` on the main file, and then the rules of the exercise, one file per exercise in [`ruby/analysis/`](../lib/rosetta/languages/ruby/analysis/).
+It runs the stages in `common/` and the analysis's own `analysis/normalise.rb` on the main file, and then the exercise's analysis, one file per exercise in [`ruby/analysis/`](../lib/rosetta/languages/ruby/analysis/).
 The analysis keeps the imports and the student's names, and doesn't reorder the code.
-[analysis.md](./analysis.md) explains the rules.
+[analysis.md](./analysis.md) explains how to write one.
 
 ## The snippet
 

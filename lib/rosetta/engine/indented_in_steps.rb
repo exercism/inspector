@@ -1,8 +1,8 @@
 module Rosetta::Engine
   # Says whether the source is indented with spaces, in steps of the width:
   # each line that isn't blank is indented as much as the line before it,
-  # or by the width more or less. An analysis's rules use it for layout
-  # (see AnalysisRules).
+  # or by the width more or less. An analysis uses it to check layout
+  # (see ExerciseAnalysis).
   #
   # "a\n  b\nc" is indented in steps of 2, and "a\n    b" and "a\n\tb" aren't.
   class IndentedInSteps

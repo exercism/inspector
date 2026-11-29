@@ -1,13 +1,29 @@
-# docs/analysis.md defines the verbs in this file.
+# docs/analysis.md defines the helpers in this file.
 # The tests call Acronym.abbreviate with a phrase.
 module Rosetta::Languages::Ruby::Analysis
-  class Acronym < Rosetta::Engine::AnalysisRules
-    within ["class Acronym; {{...}}; end", "module Acronym; {{...}}; end"] do
-      # Suggest `map(&:chr)` in place of a block that only calls `chr`.
-      uses('def self.abbreviate({{phrase}}); ' \
-           '{{phrase}}.tr("-", " ").split({{...}}).map { |{{word}}| {{word}}.chr }.join.upcase; end') do
-        informative "ruby.acronym.block_syntax.shorthand"
-      end
+  class Acronym < ExerciseAnalysis
+    TARGET_MODULE = "Acronym".freeze
+    TARGET_METHOD = "abbreviate".freeze
+
+    def call
+      check_for_block_that_only_calls_chr!
+      refer_to_mentor!
+    end
+
+    private
+    ### Checks ###
+
+    # Suggest `map(&:chr)` in place of a block that only calls `chr`.
+    def check_for_block_that_only_calls_chr!
+      informative!("ruby.acronym.block_syntax.shorthand") if maps_with_a_block_that_only_calls_chr?
+    end
+
+    ### Questions ###
+
+    def phrase = parameters("{{phrase}}")
+
+    def maps_with_a_block_that_only_calls_chr?
+      phrase && body_is?('{{phrase}}.tr("-", " ").split({{...}}).map { |{{word}}| {{word}}.chr }.join.upcase', bindings: phrase)
     end
   end
 end

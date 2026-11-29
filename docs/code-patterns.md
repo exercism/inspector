@@ -2,7 +2,7 @@
 
 A code pattern is code in the language itself, with placeholders.
 The engine parses a pattern with the language's grammar and runs the language's `GenerateAST` on it, so a pattern has the same shape as a solution's tree.
-Every output uses code patterns: the representation's imports and `Normalise` verbs, the analysis's rules, and the docstrings declared in `common/spec.rb`.
+Every output uses code patterns: the representation's imports and `Normalise` verbs, the analysis's questions, and the docstrings declared in `common/spec.rb`.
 
 ## Matching
 

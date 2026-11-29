@@ -29,7 +29,7 @@ lib/rosetta/languages/ruby/
 ```
 
 `common/` holds the stages that every output needs, and `representation/` holds the stages that only the representation needs.
-`analysis/` holds the analysis's own `Normalise` stage and one file of rules for each exercise (see [analysis.md](./analysis.md)).
+`analysis/` holds the analysis's own `Normalise` stage and the language's shared `ExerciseAnalysis`, and one analysis class for each exercise (see [analysis.md](./analysis.md)).
 `transition.md` says how the language differs from the tools it replaces.
 
 ```ruby

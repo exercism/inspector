@@ -1,0 +1,73 @@
+require_relative "toy_language"
+
+# Checks the helpers of an exercise's analysis on the toy language, whose
+# trees come straight from Ruby's grammar.
+module ToyLanguage
+  class Greeting < Rosetta::Engine::ExerciseAnalysis
+    def call
+      essential!("toy.no_greet") unless greet
+      actionable!("toy.puts_name", name: parameter.fetch("name")) if puts_name?
+      informative!("toy.several_ifs") if count(tree, "if {{_}}\n{{...}}\nend") > 1
+      celebratory!("toy.x_or_y") if contains?(tree, "x = 1", "y = 1")
+      refer_to_mentor!
+    end
+
+    private
+    def greet = find(tree, "def greet({{...}})\n{{...}}\nend")
+    def parameter = match(greet, "def greet({{name}})\n{{...}}\nend")
+    def puts_name? = parameter && contains?(greet, "puts {{name}}", bindings: parameter)
+  end
+
+  class FirstStatement < Rosetta::Engine::ExerciseAnalysis
+    def call
+      informative!("toy.first_is_z") if matches?(tree.children.first, "z = 1")
+      approve!
+    end
+  end
+
+  class Silent < Rosetta::Engine::ExerciseAnalysis
+    def call = nil
+  end
+end
+
+class ExerciseAnalysisTest < Minitest::Test
+  def test_a_comment_ends_the_analysis
+    assert_equal [{ comment: "toy.no_greet", type: "essential" }], analyse("if a\nend\nif b\nend")
+  end
+
+  def test_a_param_that_is_a_node_gives_its_code
+    assert_equal [{ comment: "toy.puts_name", params: { name: "who" }, type: "actionable" }],
+      analyse("def greet(who)\n  puts who\nend")
+  end
+
+  def test_bindings_must_match_the_same_code
+    assert_empty analyse("def greet(who)\n  puts other\nend")
+  end
+
+  def test_a_count_leaves_out_matches_inside_another_match
+    assert_empty analyse("def greet\nend\nif a\n  if b\n  end\nend")
+    assert_equal ["toy.several_ifs"], keys("def greet\nend\nif a\nend\nif b\nend")
+  end
+
+  def test_contains_looks_for_any_of_the_codes
+    assert_equal ["toy.x_or_y"], keys("def greet\nend\ny = 1")
+  end
+
+  def test_match_looks_only_at_the_node_itself
+    assert_equal [{ comment: "toy.first_is_z", type: "informative" }], ToyLanguage::FirstStatement.(parse("z = 1\nw = 2"), "")
+    assert_empty ToyLanguage::FirstStatement.(parse("w = 2\nz = 1"), "")
+  end
+
+  def test_referring_to_a_mentor_gives_no_comment
+    assert_empty analyse("def greet\nend")
+  end
+
+  def test_an_analysis_that_ends_without_a_check_gives_no_comment
+    assert_empty ToyLanguage::Silent.(parse("x = 1"), "x = 1")
+  end
+
+  private
+  def parse(source) = Rosetta::Engine::Grammar["ruby"].parse(source)
+  def analyse(source) = ToyLanguage::Greeting.(parse(source), source)
+  def keys(source) = analyse(source).map { |comment| comment[:comment] }
+end

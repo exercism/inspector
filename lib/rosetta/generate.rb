@@ -20,7 +20,7 @@ module Rosetta
   # docs/representation.md, and the language's version. An analysis whose main file doesn't parse
   # gets an error with the analysis's version. An output that the track
   # doesn't support yet gets the error "not_supported", and a bug in the
-  # snippet's or the analysis's rules gets "internal_error".
+  # snippet's rules or in an exercise's analysis gets "internal_error".
   class Generate
     include Mandate
 
@@ -78,7 +78,7 @@ module Rosetta
     memoize
     def trees = {}
 
-    # The comments of the exercise's rules, for a track with an analysis.
+    # The comments of the exercise's analysis, for a track with one.
     # A bug in a rule must never fail the request, so the analysis gets an
     # error and the log says what went wrong.
     def analysis
