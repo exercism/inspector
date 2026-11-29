@@ -11,20 +11,33 @@ Now most comments are actionable. These are informative, because they give a tip
 
 ## Comments for every exercise
 
+### Changes
+
 These comments are no longer given:
 
 - `go.general.golint_not_satisfied` passed on golint's output, which students can get themselves. For example, every solution without a comment above `Distance` used to get it, with `exported function Distance should have comment or be unexported`.
 - `go.general.remove_extra_function` fired on any solution with a helper function, and had no text. For example, a two-fer solution with a helper `func Join(name string) string` used to get it.
 - `go.general.syntax_error` and `go.general.remove_main_function_and_correct_package_name` only fired on code that fails its tests. Students only see the analysis once their tests pass, so these never reached anyone.
 
+### Fixes
+
 The following comments now fire on fewer solutions:
 
 - `go.general.length_smaller_zero_impossible` now fires only on `len(x) <= 0` and `len(x) < 1`, either way round. The original analyzer also fired on `1 < len(name)`, which is a real check.
-- `go.general.taking_length_of_string_to_check_empty` now needs a parameter declared as `string`. For example, `who := name` followed by `if len(who) == 0` used to get the comment, and now doesn't. Rosetta can't see that `who` is a string.
 - `go.general.use_variable_assignment` now needs the assignment straight after the `var`. For example, `var who string`, then `fmt.Sprint()`, then `who = name` used to get the comment, and now doesn't. Code between the two may read the variable, and then they can't be joined. Its `line` param is gone, because the comment's text doesn't use it.
 - `go.general.remove_extra_variable` now needs the variable to be returned in the statement after its declaration. For example, `msg := fmt.Sprintf(...)`, then `fmt.Sprint()`, then `return msg` used to get the comment, and now doesn't. Code between the two may change what the value would be, and then the variable is needed.
 
+### Regressions
+
+`go.general.taking_length_of_string_to_check_empty` now needs a parameter declared as `string`. For example, `who := name` followed by `if len(who) == 0` used to get the comment, and now doesn't. Rosetta can't see that `who` is a string.
+
 ## Two-fer
+
+### Changes
+
+`go.two-fer.missing_share_with_function` and `go.two-fer.sharewith_signature_changed` are no longer given, because they only fired on code that fails its tests.
+
+### Fixes
 
 The following comments now fire on fewer solutions:
 
@@ -33,9 +46,15 @@ The following comments now fire on fewer solutions:
 - `go.two-fer.replace_stub_comments` now needs a comment with the stub's text. The original analyzer fired whenever the word "stub" appeared, such as in `// Not a stub any more.`.
 - `go.two-fer.work_with_any_provided_name` now only looks at strings in `ShareWith`. The original analyzer also looked in comments, so `// Works for Alice and Bob.` used to get it.
 
-`go.two-fer.missing_share_with_function` and `go.two-fer.sharewith_signature_changed` are no longer given, because they only fired on code that fails its tests.
-
 ## Hamming
+
+### Changes
+
+`go.hamming.comparing_bytes` is no longer given alongside `go.hamming.rune_index_used_with_bytes`. For example, `for i := range a` with `if a[i] != b[i]` used to get both, and now gets only `go.hamming.rune_index_used_with_bytes`. Both comments warn about non-ASCII characters, so one of them is enough.
+
+`go.hamming.missing_distance_function` and `go.hamming.distance_signature_changed` are no longer given, because they only fired on code that fails its tests.
+
+### Fixes
 
 The following comments now fire on more solutions:
 
@@ -47,19 +66,21 @@ The following comments now fire on fewer solutions:
 - `go.hamming.use_increase_operator` now needs `x += 1`, `x = x + 1` or `x = 1 + x`. The original analyzer fired on any `+` in the first loop, such as `for i := 0; i+1 <= len(a); i++`.
 - `go.hamming.extra_if_strings_empty` now needs an `if` that checks for an empty string (with `== ""` or `len(x) == 0`) and returns `0, nil`. The original analyzer fired on any `return 0, nil` in a solution with three or more `if`s, such as `if a == b { return 0, nil }`.
 - `go.hamming.invert_if_for_happy_path_on_left` now only looks at the first branch of an `if` with an `==` condition. The original analyzer also looked in the `else` branch, so a loop inside `else` after `if a == b { return 0, nil }` used to get the comment.
-- `go.hamming.comparing_bytes` is no longer given alongside `go.hamming.rune_index_used_with_bytes`. For example, `for i := range a` with `if a[i] != b[i]` used to get both, and now gets only `go.hamming.rune_index_used_with_bytes`. Both comments warn about non-ASCII characters, so one of them is enough.
 
-`go.hamming.mixture_of_runes_and_bytes`, `go.hamming.rune_index_used_with_bytes`, `go.hamming.comparing_bytes` and `go.hamming.lossy_rune_to_byte_conversion` now look at how each value was made: a rune from ranging over a strand, a byte from indexing a strand, and `rune(b[i])` or `byte(r)` on those. The original analyzer used each value's type, so it also found these values when they came from somewhere else, such as a variable.
+### Regressions
 
-These comments are no longer given:
+`go.hamming.mixture_of_runes_and_bytes`, `go.hamming.rune_index_used_with_bytes`, `go.hamming.comparing_bytes` and `go.hamming.lossy_rune_to_byte_conversion` now look at how each value was made: a rune from ranging over a strand, a byte from indexing a strand, and `rune(b[i])` or `byte(r)` on those. The original analyzer used each value's type, so it also found these values when they came from somewhere else, such as a variable. Rosetta can't see each value's type.
 
-- `go.hamming.declare_variable_when_needed_not_start_of_function` needed to know where each variable is declared and used, which is more than a short check.
-- `go.hamming.missing_distance_function` and `go.hamming.distance_signature_changed` only fired on code that fails its tests.
+`go.hamming.declare_variable_when_needed_not_start_of_function` is no longer given. It needed to know where each variable is declared and used, which is more than a short check.
 
 ## Raindrops
 
+### Changes
+
 `go.raindrops.use_strconv_itoa` is no longer given. It fired on every solution without `strconv.Itoa`, including correct ones such as `return fmt.Sprint(number)`.
 `go.raindrops.missing_entry_function` and `go.raindrops.entry_signature_changed` are no longer given either, because they only fired on code that fails its tests.
+
+### Fixes
 
 The following comments now fire on fewer solutions:
 
@@ -67,9 +88,14 @@ The following comments now fire on fewer solutions:
 - `go.raindrops.remove_extra_bool` now needs a variable set to `true` or `false` in `Convert`, and then tested on its own, or with `!`, by an `if`. The original analyzer fired on any boolean, so `isPling := number%3 == 0` followed by `if isPling` used to get the comment, and now doesn't.
 - `go.raindrops.plus_equal_comment` now needs `s = s + x`. The original analyzer fired on any assignment with a `+`, such as `out = "" + out + "Plong"`.
 - `go.raindrops.extensive_for_loop` now needs a loop with a condition that uses `Convert`'s parameter, such as `for i := 1; i <= number; i++`. The original analyzer also fired on loops that didn't go from 3 to 7 in steps of 2.
-- `go.raindrops.loop_over_a_map` now needs a `range` over a map literal, or over a variable given a map literal. The original analyzer used the variable's type. As before, it isn't given when `go.raindrops.multiple_loops` is.
+
+### Regressions
+
+`go.raindrops.loop_over_a_map` now needs a `range` over a map literal, or over a variable given a map literal. The original analyzer used the variable's type, and Rosetta can't see it. As before, it isn't given when `go.raindrops.multiple_loops` is.
 
 ## Every other exercise
+
+### Changes
 
 The original analyzer crashed on every Go exercise apart from these three, so they got no comments.
 Now every other Go exercise gets the general comments: `go.general.omitted_error_message`, `go.general.fmt_errorf_without_parameter`, `go.general.custom_error_created`, `go.general.strings_compare_used`, `go.general.strings_trim_space_used`, `go.general.length_smaller_zero_impossible`, `go.general.taking_length_of_string_to_check_empty`, `go.general.use_variable_assignment` and `go.general.remove_extra_variable`.

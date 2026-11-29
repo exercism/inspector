@@ -5,9 +5,13 @@ The original analyzer's tree had type information. Rosetta reads only the code, 
 
 ## Other exercises
 
+### Changes
+
 Every other exercise gets the general checks, as it did with the original analyzer. For example, a lasagna solution that calls `Console.WriteLine` gets `csharp.general.do_not_write_to_console`. The changes to the general comments below apply to these exercises too.
 
 ## General comments in every exercise
+
+### Fixes
 
 There is one new comment:
 
@@ -17,17 +21,23 @@ The following comment now fires on more solutions:
 
 - `csharp.general.use_string_interpolation_not_string_format` fires on any `string.Format` call. The original analyzer only gave it for the overload with one value. For example, `string.Format("One for {0}, one for {1}.", name, "me")` used to get no comment, and now gets this one.
 
-The following comments now fire on fewer solutions:
+The following comment now fires on fewer solutions:
 
-- `csharp.general.use_string_interpolation_not_string_concatenation` fires on a `+` with a string literal on either side. The original analyzer knew the types, so it also gave it for two string variables. For example, `a + b`, with `a` and `b` strings, used to get this comment, and now gets no comment. Rosetta reads only the code, so it can't tell that two variables hold strings.
 - `csharp.general.property_better_use_initializer` fires if a constructor sets a property to a value that uses none of the constructor's parameters, because its text is about default values. The original analyzer also gave it for a value that uses a parameter. For example, `Name = name.Trim();` in a constructor used to get this comment, and now gets no comment.
+
+### Regressions
+
+`csharp.general.use_string_interpolation_not_string_concatenation` now fires on fewer solutions. It fires on a `+` with a string literal on either side. The original analyzer knew the types, so it also gave it for two string variables. For example, `a + b`, with `a` and `b` strings, used to get this comment, and now gets no comment. Rosetta reads only the code, so it can't tell that two variables hold strings.
 
 ## Gigasecond
 
-The following comments have changed:
+### Changes
 
-- `csharp.gigasecond.use_add_seconds` now fires once. The original analyzer gave it twice to a solution that called `AddDays`, such as `moment.AddDays(1000000000.0 / 86400)`.
-- `csharp.gigasecond.use_1e9_not_math_pow` fires on `Math.Pow(10, 9)`, and its `value` is always that code. For example, `moment.AddSeconds(Math.Pow(10, 9))` now gets it with `value: "Math.Pow(10, 9)"`.
+`csharp.gigasecond.use_1e9_not_math_pow` fires on `Math.Pow(10, 9)`, and its `value` is always that code. For example, `moment.AddSeconds(Math.Pow(10, 9))` now gets it with `value: "Math.Pow(10, 9)"`.
+
+### Fixes
+
+`csharp.gigasecond.use_add_seconds` now fires once. The original analyzer gave it twice to a solution that called `AddDays`, such as `moment.AddDays(1000000000.0 / 86400)`.
 
 ## Leap
 
@@ -35,9 +45,13 @@ Leap has no changes of its own. The general comments above apply to it.
 
 ## Two-fer
 
+### Changes
+
 There is one comment that students no longer get:
 
 - `csharp.two-fer.use_default_value` is gone. It only held for a passing solution that also overloads `Speak`, which already gets `csharp.two-fer.use_default_value_not_overloads`.
+
+### Fixes
 
 The following comment now fires on more solutions:
 
@@ -48,6 +62,8 @@ The following comment now fires on fewer solutions:
 - `csharp.two-fer.invalid_default_value` no longer fires on a default of `null`, because `name = null` with `??` is a good solution. The original analyzer gave it for any default other than `"you"`. For example, `Speak(string name = null) => $"One for {name ?? "you"}, one for me."` used to get this comment, and now gets no comment.
 
 ## Weighing-machine
+
+### Changes
 
 There is one comment that students no longer get:
 
