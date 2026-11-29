@@ -13,7 +13,7 @@
     "version": 2
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The scala track has no analysis rules yet"
+    "comments": [],
+    "version": 1
   }
 }

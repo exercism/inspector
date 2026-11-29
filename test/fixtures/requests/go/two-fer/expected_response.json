@@ -13,7 +13,19 @@
     "version": 1
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The go track has no analysis rules yet"
+    "comments": [
+      {
+        "comment": "go.general.use_variable_assignment",
+        "params": {
+          "name": "who"
+        },
+        "type": "actionable"
+      },
+      {
+        "comment": "go.two-fer.extra_name_variable_created",
+        "type": "actionable"
+      }
+    ],
+    "version": 1
   }
 }

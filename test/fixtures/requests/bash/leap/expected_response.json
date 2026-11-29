@@ -12,7 +12,7 @@
     "version": 2
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The bash track has no analysis rules yet"
+    "comments": [],
+    "version": 1
   }
 }

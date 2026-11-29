@@ -13,7 +13,16 @@
     "version": 1
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The elixir track has no analysis rules yet"
+    "comments": [
+      {
+        "comment": "elixir.two-fer.use_guards",
+        "type": "actionable"
+      },
+      {
+        "comment": "elixir.solution.use_module_doc",
+        "type": "informative"
+      }
+    ],
+    "version": 1
   }
 }

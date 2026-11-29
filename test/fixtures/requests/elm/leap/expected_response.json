@@ -13,7 +13,7 @@
     "version": 1
   },
   "analysis": {
-    "error": "not_supported",
-    "message": "The elm track has no analysis rules yet"
+    "comments": [],
+    "version": 1
   }
 }
