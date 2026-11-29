@@ -1,6 +1,12 @@
 Rosetta replaces `exercism/ruby-representer` for Ruby.
 [The README](../README.md#representer) lists the differences that apply to every language.
 
+- The order of methods in a class, and of keys in a hash, no longer matters.
+- `private def a` and `def a` below a `private` line share a representation.
+- Every Ruby file the student submitted counts, not only the exercise's listed solution files.
+- `|a,|` and `|a|`, and rare escapes such as `"\x41"` and `"A"`, no longer merge.
+- `f.(x)` now gets a representation. The old representer crashed on it.
+
 ## Solutions that now share a representation
 
 - The order of the methods and other code inside a class or module makes no difference.

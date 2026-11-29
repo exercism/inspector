@@ -9,6 +9,15 @@ If a track had no representer of its own, its `representer.md` compares Rosetta 
 This file lists the differences that apply to every language.
 Each language's files list only that language's own differences.
 
+## In short
+
+- **Representer:** comments, imports, names, quote style, number spelling and grouping brackets no longer change a representation.
+- **Representer:** a solution that doesn't parse still gets a representation, from Basic.
+- **Analyzer:** comments only cover what helps a solution that passes its tests. Failing-only, exemplar-shape, exemplar-celebration and linter comments are gone.
+- **Analyzer:** a solution can get several comments, each with a type. An essential comment ends the analysis.
+- **Analyzer:** only the solution's main file is analysed.
+- **Snippet:** every comment is removed, on every track.
+
 ## Representer
 
 ### Solutions that now share a representation

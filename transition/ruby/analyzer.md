@@ -1,5 +1,11 @@
 Rosetta replaces `exercism/ruby-analyzer` for Ruby.
 [The README](../README.md#analyzer) lists the differences that apply to every language.
+
+- Lasagna and assembly-line now get comments. Two-fer, leap, high-scores and acronym keep theirs.
+- A solution can get several comments, such as an explicit `return` and a string-building comment together.
+- Two-fer checks every solution for an explicit `return` and for indentation, not only one-line methods. Tabs count as wrong indentation.
+- High-scores comments on more shapes of solution, and acronym's `shorthand` needs the method's own parameter.
+- Two-fer gives two new essential comments for conditionals and `||=` it doesn't recognise. Their text isn't written yet.
 Rosetta analyses two-fer, leap, high-scores, acronym, lasagna and assembly-line. The old analyzer covered the first four.
 [`test/golden/ruby/ANALYSIS_DIFFERENCES.md`](../../test/golden/ruby/ANALYSIS_DIFFERENCES.md) compares the two on real solutions of those four exercises.
 

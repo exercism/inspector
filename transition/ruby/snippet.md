@@ -1,6 +1,8 @@
 Rosetta replaces `exercism/snippet-extractor` for Ruby.
 [The README](../README.md#snippet) lists the differences that apply to every language.
 
+- The snippet skips every `require` and `require_relative` at the top of the file, including after a `=begin` comment.
+
 ## What the snippet leaves out
 
 - The snippet skips the `require_relative` statements at the top of the file, as well as the `require` statements. Snippet-extractor stopped at the first `require_relative`.
