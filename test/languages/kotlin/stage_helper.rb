@@ -20,3 +20,12 @@ module KotlinStages
   # The source as the body of a function.
   def in_function(body) = "fun f() {\n#{body}\n}\n"
 end
+
+# Runs Kotlin's analysis for an exercise, for the tests of its checks.
+module KotlinAnalysis
+  # Each comment as its key, with its params if it has any.
+  def comments(slug, source)
+    analysis = Rosetta::Generate.("kotlin", { "Solution.kt" => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]
+    analysis.fetch(:comments).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+  end
+end

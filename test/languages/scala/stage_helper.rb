@@ -20,3 +20,12 @@ module ScalaStages
   # The source as the body of a method in an object.
   def in_method(body) = "object A {\n  def f(a: Int, b: Int, xs: List[Int]) = {\n#{body}\n  }\n}\n"
 end
+
+# Runs Scala's analysis for an exercise, for the tests of its checks.
+module ScalaAnalysis
+  # Each comment as its key, with its params if it has any.
+  def comments(slug, source)
+    analysis = Rosetta::Generate.("scala", { "Solution.scala" => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]
+    analysis.fetch(:comments).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+  end
+end

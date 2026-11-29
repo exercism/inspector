@@ -35,7 +35,17 @@ Bash's parser reads each of these pairs as the same program, so Rosetta gives th
 
 ## Analysis
 
-This service doesn't make Bash analyses yet, and Bash had no analyzer, so there is nothing to compare.
+The analysis replaces the old Bash analyzer (`exercism/bash-analyzer`), for reverse-string.
+It gives the old comment keys and types.
+
+These rules are ported with a change:
+
+- `bash.reverse-string.uses_rev`: the comment comes if the solution runs the `rev` command, in a pipe, with a herestring or inside `$(...)`. The old analyzer ran the script with a fake `rev` and checked whether it was called. The new rule reads the code, so it misses a `rev` that the script builds at run time, such as `"r""ev"`. A function called `rev` defined in the solution doesn't count, as before, because it runs in place of the command.
+- `bash.general.boilerplate_comment`: the comment comes if a line of the solution is exactly the stub's `# *** PLEASE REMOVE THESE COMMENTS BEFORE SUBMITTING YOUR SOLUTION ***`. The old analyzer checked this for every exercise. The new analysis only runs for exercises with an analysis, so it checks reverse-string for now. Each exercise that gets an analysis can turn the check on with `guard_leftover_boilerplate!`.
+
+This rule is left out:
+
+- `bash.shellcheck.generic` passes on ShellCheck's warnings, and the analysis doesn't wrap other linters.
 
 ## Snippet
 
