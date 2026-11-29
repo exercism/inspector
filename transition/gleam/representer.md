@@ -5,12 +5,12 @@ The original representer worked on the text. It joined the solution's files, rem
 
 These are the Gleam-specific changes:
 
-- **Spacing and line breaks no longer matter.** For example, `Black  -> 0` and `Black -> 0` used to get different representations, and now share one. The same goes for a function body on one line and the same body over three lines.
-- **A module name given with `as` in an import is the same as the full name.** For example, `l.length(xs)` after `import gleam/list as l` and `list.length(xs)` after `import gleam/list` now share a representation.
+- **Spacing and line breaks no longer matter.** For example, `Black  -> 0` and `Black -> 0` used to get different representations, and now share one. The same goes for a function body on one line and the same body over three lines. Gleam's parser reads both as the same code.
+- **A module name given with `as` in an import is the same as the full name.** For example, `l.length(xs)` after `import gleam/list as l` and `list.length(xs)` after `import gleam/list` now share a representation. Both call the same function from the same module.
 - **A labelled argument without a value is the same as one written in full**, because Gleam reads them the same way. For example, `Person(age:)` and `Person(age: age)` now share a representation, and the same goes for a labelled field in a pattern.
-- **A comma after the last item no longer matters.** For example, `list.length(xs,)` and `list.length(xs)` now share a representation, and so do `[1, 2,]` and `[1, 2]`.
-- **Every Gleam file the student submits counts.** The original representer only read the files listed in the exercise's `.meta/config.json`, so a solution with an extra `src/helper.gleam` used to share a representation with one without it. Now they're different.
-- **Labels and type variables keep their names.** We rename every other name the solution defines. For example, in `pub fn greet(name person: String)`, the label `name` stays and `person` becomes a placeholder, and the `a` in `List(a)` stays.
+- **A comma after the last item no longer matters.** For example, `list.length(xs,)` and `list.length(xs)` now share a representation, and so do `[1, 2,]` and `[1, 2]`. Gleam's parser ignores the comma.
+- **Every Gleam file the student submits counts.** The original representer only read the files listed in the exercise's `.meta/config.json`, so a solution with an extra `src/helper.gleam` used to share a representation with one without it. Now they're different. The extra file can hold code the solution uses, so the two solutions may work differently.
+- **Labels and type variables keep their names.** We rename every other name the solution defines. For example, in `pub fn greet(name person: String)`, the label `name` stays and `person` becomes a placeholder, and the `a` in `List(a)` stays. The original representer kept every name, so these names still group solutions as they did before.
 
 ## Global changes
 
