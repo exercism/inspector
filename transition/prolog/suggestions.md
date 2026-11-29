@@ -1,6 +1,6 @@
 # Suggestions for Prolog
 
-[`transition/prolog/representer.md`](../../../transition/prolog/representer.md) says how Rosetta treats Prolog differently from Basic, which Prolog used before.
+[`representer.md`](./representer.md) says how Rosetta treats Prolog differently from Basic, which Prolog used before.
 These are changes that could improve it.
 None of them is made, because a change to Prolog's own behaviour needs the maintainers to decide it.
 

@@ -1,6 +1,6 @@
 # Suggestions for PureScript
 
-[`transition/purescript/representer.md`](../../../transition/purescript/representer.md) says how Rosetta treats PureScript differently from Basic, which PureScript used before.
+[`representer.md`](./representer.md) says how Rosetta treats PureScript differently from Basic, which PureScript used before.
 These are changes that could improve it.
 None of them is made, because a change to PureScript's own behaviour needs the maintainers to decide it.
 
