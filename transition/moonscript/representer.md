@@ -4,8 +4,8 @@ MoonScript had no representer of its own, so the track used Basic, which splits 
 These are the MoonScript-specific changes:
 
 - **Line breaks and indentation no longer matter**, so a body on the same line as its statement is the same as a body on its own line. Basic kept each line and the depth of its indentation. For example, `f = (x) -> x + 1` used to get a different representation from `f = (x) ->` with `x + 1` on the next line, and now they share one.
-- **A call is the same with or without brackets.** For example, `f a, b` and `f(a, b)` used to get different representations, and now share one, and so do `f!` and `f()`.
-- **A table is the same with or without braces, and a shorthand key is the same as the key written out.** For example, `x = a: 1, b: 2` and `x = {a: 1, b: 2}` now share a representation, and so do `{:count}` and `{count: count}`.
+- **A call is the same with or without brackets.** For example, `f a, b` and `f(a, b)` used to get different representations, and now share one, and so do `f!` and `f()`. MoonScript's parser reads them as the same call.
+- **A table is the same with or without braces, and a shorthand key is the same as the key written out.** For example, `x = a: 1, b: 2` and `x = {a: 1, b: 2}` now share a representation, and so do `{:count}` and `{count: count}`. MoonScript's parser reads them as the same table.
 - **`import ... from` and assigning a `require` make no difference**, as with other imports. For example, `List = require "pl.List"` followed by `x = 1` now shares a representation with `x = 1` on its own.
 - **Fields, table keys and class properties get placeholders.** This covers the fields assigned on `self`, a class or a table, such as `@count = 0` and `M.go = ->`. A name defined elsewhere, such as `table.insert`, keeps its name.
 - **A class's `new` and metamethods such as `__tostring` keep their names**, because MoonScript and Lua call them by these names.

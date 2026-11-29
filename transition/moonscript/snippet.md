@@ -2,7 +2,7 @@
 
 These are the MoonScript-specific changes:
 
-- **The snippet skips the `import` lines at the top of the file.** The original snippet extractor kept them. For example, the snippet for this file used to start at `import concat from table`, and now starts at `{`:
+- **The snippet skips the `import` lines at the top of the file.** The original snippet extractor kept them. For example, the snippet for this file used to start at `import concat from table`, and now starts at `{`. The imports say nothing about the approach, so the snippet now starts at the student's own code:
   ```moonscript
   import concat from table
 
