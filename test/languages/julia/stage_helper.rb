@@ -8,8 +8,9 @@ module JuliaStages
     Rosetta::Engine::Grammar["julia"].parse(Rosetta::Engine.clean(source), **Julia::Common::Spec.parse_options)
   end
 
-  # GenerateAST's tree for the source.
-  def generate_ast(source) = Julia::Common::GenerateAST.(parse(source))
+  # GenerateAST's tree for the source, with the brackets that only group
+  # unwrapped, as the representation sees it (see Engine::PrepareFile).
+  def generate_ast(source) = Julia::Common::Spec.unwrap_brackets(Julia::Common::GenerateAST.(parse(source)))
 
   # The tree after GenerateAST and the engine's dropping of imports (see
   # Engine::PrepareFile).

@@ -70,7 +70,7 @@ pattern_contexts "{{pattern}}\nend"
 
 ### placeholder_suffix
 
-The engine spells each placeholder in a code pattern as a name, such as `name__` for `{{name}}`.
+The engine writes each placeholder in a code pattern as a name, such as `name__` for `{{name}}`.
 If the grammar can't read a name that ends in `__`, as Nim's can't, a language gives another suffix.
 
 ```ruby

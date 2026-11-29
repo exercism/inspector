@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# a simpler tree, which gives one form to the spellings that NASM reads as the
-# same program.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into a simpler tree, which gives one form to the syntactic
+# sugar that NASM reads as the same program.
 module Rosetta::Languages::X8664Assembly::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the punctuation, because the node types and fields already show it.

@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. YAMLScript compiles each
-# mapping pair, call and list to a Clojure form, so this stage writes all
-# three as the same `call`, as the YAMLScript compiler does.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. YAMLScript
+# compiles each mapping pair, call and list to a Clojure form, so this stage
+# writes all three as the same `call`, as the YAMLScript compiler does.
 module Rosetta::Languages::YAMLScript::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the brackets, colons and marks, because the node types already

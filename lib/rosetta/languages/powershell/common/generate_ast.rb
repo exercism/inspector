@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that PowerShell's own parser gives, where names and
-# keywords ignore case and each string is its value.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that PowerShell's own parser gives, where
+# names and keywords ignore case and each string is its value.
 module Rosetta::Languages::Powershell::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the keywords that sit in a fixed place, because the node types
@@ -177,9 +177,9 @@ module Rosetta::Languages::Powershell::Common
       end
     end
 
-    # Write every name and number in lower case, because PowerShell ignores
-    # the case of names, and of the letters in numbers. The grammar spells
-    # the keywords and operators in lower case already.
+    # Write every name and number in lower case, because PowerShell ignores the
+    # case of names, and of the letters in numbers. The grammar writes the
+    # keywords and operators in lower case already.
     # Write-Host $Total.Length  ->  write-host $total.length
     # 10L  ->  10l
     def write_names_in_lower_case!

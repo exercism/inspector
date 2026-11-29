@@ -1,8 +1,8 @@
 require_relative "stage_helper"
 
-# Tests Tcl's GenerateAST stage, which gives one tree to code that differs
-# only in comments, layout and the spellings that Tcl's parser reads the
-# same way.
+# Tests Tcl's GenerateAST stage, which gives one tree to code that differs only
+# in comments, layout and the syntactic sugar that Tcl's parser reads the same
+# way.
 class TclGenerateASTTest < Minitest::Test
   include TclStages
 

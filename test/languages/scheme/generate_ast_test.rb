@@ -1,8 +1,8 @@
 require_relative "stage_helper"
 
-# Tests Scheme's GenerateAST stage, which gives one tree to code that
-# differs only in comments, layout and the spellings that Scheme's reader
-# reads the same way.
+# Tests Scheme's GenerateAST stage, which gives one tree to code that differs
+# only in comments, layout and the syntactic sugar that Scheme's reader reads
+# the same way.
 class SchemeGenerateASTTest < Minitest::Test
   include SchemeStages
 

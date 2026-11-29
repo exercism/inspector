@@ -1,8 +1,8 @@
 require_relative "stage_helper"
 
-# Tests R's GenerateAST stage, which gives one tree to code that differs
-# only in comments, layout, brackets that only group and the spellings that
-# R's parser reads the same way.
+# Tests R's GenerateAST stage, which gives one tree to code that differs only in
+# comments, layout, brackets that only group and the syntactic sugar that R's
+# parser reads the same way.
 class RGenerateASTTest < Minitest::Test
   include RStages
 

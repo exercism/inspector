@@ -8,8 +8,9 @@ module CairoStages
     Rosetta::Engine::Grammar["cairo"].parse(Rosetta::Engine.clean(source), **Cairo::Common::Spec.parse_options)
   end
 
-  # GenerateAST's tree for the source.
-  def generate_ast(source) = Cairo::Common::GenerateAST.(parse(source))
+  # GenerateAST's tree for the source, with the brackets that only group
+  # unwrapped, as the representation sees it (see Engine::PrepareFile).
+  def generate_ast(source) = Cairo::Common::Spec.unwrap_brackets(Cairo::Common::GenerateAST.(parse(source)))
 
   # The tree after GenerateAST, the engine's dropping of imports and
   # Normalise (see Engine::PrepareFile).

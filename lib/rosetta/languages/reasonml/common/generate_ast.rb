@@ -1,8 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that Reason's parser gives, which is OCaml's Parsetree.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that Reason's parser gives, which is
+# OCaml's Parsetree.
 module Rosetta::Languages::Reasonml::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the keywords that sit in a fixed place, because the node types
@@ -15,9 +16,9 @@ module Rosetta::Languages::Reasonml::Common
     strip_tokens "?", only_in: :ternary_expression
 
     # Strip the brackets, separators and arrows, because they are layout.
-    # Reason's parser ignores the `|` before the first constructor of a
-    # type, and reads `->` as the older spelling `|.`. Keep the `=` that
-    # sets a value or a label, as `:=` is kept.
+    # Reason's parser ignores the `|` before the first constructor of a type,
+    # and reads `->` as the older operator `|.`. Keep the `=` that sets a value
+    # or a label, as `:=` is kept.
     # f(x, [1, 2])  ->  (call_expression f (arguments x (list 1 2)))
     # type t = | A | B  ->  type t = A | B
     # x->f  ->  x |. f

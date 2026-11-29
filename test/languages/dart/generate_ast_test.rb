@@ -1,8 +1,8 @@
 require_relative "stage_helper"
 
-# Tests Dart's GenerateAST stage, which gives one tree to code that differs
-# only in comments, layout, brackets that only group and the spelling of
-# strings and numbers.
+# Tests Dart's GenerateAST stage, which gives one tree to code that differs only
+# in comments, layout, brackets that only group and how strings and numbers are
+# written.
 class DartGenerateASTTest < Minitest::Test
   include DartStages
 

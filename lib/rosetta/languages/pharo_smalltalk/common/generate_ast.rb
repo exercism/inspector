@@ -1,10 +1,10 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the tree that Pharo's own parser gives, where each message has one selector
-# such as `at:put:`, and marks the names that the class and its methods
-# define.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the tree that Pharo's own parser gives, where each message
+# has one selector such as `at:put:`, and marks the names that the class and its
+# methods define.
 module Rosetta::Languages::PharoSmalltalk::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the brackets and separators, because the node types already show

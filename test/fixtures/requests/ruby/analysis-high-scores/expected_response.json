@@ -6,7 +6,7 @@
         "type": "actionable"
       }
     ],
-    "version": 2
+    "version": 3
   },
   "snippet": {
     "snippet": "class HighScores\n  def initialize(scores)\n    @scores = scores\n  end\n\n  def scores\n    @scores\n  end\n\n  def latest\n    scores.last\n  end\n\n  def personal_best\n    scores.max\n",

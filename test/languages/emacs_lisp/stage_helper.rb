@@ -8,8 +8,9 @@ module EmacsLispStages
     Rosetta::Engine::Grammar["elisp"].parse(Rosetta::Engine.clean(source), **EmacsLisp::Common::Spec.parse_options)
   end
 
-  # GenerateAST's tree for the source.
-  def generate_ast(source) = EmacsLisp::Common::GenerateAST.(parse(source))
+  # GenerateAST's tree for the source, with the brackets that only group
+  # unwrapped, as the representation sees it (see Engine::PrepareFile).
+  def generate_ast(source) = EmacsLisp::Common::Spec.unwrap_brackets(EmacsLisp::Common::GenerateAST.(parse(source)))
 
   # The tree after GenerateAST and the engine's dropping of imports (see
   # Engine::PrepareFile).

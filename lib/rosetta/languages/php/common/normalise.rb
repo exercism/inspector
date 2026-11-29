@@ -2,7 +2,8 @@
 # docs/writing-generate-ast.md defines the helpers.
 # Remember that all solutions pass the tests and we don't need to run the code,
 # so normalising only has to keep what a mentor would comment on. These rules
-# give one form to spellings that PHP reads the same way, for every output.
+# give one form to syntactic sugar that PHP reads the same way, for every
+# output.
 module Rosetta::Languages::PHP::Common
   class Normalise < Rosetta::Engine::Normalise
     # Put braces around the body of each `if`, `else` and loop, because the
@@ -48,10 +49,10 @@ module Rosetta::Languages::PHP::Common
 
     ### Case ###
 
-    # Write every spelling of a function, method or class name the same way,
-    # because PHP ignores the case of the letters A to Z in them. A name
-    # defined in the file gets the spelling it has most often, and a function
-    # that the file doesn't define gets lower case.
+    # Write each function, method or class name in one case, because PHP ignores
+    # the case of the letters A to Z in them. A name defined in the file gets
+    # the case it has most often, and a function that the file doesn't define
+    # gets lower case.
     #
     # function isLeap() {} ... ISLEAP()  ->  function isLeap() {} ... isLeap()
     # STRLEN($s)  ->  strlen($s)

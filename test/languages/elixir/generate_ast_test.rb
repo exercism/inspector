@@ -88,8 +88,8 @@ class ElixirGenerateASTTest < Minitest::Test
     refute_includes ast("_ = x"), "(variable _)"
   end
 
-  # Elixir's parser gives each of these pairs the same tree. No golden
-  # solution writes either spelling, so this stage keeps them apart.
+  # Elixir's parser gives each of these pairs the same tree. No golden solution
+  # uses either form, so this stage keeps them apart.
   def test_where_this_stage_differs_from_the_parser
     refute_same "x = 'ab'", "x = [97, 98]"
     refute_same "try(do: a, rescue: (e -> e))", "try do\n  a\nrescue\n  e -> e\nend"

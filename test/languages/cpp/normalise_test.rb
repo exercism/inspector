@@ -1,7 +1,7 @@
 require_relative "stage_helper"
 
-# Tests C++'s Normalise stage and the imports, which give one form to
-# spellings that C++ reads the same way.
+# Tests C++'s Normalise stage and the imports, which give one form to syntactic
+# sugar that C++ reads the same way.
 class CppNormaliseTest < Minitest::Test
   include CppStages
 

@@ -11,6 +11,6 @@
   "analysis": {
     "error": "parse_error",
     "message": "The code has a syntax error",
-    "version": 2
+    "version": 3
   }
 }

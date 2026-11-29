@@ -1,8 +1,8 @@
 require_relative "stage_helper"
 
 # Tests ARM64 assembly's GenerateAST stage, which gives one tree to code that
-# differs only in layout and the spellings that the assembler reads the same
-# way.
+# differs only in layout and the syntactic sugar that the assembler reads the
+# same way.
 class Arm64AssemblyGenerateASTTest < Minitest::Test
   include Arm64AssemblyStages
 

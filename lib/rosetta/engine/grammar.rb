@@ -56,8 +56,8 @@ module Rosetta::Engine
       build(tree.root_node, source, text_types, max_depth, gap_types)
     end
 
-    # The grammar's keywords: the anonymous tokens that are spelled like a
-    # name, such as `def` or `rescue`.
+    # The grammar's keywords: the anonymous tokens that are written like a name,
+    # such as `def` or `rescue`.
     def keywords
       @keywords ||= begin
         language = @parser.language

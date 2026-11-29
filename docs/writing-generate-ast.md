@@ -11,7 +11,7 @@ Later stages then see the same tree for the same meaning.
 
 The engine drops the comments declared in `common/spec.rb` before `GenerateAST` starts.
 The top of the class lists the steps that every language needs, as declarations: `strip_tokens`, `keep_tokens`, `unwrap` and `numbers_are` (see "GenerateAST's declarations" in [docs/common.md](./common.md#generateasts-declarations)).
-The engine writes the numbers before the language's own steps, and unwraps the brackets and strips the tokens after them.
+The engine writes the numbers before the language's own steps, and strips the tokens after them. The brackets declared with `unwrap` stay in the tree until the representation unwraps them after the common stages.
 
 The language's `call` method lists its own steps, starting from `tree.tap`:
 
@@ -25,7 +25,7 @@ end
 ```
 
 A step can still read the brackets and tokens that the declarations remove, as Ruby's hash keys read their `:`.
-If a step needs the brackets gone before it runs, unwrap them in a step of its own at that point, with the `unwrap` helper below, instead of declaring `unwrap`.
+If a step needs the brackets gone before it runs, unwrap them in a step of its own at that point, with the `unwrap` helper below, instead of declaring `unwrap`. The analysis then sees the tree without those brackets too.
 
 ## Tree helpers
 

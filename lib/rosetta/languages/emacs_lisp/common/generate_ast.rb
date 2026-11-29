@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the forms that the Emacs Lisp reader gives, and marks the names that each
-# form defines.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the forms that the Emacs Lisp reader gives, and marks the
+# names that each form defines.
 module Rosetta::Languages::EmacsLisp::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the brackets, because the node types already show them.
@@ -113,10 +113,10 @@ module Rosetta::Languages::EmacsLisp::Common
       build(:string, *parts)
     end
 
-    # Write each character as `?` and the character, because the reader
-    # reads every spelling of a character as the same number. A character
-    # with modifiers, such as `?\C-a`, or with an escape that isn't read
-    # here keeps its text.
+    # Write each character as `?` and the character, because the reader reads
+    # all the syntactic sugar for a character as the same number. A character
+    # with modifiers, such as `?\C-a`, or with an escape that isn't read here
+    # keeps its text.
     # ?\(  ->  ?(
     # ?\x41  ->  ?A
     # ? followed by a space  ->  ?\s

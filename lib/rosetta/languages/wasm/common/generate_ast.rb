@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# a simpler tree, which gives one form to the spellings that WebAssembly's
-# text format reads as the same module.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into a simpler tree, which gives one form to the syntactic
+# sugar that WebAssembly's text format reads as the same module.
 module Rosetta::Languages::Wasm::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the brackets, the keywords of `if` and the `offset` of a

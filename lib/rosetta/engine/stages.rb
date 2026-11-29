@@ -14,6 +14,11 @@ module Rosetta::Engine
     # The Spec of the language that holds the stage, such as
     # Ruby::Common::Spec for Ruby::Representation::Normalise.
     def self.language = Rosetta::Engine.language_module(self)::Common::Spec
+
+    # Whether the stage belongs to the representation, such as
+    # Ruby::Representation::Normalise. The representation's stages see the
+    # tree after UnwrapBrackets, so their code patterns are unwrapped too.
+    def self.representation? = name.split("::")[-2] == "Representation"
   end
 
   # A GenerateAST stage turns tree-sitter's tree into the tree given by
@@ -27,9 +32,10 @@ module Rosetta::Engine
   #   end
   #
   # The engine drops the comments declared in the Spec and writes the
-  # numbers before the language's own steps. The language's steps can
-  # still read the brackets and the tokens, so the engine unwraps the
-  # brackets and strips the tokens after them.
+  # numbers before the language's own steps, and strips the tokens after
+  # them, so those steps can still read the tokens. The brackets declared
+  # with unwrap stay in the tree, so the analysis can see them. The representation unwraps them after the common stages
+  # (see PrepareFile).
   class GenerateAST < Stage
     declarations_in :@stripped_tokens, :@stripped_tokens_in, :@kept_tokens_in, :@unwrapped_types, :@numbers,
                     :@list_types
@@ -50,7 +56,8 @@ module Rosetta::Engine
       end
 
       # Replaces each node of these types that holds one named child with
-      # that child, for brackets that only group (see UnwrapBrackets).
+      # that child, for brackets that only group (see UnwrapBrackets). Only
+      # the representation unwraps them (see PrepareFile).
       def unwrap(*types) = unwrapped_types.concat(types.map(&:to_s))
 
       # Gives the first item of each node of these types the field name
@@ -83,16 +90,15 @@ module Rosetta::Engine
         tree = WriteNumbersAsValues.(tree, **numbers)
         tree = super(tree)
         tree = LabelListHeads.(tree, list_types)
-        tree = UnwrapBrackets.(tree, unwrapped_types)
         StripTokens.(tree, stripped_tokens, only_in: stripped_tokens_in, kept_in: kept_tokens_in)
       end
     end
   end
 
-  # A Normalise stage turns spellings that Rosetta treats as the
-  # same into one, and removes code that makes no difference to a solution
-  # working. It lists its rules with the verbs below, and the rules take
-  # code patterns (see CodePattern):
+  # A Normalise stage writes syntactic sugar that Rosetta treats as the same in
+  # one form, and removes code that makes no difference to a solution working.
+  # It lists its rules with the verbs below, and the rules take code patterns
+  # (see CodePattern):
   #
   #   class Normalise < Rosetta::Engine::Normalise
   #     drop_calls_to :puts
@@ -171,7 +177,9 @@ module Rosetta::Engine
       end
     end
 
-    def code_pattern(code, inside) = CodePattern[self.class.language, code, inside:]
+    def code_pattern(code, inside)
+      CodePattern[self.class.language, code, inside:, unwrap: self.class.representation?]
+    end
 
     def add_braces(tree, code, inside, block)
       return AddBraces.(tree, code_pattern(code, inside), block:) if block

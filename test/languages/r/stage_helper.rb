@@ -6,8 +6,9 @@ module RStages
 
   def parse(source) = Rosetta::Engine::Grammar["r"].parse(Rosetta::Engine.clean(source), **R::Common::Spec.parse_options)
 
-  # GenerateAST's tree for the source.
-  def generate_ast(source) = R::Common::GenerateAST.(parse(source))
+  # GenerateAST's tree for the source, with the brackets that only group
+  # unwrapped, as the representation sees it (see Engine::PrepareFile).
+  def generate_ast(source) = R::Common::Spec.unwrap_brackets(R::Common::GenerateAST.(parse(source)))
 
   # The tree after GenerateAST and the engine's dropping of imports (see
   # Engine::PrepareFile).

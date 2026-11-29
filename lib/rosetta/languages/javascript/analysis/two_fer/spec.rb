@@ -13,7 +13,8 @@ module Rosetta::Languages::JavaScript::Analysis
     # export { twoFer }
     guard_avoids! "export { {{...}} }", comment: "javascript.two-fer.export_inline", type: :informative
 
-    # The comment for `name || "you"`. TypeScript spells its key differently.
+    # The comment for `name || "you"`. TypeScript's key has `explicitly` where
+    # this one has `explicity`.
     def self.explicit_default_comment = "javascript.two-fer.optimise_explicity_default_value"
 
     def call

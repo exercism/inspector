@@ -2,8 +2,8 @@
 # docs/writing-generate-ast.md defines the helpers.
 # Remember that all solutions pass the tests and we don't need to run the code,
 # so normalising only has to keep what a mentor would comment on. These rules
-# remove code that makes no difference to a passing solution, and give one
-# form to spellings that mean the same thing.
+# remove code that makes no difference to a passing solution, and give one form
+# to syntactic sugar that mean the same thing.
 module Rosetta::Languages::GDScript::Representation
   class Normalise < Rosetta::Engine::Normalise
     # Write the symbol operators as words, because GDScript reads both the same.

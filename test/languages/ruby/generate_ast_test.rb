@@ -164,12 +164,15 @@ class RubyGenerateASTTest < Minitest::Test
   def assert_same(first, second) = assert_equal(ast(first), ast(second))
   def refute_same(first, second) = refute_equal(ast(first), ast(second))
 
-  # The stage's tree, written out. With names: false, every name is
-  # written as its type and a number, in order of appearance.
+  # The stage's tree, written out, with the brackets that only group
+  # unwrapped, as the representation sees it (see Engine::PrepareFile).
+  # With names: false, every name is written as its type and a number, in
+  # order of appearance.
   def ast(source, names: true)
     # tree-sitter-ruby needs a line break after a heredoc's closing name.
     source = "#{source}\n"
     tree = GenerateAST.(Rosetta::Engine::Grammar["ruby"].parse(Rosetta::Engine.clean(source)))
+    tree = Rosetta::Languages::Ruby::Common::Spec.unwrap_brackets(tree)
     anonymise_names!(tree) unless names
     Rosetta::Engine::Serialize.(tree)
   end

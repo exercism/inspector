@@ -1,8 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# a simpler tree, which reads each spelling as Lean's parser does.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into a simpler tree, which reads all syntactic sugar as Lean's
+# parser does.
 module Rosetta::Languages::Lean::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the keywords that sit in a fixed place, because the node types
@@ -66,7 +67,7 @@ module Rosetta::Languages::Lean::Common
       '\"' => '"'
     }.freeze
 
-    # Lean reads each of these spellings of a token the same as the first.
+    # Lean reads the second token in each of these pairs the same as the first.
     SPELLINGS = {
       "<-" => "←",
       "->" => "→",
@@ -146,7 +147,7 @@ module Rosetta::Languages::Lean::Common
 
     ### Tokens ###
 
-    # Write each token that Lean reads in two spellings in one of them.
+    # Write each token that has two forms in Lean in one of them.
     # x <- f  ->  x ← f
     # forall n, p n  ->  ∀ n, p n
     def write_each_token_one_way!

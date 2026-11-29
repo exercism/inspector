@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that a COBOL compiler's parser gives, where names and
-# keywords ignore case and each keyword has one spelling.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that a COBOL compiler's parser gives,
+# where names and keywords ignore case and each keyword has one form.
 module Rosetta::Languages::Cobol::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the full stops and the brackets around arguments, because the
@@ -34,7 +34,7 @@ module Rosetta::Languages::Cobol::Common
       "picture_x", "picture_n", "picture_9", "picture_a", "picture_edit", "fragment", "keyword"
     ].freeze
 
-    # The grammar gives each of COBOL's spellings of these the same type.
+    # The grammar gives every form of each of these the same type.
     SPELLED_BY_TYPE = [
       "eq", "ne", "gt", "lt", "ge", "le", "HIGH_VALUE", "LOW_VALUE", "QUOTE", "SPACE", "TOK_NULL", "ZERO", "ZEROS"
     ].freeze
@@ -119,8 +119,8 @@ module Rosetta::Languages::Cobol::Common
       end
     end
 
-    # Write each keyword leaf as its type, because the grammar gives each of
-    # COBOL's spellings of a keyword the same type.
+    # Write each keyword leaf as its type, because the grammar gives every form
+    # of a COBOL keyword the same type.
     # IS NOT EQUAL TO  ->  ne
     # end-if  ->  END_IF
     # THROUGH  ->  THRU
@@ -153,9 +153,8 @@ module Rosetta::Languages::Cobol::Common
       end
     end
 
-    # Write each picture in lower case, with each run of a symbol as the
-    # symbol and its count, because COBOL reads the spellings as the same
-    # picture.
+    # Write each picture in lower case, with each run of a symbol as the symbol
+    # and its count, because COBOL reads all these forms as the same picture.
     # PIC 9999  ->  PIC 9(4)
     # PIC X(2)X  ->  PIC x(3)
     def write_pictures_the_same_way!
