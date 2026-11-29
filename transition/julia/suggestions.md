@@ -1,6 +1,6 @@
 # Suggestions for Julia
 
-[`transition/julia/representer.md`](../../../transition/julia/representer.md) says how Rosetta treats Julia differently from Basic, which the track used before.
+[`representer.md`](./representer.md) says how Rosetta treats Julia differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to Julia's own behaviour needs the maintainers to decide it.
 The counts come from the 392 golden solutions.
