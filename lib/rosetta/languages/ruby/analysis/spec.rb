@@ -4,6 +4,6 @@
 module Rosetta::Languages::Ruby::Analysis
   class Spec < Rosetta::Engine::Analysis
     # Bump the version whenever the comments on any solution could change.
-    version 2
+    version 3
   end
 end

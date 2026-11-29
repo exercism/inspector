@@ -56,33 +56,22 @@ The following comments now fire on more solutions:
 
 ### Changes
 
+- `ruby.high-scores.attr_reader` now fires on any solution with a hand-written `def scores; @scores; end`, whatever the rest of the class looks like. The original analyzer only commented on solutions that matched its five expected methods exactly. For example, a solution that writes `def latest = scores[-1]` and a hand-written `scores` reader used to get no comment, and now gets this one.
+- `ruby.general.incorrect_indentation` now checks every solution. The original analyzer only checked the two shapes it approved. For example, a solution indented with four spaces that uses `attr_accessor :scores` used to get no comment, and now gets this one.
 - `ruby.high-scores.attr_reader` now also appears after `ruby.general.incorrect_indentation`. The original analyzer stopped at the indentation comment.
 - `ruby.high-scores.attr_reader` and `ruby.general.incorrect_indentation` are now actionable.
-
-### Fixes
-
-`ruby.general.incorrect_indentation` now checks every solution with the five methods and one more member, such as `attr_reader :scores` or `attr_accessor :scores`. The original analyzer only checked the two shapes it approved. For example, a solution indented with four spaces that uses `attr_accessor :scores` used to get no comment, and now gets this one.
-
-### Regressions
-
-`ruby.high-scores.attr_reader` now fires on fewer solutions, because `initialize` must be exactly `@scores = scores`. The original analyzer only compared its first two lines, so a solution that also set `@count = scores.size` used to get the comment, and now doesn't. Rosetta only comments on the shape the original analyzer approved, and leaves the others to a mentor.
 
 ## Acronym
 
 ### Changes
 
-`ruby.acronym.block_syntax.shorthand` is informative, and it has no text yet (the original analyzer's comment had none either).
-
-### Regressions
-
-`ruby.acronym.block_syntax.shorthand` now fires on fewer solutions. It needs a method with one statement that calls `tr` on the method's own parameter, so this method used to get the comment, and now doesn't. Rosetta looks for one exact shape here, and leaves the others to a mentor:
-
-```ruby
-def self.abbreviate(phrase)
-  words = phrase
-  words.tr("-", " ").split.map { |word| word.chr }.join.upcase
-end
-```
+- `ruby.acronym.block_syntax.shorthand` now fires on any block that only calls `chr`, such as `.map { |w| w.chr }`, wherever it is. The original analyzer only commented on one exact chain of calls on the method's parameter. For example, this method used to get no comment, and now gets this one:
+  ```ruby
+  def self.abbreviate(phrase)
+    phrase.scan(/[A-Za-z']+/).map { |word| word.chr }.join.upcase
+  end
+  ```
+- `ruby.acronym.block_syntax.shorthand` is informative, and it has no text yet (the original analyzer's comment had none either).
 
 ## Lasagna
 
