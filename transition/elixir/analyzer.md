@@ -6,8 +6,8 @@ Rosetta analyses the 41 exercises that the original analyzer had rules for, with
 
 Students no longer get these comments:
 
-- `elixir.general.feedback_request` asked for feedback on the other comments. The original analyzer added it to every analysis with an essential or actionable comment. For example, a lasagna solution with `def remaining_minutes_in_oven(m), do: 40 - m` used to get `elixir.lasagna.function_reuse` and `elixir.general.feedback_request`, and now gets only `elixir.lasagna.function_reuse`.
-- `elixir.solution.compiler_warnings` passed on the compiler's warnings. Rosetta doesn't run the Elixir compiler. For example, a lasagna `alarm` that sets `x = 1` and never reads it used to get this comment, and now gets none.
+- `elixir.general.feedback_request` asked for feedback on the other comments. The original analyzer added it to every analysis with an essential or actionable comment. For example, a lasagna solution with `def remaining_minutes_in_oven(m), do: 40 - m` used to get `elixir.lasagna.function_reuse` and `elixir.general.feedback_request`, and now gets only `elixir.lasagna.function_reuse`. We'll use consistent rules in the website for nudges like this.
+- `elixir.solution.compiler_warnings` passed on the compiler's warnings. Rosetta doesn't run the Elixir compiler. For example, a lasagna `alarm` that sets `x = 1` and never reads it used to get this comment, and now gets none. We'll take these from the test-runner instead.
 - `elixir.solution.private_helper_functions` compared the solution's public functions with the exemplar's. For example, a lasagna solution with an extra `def helper, do: 1` used to get this comment, and now gets none.
 
 The following comments now fire on fewer solutions:
