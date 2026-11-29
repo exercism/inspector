@@ -6,11 +6,11 @@ Fortran had no representer of its own, so the track used Basic, which splits the
 These are the Fortran-specific changes from Basic:
 
 - **The case of keywords and library names no longer matters**, because Fortran ignores it. We write them all in lower case, and strings keep their case. For example, `MOD(year, 4) == 0 .AND. x` and `mod(year, 4) == 0 .and. x` used to get different representations, and now share one.
-- **Line breaks and `&` continuations no longer matter.** For example, `r = a .and. &` with `b` on the next line used to get a different representation from `r = a .and. b`, and now they share one.
-- **The name after `end`, and the kind of unit it ends, no longer matter.** For example, `end function is_leap_year`, `end function` and `end` used to give three representations, and now give one.
-- **`.eq.` and `==` are the same**, and so are `.ne.`, `.lt.`, `.le.`, `.gt.` and `.ge.` and their symbols. For example, `mod(year, 400) .EQ. 0` and `mod(year, 400) == 0` now share a representation.
-- **`(/ 1, 2 /)` and `[1, 2]` are the same array.** For example, `x = (/ 1, 2 /)` and `x = [1, 2]` now share a representation.
-- **A keyword with or without its space is the same.** For example, `else if (x < 0) then` and `elseif (x < 0) then` now share a representation.
+- **Line breaks and `&` continuations no longer matter.** For example, `r = a .and. &` with `b` on the next line used to get a different representation from `r = a .and. b`, and now they share one. Fortran's parser reads both as the same statement.
+- **The name after `end`, and the kind of unit it ends, no longer matter.** For example, `end function is_leap_year`, `end function` and `end` used to give three representations, and now give one. Fortran's parser reads all three as the same end of the unit.
+- **`.eq.` and `==` are the same**, and so are `.ne.`, `.lt.`, `.le.`, `.gt.` and `.ge.` and their symbols. For example, `mod(year, 400) .EQ. 0` and `mod(year, 400) == 0` now share a representation. Fortran defines each pair as the same operator.
+- **`(/ 1, 2 /)` and `[1, 2]` are the same array.** For example, `x = (/ 1, 2 /)` and `x = [1, 2]` now share a representation. Both are spellings of Fortran's array constructor.
+- **A keyword with or without its space is the same.** For example, `else if (x < 0) then` and `elseif (x < 0) then` now share a representation. Fortran treats the space in keywords such as `else if` and `end do` as optional.
 
 ## Global changes
 
