@@ -7,8 +7,8 @@ These are the OCaml-specific changes:
 - **`;;`, a `|` before the first case and a `;` after the last item make no difference.** For example, `let a = 1;;` and `let a = 1` used to get different representations, and now share one, and so do `match x with | 0 -> 1 | _ -> 2` and `match x with 0 -> 1 | _ -> 2`.
 - **`begin ... end` is the same as brackets.** For example, `let f x = begin x * 2 end` and `let f x = (x * 2)` now share a representation.
 - **A punned label or record field is the same as the one written out.** For example, `let f ~n = n` and `let f ~n:n = n` used to get different representations, and now share one, and so do `{ name }` and `{ name = name }`.
-- **A local open still counts, and `let open M in e` is the same as `M.(e)`.** The `open` lines at the top of a module make no difference, as before. For example, `let open List in map g xs` and `List.(map g xs)` now share a representation.
-- **We ignore `.mli` interface files.** Basic read them, so a solution with an extra `leap.mli` used to get a different representation from the same `leap.ml` on its own. Now they share one.
+- **A local open still counts, and `let open M in e` is the same as `M.(e)`.** The `open` lines at the top of a module make no difference, as before. For example, `let open List in map g xs` and `List.(map g xs)` now share a representation. OCaml's parser reads both as opening `List` for that one expression.
+- **We ignore `.mli` interface files.** Basic read them, so a solution with an extra `leap.mli` used to get a different representation from the same `leap.ml` on its own. Now they share one. An interface file only lists what the `.ml` file defines, so it says nothing about the approach.
 - **Every name the solution defines is renamed**, including operators, labels, types, constructors, exceptions, record fields, type variables, modules, module types, classes, methods and instance variables.
 
 ## Global changes

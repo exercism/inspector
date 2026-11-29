@@ -12,7 +12,7 @@ These are the ReasonML-specific changes from Basic:
 - **A local open stays, although we drop the `open` statements**, because it changes which names the code uses. For example, `List.(rev(xs))` and `rev(xs)` get different representations. Basic dropped the `open` statements too.
 - **A string is written as its value, apart from Unicode strings.** Its `\n`, `\t`, `\r`, `\b`, `\\`, `\"`, `\'` and `\ ` escapes are read, so `{|say "hi"|}` and `"say \"hi\""` now share a representation. Any other escape stays as it is written. A `{j|...|j}` or `{js|...|js}` string keeps its delimiter, because BuckleScript reads those as Unicode strings and reads the `$` in a `{j|...|j}` string as a variable. A character keeps its text, so `'a'` and `"a"` stay apart.
 - **A number is written as its value, apart from a number with a type suffix.** For example, `0x1F` and `31` now share a representation. An integer stays apart from a float, and a number with a type suffix such as `10L` keeps its text.
-- **Only `.re` files count.** We ignore any `.rei` interface file.
+- **Only `.re` files count.** We ignore any `.rei` interface file. An interface file only lists what the `.re` file defines, so it says nothing about the approach.
 
 ## Global changes
 

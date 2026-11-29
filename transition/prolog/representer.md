@@ -9,7 +9,7 @@ These are the Prolog-specific changes:
 - **Strings written in different ways are the same.** Rosetta reads the `\n`, `\t`, `\\`, `\"`, `\'` and `` \` `` escapes, and a quote written twice as one quote. Any other escape keeps its spelling. For example, `X = "say ""hi"""` and `X = "say \"hi\""` now share a representation.
 - **A list with a list as its tail is the same as the one list.** For example, `X = [a|[b, c]]` and `X = [a, b, c]` now share a representation, and so do `[a|[]]` and `[a]`.
 - **Numbers written in different ways are the same**, including character codes. For example, `X = 1_000` and `X = 1000` now share a representation, and so do `0x1F` and `31`, and `0'a` and `97`. `1` and `1.0` are still different, because Prolog reads `1.0` as a float.
-- **The module declaration now counts**, because it isn't an import. Basic dropped `:- module(...)`. For example, `:- module(leap, [leap/1]).` and `:- module(leap, [leap/1, other/0]).` above the same code used to share a representation, and now don't. `:- use_module(...)` and `:- ensure_loaded(...)` still make no difference.
+- **The module declaration now counts**, because it isn't an import. Basic dropped `:- module(...)`. For example, `:- module(leap, [leap/1]).` and `:- module(leap, [leap/1, other/0]).` above the same code used to share a representation, and now don't. The second one also makes `other/0` callable from outside the module, so the two modules do something different. `:- use_module(...)` and `:- ensure_loaded(...)` still make no difference.
 - **`-1` and `- 1` are now different**, because `-1` is a number and `- 1` is the term `-(1)`. Basic gave them one representation.
 
 ## Global changes

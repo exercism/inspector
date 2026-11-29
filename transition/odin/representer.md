@@ -4,8 +4,8 @@ Odin had no representer of its own, so the track used Basic. Rouge has no Odin l
 These are the Odin-specific changes:
 
 - **Comments and layout no longer matter.** Basic kept comments, line breaks, semicolons, trailing commas and the placing of braces. For example, `x :: 1` with a `// hi` comment above it used to get a different representation from `x :: 1` on its own, and now they share one. The same goes for a procedure with its body on one line and on three lines.
-- **A `do` is the same as braces.** For example, `if x > 1 do return 1` and `if x > 1 { return 1 }` used to get different representations, and now share one.
-- **The two ternaries are the same.** For example, `return 1 if b > 0 else 2` and `return b > 0 ? 1 : 2` now share a representation.
+- **A `do` is the same as braces.** For example, `if x > 1 do return 1` and `if x > 1 { return 1 }` used to get different representations, and now share one. Odin's parser reads both as the same block.
+- **The two ternaries are the same.** For example, `return 1 if b > 0 else 2` and `return b > 0 ? 1 : 2` now share a representation. Both pick the same value in the same way.
 - **A single result in brackets is the same as one without.** For example, `proc() -> (int)` and `proc() -> int` now share a representation. The brackets of a type assertion such as `v.(int)` still count.
 - **Raw strings and escapes are read as their text.** For example, `` x :: `a` `` and `x :: "\x61"` used to get different representations, and now share one. An escape for a byte above 127, such as `"\xff"`, keeps its spelling.
 - **Every name the solution defines is renamed**, including its package, procedures, structs, unions, enums and their values, constants, struct fields, labels, named results and polymorphic names such as `$T`. `_` keeps its name, and so does the alias of an import, such as `str` in `import str "core:strings"`.

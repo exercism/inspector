@@ -2,7 +2,7 @@
 
 These are the Perl-specific changes:
 
-- **The snippet leaves out every block of POD.** The original snippet extractor kept it. For example, the snippet for this file used to start at `=head1 NAME`, and now starts at `sub is_leap_year {`:
+- **The snippet leaves out every block of POD.** The original snippet extractor kept it. For example, the snippet for this file used to start at `=head1 NAME`, and now starts at `sub is_leap_year {`. POD is documentation, so the snippet treats it like a comment:
   ```perl
   package Leap;
 

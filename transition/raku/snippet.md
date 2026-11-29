@@ -2,7 +2,7 @@
 
 These are the Raku-specific changes:
 
-- **The snippet skips the `unit` declarations and `use` statements at the top of the file.** The original snippet extractor kept them. For example, the snippet for this file used to start at `unit module Leap;`, and now starts at `sub is-leap-year`:
+- **The snippet skips the `unit` declarations and `use` statements at the top of the file.** The original snippet extractor kept them. For example, the snippet for this file used to start at `unit module Leap;`, and now starts at `sub is-leap-year`. These lines only set up the file, so the snippet starts at the student's own code:
   ```raku
   unit module Leap;
   use v6;

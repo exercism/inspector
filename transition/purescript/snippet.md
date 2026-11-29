@@ -2,7 +2,7 @@
 
 This is the PureScript-specific change:
 
-- **The snippet skips the module header and the imports at the top of the file.** The original snippet extractor had no rules for PureScript, so it showed them. For example, the snippet for this file used to start at `module Leap`, and now starts at `isLeapYear :: Int -> Boolean`:
+- **The snippet skips the module header and the imports at the top of the file.** The original snippet extractor had no rules for PureScript, so it showed them. For example, the snippet for this file used to start at `module Leap`, and now starts at `isLeapYear :: Int -> Boolean`. These lines only set up the file, so the snippet starts at the student's own code:
   ```purescript
   module Leap
     ( isLeapYear
