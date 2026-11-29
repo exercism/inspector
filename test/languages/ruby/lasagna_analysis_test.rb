@@ -36,7 +36,8 @@ class RubyLasagnaAnalysisTest < Minitest::Test
     reuse = ["ruby.general.reuse_method", { method: "total_time_in_minutes", helper: "preparation_time_in_minutes" }]
     assert_equal [reuse],
       analyse("def preparation_time_in_minutes(layers)\n  layers * LAYER\nend\n\n" \
-              "def total_time_in_minutes(number_of_layers:, actual_minutes_in_oven:)\n  number_of_layers * LAYER + actual_minutes_in_oven\nend")
+              "def total_time_in_minutes(number_of_layers:, actual_minutes_in_oven:)\n" \
+              "  number_of_layers * LAYER + actual_minutes_in_oven\nend")
   end
 
   def test_the_layer_time_as_a_number
