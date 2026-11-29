@@ -1,6 +1,6 @@
 # Suggestions for V
 
-[`transition.md`](../../../lib/rosetta/languages/vlang/transition.md) says how Rosetta treats V differently from Basic, which V used before.
+[`transition/vlang/representer.md`](../../../transition/vlang/representer.md) says how Rosetta treats V differently from Basic, which V used before.
 These are changes that could improve it.
 None of them is made, because a change to V's own behaviour needs the maintainers to decide it.
 

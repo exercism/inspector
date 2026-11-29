@@ -1,6 +1,6 @@
 # Suggestions for Bash
 
-[`transition.md`](../../../lib/rosetta/languages/bash/transition.md) says how Rosetta treats Bash differently from Basic, which the track used before.
+[`transition/bash/representer.md`](../../../transition/bash/representer.md) says how Rosetta treats Bash differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is in Rosetta yet, because a change to Bash's own behaviour needs a human to decide it.
 The counts come from a text search of the 379 golden solutions, so they are approximate.

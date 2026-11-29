@@ -1,6 +1,6 @@
 # Suggestions for Vimscript
 
-[`transition.md`](../../../lib/rosetta/languages/vimscript/transition.md) says how Rosetta treats Vimscript differently from Basic, which Vimscript used before.
+[`transition/vimscript/representer.md`](../../../transition/vimscript/representer.md) says how Rosetta treats Vimscript differently from Basic, which Vimscript used before.
 These are changes that could improve it.
 None of them is made, because a change to Vimscript's own behaviour needs the maintainers to decide it.
 

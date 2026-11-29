@@ -1,6 +1,6 @@
 # Suggestions for Fortran
 
-[`transition.md`](../../../lib/rosetta/languages/fortran/transition.md) says how Rosetta treats Fortran differently from Basic, which the track used before.
+[`transition/fortran/representer.md`](../../../transition/fortran/representer.md) says how Rosetta treats Fortran differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to Fortran's own behaviour needs the maintainers to decide it.
 The counts come from the 130 golden solutions.

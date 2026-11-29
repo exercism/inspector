@@ -1,6 +1,6 @@
 # Suggestions for Go
 
-[`transition.md`](../../../lib/rosetta/languages/go/transition.md) says how Rosetta differs from the old Go representer.
+[`transition/go/representer.md`](../../../transition/go/representer.md) says how Rosetta differs from the old Go representer.
 These are changes that could improve it.
 None of them is made, because a change to Go's own behaviour needs the maintainers to decide it.
 

@@ -103,7 +103,7 @@ The engine makes the decisions that apply to every language, and each language d
 Each language has a folder in [`lib/rosetta/languages/`](./lib/rosetta/languages/), such as [`ruby/`](./lib/rosetta/languages/ruby/).
 Its `common/` folder holds what every output shares, such as the language's grammar and comments.
 Next to `common/`, the language's folder has one folder for each output: `representation/`, `analysis/` and `snippet/`.
-Its `transition.md` says how the language differs from the tools it replaces.
+Each language's folder in [`transition/`](./transition/) says how Rosetta differs from the tools it replaces for that language, and [`transition/README.md`](./transition/README.md) lists the differences that apply to every language.
 [docs/common.md](./docs/common.md) describes the folder and what every output shares, [docs/code-patterns.md](./docs/code-patterns.md) describes code patterns, and [CONTRIBUTING.md](./CONTRIBUTING.md) explains how to add a language.
 
 ## Set up

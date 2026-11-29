@@ -1,6 +1,6 @@
 # Suggestions for ABAP
 
-[`transition.md`](../../../lib/rosetta/languages/abap/transition.md) says how Rosetta treats ABAP differently from Basic, which the track used before.
+[`transition/abap/representer.md`](../../../transition/abap/representer.md) says how Rosetta treats ABAP differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is in Rosetta yet, because a change to ABAP's own behaviour needs a human to decide it.
 The counts come from a text search of the 400 golden solutions.

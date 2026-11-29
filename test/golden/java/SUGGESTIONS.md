@@ -1,6 +1,6 @@
 # Suggestions for Java
 
-[`transition.md`](../../../lib/rosetta/languages/java/transition.md) says how Rosetta differs from the old Java representer.
+[`transition/java/representer.md`](../../../transition/java/representer.md) says how Rosetta differs from the old Java representer.
 These are changes that could improve it.
 None of them is made, because a change to Java's own behaviour needs the maintainers to decide it.
 

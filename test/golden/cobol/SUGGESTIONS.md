@@ -1,6 +1,6 @@
 # Suggestions for COBOL
 
-[`transition.md`](../../../lib/rosetta/languages/cobol/transition.md) says how Rosetta treats COBOL differently from Basic, which the track used before.
+[`transition/cobol/representer.md`](../../../transition/cobol/representer.md) says how Rosetta treats COBOL differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is in Rosetta yet, because a change to COBOL's own behaviour needs a human to decide it.
 The counts come from a text search of the 193 golden solutions, so they are approximate.

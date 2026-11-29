@@ -1,6 +1,6 @@
 # Suggestions for Python
 
-[`transition.md`](../../../lib/rosetta/languages/python/transition.md) says how Rosetta differs from the old Python representer.
+[`transition/python/representer.md`](../../../transition/python/representer.md) says how Rosetta differs from the old Python representer.
 These are changes that could improve it.
 None of them is made, because a change to Python's own behaviour needs the maintainers to decide it.
 

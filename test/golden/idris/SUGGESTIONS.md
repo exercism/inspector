@@ -1,6 +1,6 @@
 # Suggestions for Idris
 
-[`transition.md`](../../../lib/rosetta/languages/idris/transition.md) says how Rosetta treats Idris differently from Basic, which the track used before.
+[`transition/idris/representer.md`](../../../transition/idris/representer.md) says how Rosetta treats Idris differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is in Rosetta yet, because a change to Idris's own behaviour needs a human to decide it.
 The counts come from the 132 golden solutions that parse.

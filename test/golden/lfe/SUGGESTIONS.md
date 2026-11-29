@@ -1,6 +1,6 @@
 # Suggestions for LFE
 
-[`transition.md`](../../../lib/rosetta/languages/lfe/transition.md) says how Rosetta treats LFE differently from Basic, which the track used before.
+[`transition/lfe/representer.md`](../../../transition/lfe/representer.md) says how Rosetta treats LFE differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is in Rosetta yet, because a change to LFE's own behaviour needs a human to decide it.
 The counts come from a text search of the 84 golden solutions, so they are approximate.

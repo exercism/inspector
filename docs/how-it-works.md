@@ -19,7 +19,7 @@ Each language has a folder in [`lib/rosetta/languages/`](../lib/rosetta/language
 In each folder, `common/spec.rb` says what the language is and how its files are read, including its comments and docstrings.
 `representation/spec.rb`, `analysis/spec.rb` and `snippet/spec.rb` declare the settings of each output, such as the representation's version, names and imports.
 The stages that describe steps 2 and 3 sit in `common/`, for the stages that every output needs, and `representation/`, for the stages that only the representation needs.
-`transition.md` says how the language differs from the tools it replaces.
+The language's folder in [`transition/`](../transition/) says how it differs from the tools it replaces.
 A comment above each declaration and method says what it does.
 [CONTRIBUTING.md](../CONTRIBUTING.md) explains the stages and how to add a language.
 

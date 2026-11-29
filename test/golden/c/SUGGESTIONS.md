@@ -1,6 +1,6 @@
 # Suggestions for C
 
-[`transition.md`](../../../lib/rosetta/languages/c/transition.md) says how Rosetta treats C differently from Basic, which C used before.
+[`transition/c/representer.md`](../../../transition/c/representer.md) says how Rosetta treats C differently from Basic, which C used before.
 These are changes that could improve it.
 None of them is made, because a change to C's own behaviour needs the maintainers to decide it.
 
