@@ -1,6 +1,6 @@
 # Suggestions for Racket
 
-[`transition/racket/representer.md`](../../../transition/racket/representer.md) says how Rosetta treats Racket differently from Basic, which Racket used before.
+[`transition/racket/representer.md`](./representer.md) says how Rosetta treats Racket differently from Basic, which Racket used before.
 These are changes that could improve it.
 None of them is made, because a change to Racket's own behaviour needs the maintainers to decide it.
 
