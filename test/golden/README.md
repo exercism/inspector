@@ -66,9 +66,9 @@ It stays `undecided` until iHiD decides whether the difference is right (`accept
 A decided difference also has a one-line `why`.
 A rejected difference stays listed until the fix lands, and the fix then removes it when the data is regenerated.
 
-A merge is accepted if its solutions differ only in names, whitespace, comments, imports, quote style, how a number is written, brackets that only group, or spellings that the language's own parser reads as the same program.
-Each language's `transition/<language>/representer.md` lists those spellings in its "Syntactic sugar that generates the same representation" section, such as [Ruby's](../../transition/ruby/representer.md#syntactic-sugar-that-generates-the-same-representation).
-Its `why` names the spelling, such as "Dart's parser reads a trailing comma after the last item as no comma."
+A merge is accepted if its solutions differ only in names, whitespace, comments, imports, quote style, how a number is written, brackets that only group, or syntactic sugar read by the language's own parser as the same program.
+Each language's `transition/<language>/representer.md` lists that syntactic sugar in its "Syntactic sugar that generates the same representation" section, such as [Ruby's](../../transition/ruby/representer.md#syntactic-sugar-that-generates-the-same-representation).
+Its `why` names the syntactic sugar, such as "Dart's parser reads a trailing comma after the last item as no comma."
 Any other merge stays `undecided` until iHiD decides.
 
 - A **split** is a production group whose solutions now get different representations.
@@ -91,7 +91,7 @@ The change makes it different code, so the variant must never get the same repre
 A one-off script made the variants, and the data stays fixed until someone makes them again.
 It tries these kinds of change in order, and uses the first kind the code has:
 
-1. **operator**: swap a binary operator for another of the same kind, such as `+` and `-`, `<` and `<=`, `==` and `!=`, or `&&` and `||`. Languages with their own spelling use it, such as Haskell's `/=`, Erlang's `=<` and Lua's `~=`. In WebAssembly, the operators are instructions such as `i32.add` and `i32.sub`.
+1. **operator**: swap a binary operator for another of the same kind, such as `+` and `-`, `<` and `<=`, `==` and `!=`, or `&&` and `||`. Languages with their own symbol for an operator use it, such as Haskell's `/=`, Erlang's `=<` and Lua's `~=`. In WebAssembly, the operators are instructions such as `i32.add` and `i32.sub`.
 2. **number**: add 1 to a number.
 3. **string**: change one letter in a string.
 4. **boolean**: swap `true` and `false`.
@@ -142,7 +142,7 @@ The main causes of splits are:
 - **Real differences (21 splits, accepted).** The solutions are different programs that the production data grouped together, such as PHP's `!==` and `!=`, JavaScript's `toUpperCase` and `toLocaleUpperCase`, or a solution with an extra file.
 - The rest are one-off cases, such as Elm's `100` and `100.0` (an Int and a Float) or Elixir code that uses a function from an `import` without its module's name.
 
-All but one of the merges are accepted. They are solutions with the same code, or code that differs only in comments, whitespace, imports, names, quote style, how a number is written, brackets that only group, or spellings listed in the language's `transition/<language>/representer.md`.
+All but one of the merges are accepted. They are solutions with the same code, or code that differs only in comments, whitespace, imports, names, quote style, how a number is written, brackets that only group, or syntactic sugar listed in the language's `transition/<language>/representer.md`.
 The one still `undecided` is in ReScript, where one solution also holds a `.resi` interface file, which Rosetta ignores.
 
 If the pinned grammar rejects a solution's code, the solution gets Basic's representation, so no solution in these tracks is unrepresentable.
