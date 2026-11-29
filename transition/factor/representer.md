@@ -5,7 +5,7 @@ Factor had no representer of its own, so the track used Basic, which splits the 
 
 These are the Factor-specific changes from Basic:
 
-- **A library word with the same name as a stack-effect name is renamed too.** We rename the names in stack effects wherever they appear, so `?` in `( year -- ? )` also renames the word `?` in the body. Basic gave these two different representations too, because it renamed nothing. For example, these two definitions differ only in the name of their output, and get different representations, because the `?` in the first one's `400 4 ?` becomes a placeholder:
+- **A library word with the same name as a stack-effect name is renamed too.** We rename the names in stack effects wherever they appear, so `?` in `( year -- ? )` also renames the word `?` in the body. Basic also gave such definitions different representations, because it renamed nothing. For example, these two definitions differ only in the name of their output, and get different representations, because the `?` in the first one's `400 4 ?` becomes a placeholder:
   ```factor
   : leap-year? ( year -- ? ) dup 100 divisor? 400 4 ? divisor? ;
   : leap-year? ( year -- leap? ) dup 100 divisor? 400 4 ? divisor? ;
