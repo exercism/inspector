@@ -25,7 +25,7 @@ One of the README's global changes doesn't apply to C++:
 
 - **Brackets that only group still make a difference**, as they did before. For example, `return (a * b) + 1;` and `return a * b + 1;` get different representations.
 
-## Spellings that share a representation
+## Syntactic sugar that generates the same representation
 
 The C++ compiler reads each of these pairs as the same program, so Rosetta gives them one representation.
 

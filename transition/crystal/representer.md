@@ -16,7 +16,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - The names and order of files don't matter.
 - A solution that doesn't parse gets a representation from Basic.
 
-## Spellings that share a representation
+## Syntactic sugar that generates the same representation
 
 Crystal's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 The old representer did the same, apart from brackets that only group, the empty brackets of a call, an accessor's name written as a symbol, and decimals such as `1.50` and `1e3`.

@@ -67,7 +67,7 @@ A decided difference also has a one-line `why`.
 A rejected difference stays listed until the fix lands, and the fix then removes it when the data is regenerated.
 
 A merge is accepted if its solutions differ only in names, whitespace, comments, imports, quote style, how a number is written, brackets that only group, or spellings that the language's own parser reads as the same program.
-Each language's `transition/<language>/representer.md` lists those spellings in its "Spellings that share a representation" section, such as [Ruby's](../../transition/ruby/representer.md#spellings-that-share-a-representation).
+Each language's `transition/<language>/representer.md` lists those spellings in its "Syntactic sugar that generates the same representation" section, such as [Ruby's](../../transition/ruby/representer.md#syntactic-sugar-that-generates-the-same-representation).
 Its `why` names the spelling, such as "Dart's parser reads a trailing comma after the last item as no comma."
 Any other merge stays `undecided` until iHiD decides.
 

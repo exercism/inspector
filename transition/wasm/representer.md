@@ -24,7 +24,7 @@ One of the README's global changes doesn't apply to WebAssembly:
 
 - **WebAssembly's `import` fields stay**, because they say what the module needs from its host. For example, `(module (import "env" "m" (memory 1)) (func $f))` and `(module (func $f))` get different representations.
 
-## Spellings that share a representation
+## Syntactic sugar that generates the same representation
 
 WebAssembly's text format reads each of these pairs as the same module, so Rosetta gives them one representation.
 

@@ -21,7 +21,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - The names and order of files don't matter.
 - A solution that doesn't parse gets a representation from Basic.
 
-## Spellings that share a representation
+## Syntactic sugar that generates the same representation
 
 ABAP's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 A text literal such as `'abc'` and a string literal such as `` `abc` `` stay apart, because ABAP gives them different types, and a text literal keeps its trailing spaces.

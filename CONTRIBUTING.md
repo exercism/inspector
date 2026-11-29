@@ -20,7 +20,7 @@ So Rosetta can throw away any code that makes no difference to the solution work
 Two solutions that differ only in such code would pass the same tests in the same way, and a mentor would give them the same feedback.
 
 The same goes for two spellings that the language's own parser reads as the same program, such as an optional trailing comma or `;`, braces around a single statement, or keyword case in a case-insensitive language.
-Each language's `transition/<language>/representer.md` lists the spellings that its representation treats as the same, in a section called "Spellings that share a representation" (see [Ruby's](./transition/ruby/representer.md#spellings-that-share-a-representation), for example).
+Each language's `transition/<language>/representer.md` lists the spellings that its representation treats as the same, in a section called "Syntactic sugar that generates the same representation" (see [Ruby's](./transition/ruby/representer.md#syntactic-sugar-that-generates-the-same-representation), for example).
 If you make the representation treat another pair of spellings as the same, add it to that list.
 
 A merge is accepted in `differences.yml` if the solutions differ only in names, whitespace, comments, imports, quote style, how a number is written, brackets that only group, or spellings listed in the language's `transition/<language>/representer.md`.
@@ -488,6 +488,7 @@ These rules apply to every comment and doc in this repo:
 - Don't use em dashes, "not X but Y" framing, "The X is the Y" equations or shouted capitals.
 - Don't use object relative clauses. Write "the names used in the tests", and don't write "the names that the tests use".
 - Describe how things are now. Decision history lives outside the repo.
+- Call the different ways of writing the same code "syntactic sugar", not "spellings". Say that two solutions "generate the same representation", not that they "share" one.
 
 [parsers]: https://github.com/tree-sitter/tree-sitter/wiki/List-of-parsers
 [queries]: https://tree-sitter.github.io/tree-sitter/using-parsers/queries/index.html

@@ -24,7 +24,7 @@ One of the README's global changes doesn't apply to COBOL:
 
 - **Brackets in arithmetic and conditions still make a difference.** The grammar reads `AND` and `OR` with the same precedence, so the brackets are the only way to tell `(A OR B) AND C` from `A OR B AND C`. For example, `COMPUTE WS-A = (WS-A * 2) + 1.` and `COMPUTE WS-A = WS-A * 2 + 1.` get different representations, as they did before.
 
-## Spellings that share a representation
+## Syntactic sugar that generates the same representation
 
 COBOL's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 

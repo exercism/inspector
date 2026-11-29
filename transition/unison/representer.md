@@ -23,7 +23,7 @@ One of the README's global changes only partly applies to Unison:
 
 - **Brackets that only group inside an expression still make a difference**, as described above. For example, `(a + b) * c` and `a + b * c` get different representations.
 
-## Spellings that share a representation
+## Syntactic sugar that generates the same representation
 
 Unison's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 

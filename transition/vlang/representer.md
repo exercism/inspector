@@ -18,7 +18,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - The names and order of files don't matter.
 - A solution that doesn't parse gets a representation from Basic.
 
-## Spellings that share a representation
+## Syntactic sugar that generates the same representation
 
 V's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 

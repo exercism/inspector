@@ -20,7 +20,7 @@ Additionally, there are several global changes that apply (see the [transition R
 - The names and order of files don't matter.
 - A solution that doesn't parse gets a representation from Basic.
 
-## Spellings that share a representation
+## Syntactic sugar that generates the same representation
 
 Nim's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 The original representer did the same, apart from hexadecimal, octal and binary numbers (`0x1F` and `31` used to be different), an operator and a call to it, parameters that share a type, name spellings, and brackets inside the statements it copied as written.

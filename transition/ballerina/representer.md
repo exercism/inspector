@@ -23,7 +23,7 @@ Three of the README's global changes don't apply to Ballerina. Ballerina's gramm
 - **An escape in a string still makes a difference.** For example, `"a\tb"` and the same string with a real tab still get different representations.
 - **The spelling of an integer still makes a difference.** For example, `return 0x1F;` and `return 31;` still get different representations.
 
-## Spellings that share a representation
+## Syntactic sugar that generates the same representation
 
 Ballerina's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 
