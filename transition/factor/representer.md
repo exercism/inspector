@@ -18,7 +18,7 @@ These are the Factor-specific changes from Basic:
 Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
 - We strip comments and imports.
-- We normalise names, quote style, number spelling and grouping brackets.
+- We normalise names, quote style, number syntax and grouping brackets.
 - The names and order of files don't matter.
 - A solution that doesn't parse gets a representation from Basic.
 
@@ -27,4 +27,4 @@ Additionally, there are several global changes that apply (see the [transition R
 Factor's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
 Basic kept each of them as written.
 
-- Number spelling: `1,000` → `1000`, `1_000` → `1000`, `0x1F` → `31`, `1.50` → `1.5` and `1e3` → `1000.0`.
+- Number syntax: `1,000` → `1000`, `1_000` → `1000`, `0x1F` → `31`, `1.50` → `1.5` and `1e3` → `1000.0`.

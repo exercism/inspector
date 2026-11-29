@@ -18,7 +18,7 @@ Each language's files list only that language's own differences.
 
 ### Summary
 
-- **Representer:** We strip comments and imports, normalise names, quote style, number spelling and grouping brackets.
+- **Representer:** We strip comments and imports, normalise names, quote style, number syntax and grouping brackets.
 - **Analyzer:** We've removed comments on failing solutions (never shown to students) and exemplar-matching celebratory comments (we'll do this globally at the website level instead).
 - **Analyzer:** a solution can get a single essential comment or several other comments (analyzers were split on this, but this was the desired original behaviour).
 - **Analyzer:** only the solution's main file is analysed.
@@ -28,13 +28,13 @@ Each language's files list only that language's own differences.
 
 As a reminder, the purpose of representations is to group solutions that are materially the same in approach and technique. These can then have comments written and applied to anyone that submits something in this pattern, and the comments should be about the approach/techniques. Representations are **not** intended to suggest that two solutions are **identical**. There might be valid feedback a mentor would give to one but not the other (e.g. we might normalise `x == false`, which could be better written as `!x` in a language), but we do not care about that from the perspective of representations - we care about the bigger picture of a solution. Because all solutions that reach this point pass the tests, we know that the student's code is functional, even if not fully optimal.
 
-#### Solutions that now share a representation
+#### Solutions that now generate the same representation
 
 - **Comments and blank lines.** We strip them, so `x = 1 # the answer` and `x = 1` are the same.
 - **Imports.** We strip these too. A solution that passes its tests has already loaded what it needs, so its imports don't tell us anything about its approach. In Ruby, `require "set"` followed by `x = Set.new` is the same as `x = Set.new` on its own.
 - **Names.** We replace every name the student defines with a placeholder, so `def f(a) = a` and `def g(b) = b` are the same. Names that come from the language or a library keep their names, so `xs.size` stays `xs.size`.
 - **Quote style.** If a language has several ways to quote a string, we treat them all the same. In Ruby, `'you'` and `"you"` are the same, and so are `"a\sb"` and `"a b"`.
-- **Number spelling.** If a language has several ways to write a number, we treat them the same, as long as the language reads them as the same value of the same type. In Ruby, `1_000`, `1000` and `0x3E8` are the same, but `1000` and `1000.0` are not (one is an integer and the other a float).
+- **Number syntax.** If a language has several ways to write a number, we treat them the same, as long as the language reads them as the same value of the same type. In Ruby, `1_000`, `1000` and `0x3E8` are the same, but `1000` and `1000.0` are not (one is an integer and the other a float).
 - **Grouping brackets.** Brackets that only group make no difference, so in Ruby `x = (a * b) + c` and `x = a * b + c` are the same.
 - **File names and order.** We read every source file the student submits (apart from tests and config), and join them in an order based on their code. So the same code split into `leap.rb` and `helper.rb`, or into `leap.rb` and `utils.rb`, is the same.
 - **Line endings.** Windows (`\r\n`) and Unix (`\n`) line endings are the same.
