@@ -1,8 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for Elixir.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Elixir
 
-- The snippet leaves out every `@moduledoc`, `@doc` and `@typedoc`, however it is written, including `@doc false`, `@moduledoc false` and `@doc("...")`. Snippet-extractor only left out a docstring written in one of the quote styles listed in its rules.
-  For this file, the snippet kept `@moduledoc false`, `@doc false` and `@doc("Paren")`. Now it leaves them out:
+These are the Elixir-specific changes:
+
+- **The snippet leaves out every `@moduledoc`, `@doc` and `@typedoc`, however it is written**, including `@doc false`, `@moduledoc false` and `@doc("...")`. The original snippet extractor only left out a docstring written in one of the quote styles listed in its rules. For example, the snippet for this file used to keep `@moduledoc false`, `@doc false` and `@doc("Paren")`, and now leaves them out:
   ```elixir
   defmodule Leap do
     @moduledoc false
@@ -18,3 +18,10 @@ Rosetta replaces `exercism/snippet-extractor` for Elixir.
     def x, do: 1
   end
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.
