@@ -12,7 +12,7 @@ These are the Racket-specific changes:
   (define (leap-year? year)
     (zero? (modulo year 4)))
   ```
-- **The snippet keeps a `provide` or `require` further down the file.** The original snippet extractor left out every line that started with `(provide` or `(require`, wherever it was. For example, a `(require racket/string)` between two functions used to be left out, and now shows.
+- **The snippet keeps a `provide` or `require` further down the file.** The original snippet extractor left out every line that started with `(provide` or `(require`, wherever it was. For example, a `(require racket/string)` between two functions used to be left out, and now shows. A line further down is part of the solution's code, so the snippet shows it.
 - **The snippet removes the whole of a form commented out with `#;`.** The original snippet extractor didn't know this kind of comment, and left a `#` in its place. For example, a line holding only `#;(old code)` used to show as `#`, and is now left out.
 
 ## Global changes
