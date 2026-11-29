@@ -31,7 +31,7 @@ For every language, it does these things in order:
 1. It ignores files without one of the language's extensions, and test and config files.
 2. It turns Windows line endings into plain line breaks, then parses each file with the language's grammar. If a file doesn't parse, the solution gets Basic's representation instead (see "Basic" below).
 3. It drops the comments declared in `common/spec.rb`, and runs the language's common stages (`GenerateAST`, then `Normalise`) on each file.
-4. It drops the representation's imports from each file.
+4. It unwraps the brackets that only group (see `unwrap` in [common.md](./common.md#unwrap)), and drops the representation's imports from each file. The analysis keeps the brackets, so a rule can comment on them.
 5. It runs the representation's `Normalise` stage on each file.
 6. It renames every name defined by the solution, wherever the name appears: in its definition, and in every use, call and symbol. A name that the solution doesn't define keeps its name, such as a call to a library method. The engine never reads the exercise's tests or stub for names.
 7. It joins the files into one tree, in an order set by their code, and leaves out the file names.

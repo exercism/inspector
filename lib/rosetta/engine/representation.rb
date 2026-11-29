@@ -74,7 +74,7 @@ module Rosetta::Engine
       # docs/representation.md). With no arguments, it returns the compiled
       # patterns.
       def imports(*codes)
-        return @import_patterns ||= (@imports || []).map { |code| CodePattern[language, code] } if codes.empty?
+        return @import_patterns ||= (@imports || []).map { |code| CodePattern[language, code, unwrap: true] } if codes.empty?
 
         (@imports ||= []).concat(codes)
       end

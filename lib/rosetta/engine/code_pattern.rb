@@ -45,7 +45,9 @@ module Rosetta::Engine
   # The engine parses the code with the language's grammar and runs the
   # language's GenerateAST stage on it, so the pattern has the same shape
   # as a solution's tree. A raw pattern skips GenerateAST, for the
-  # snippet, which works on the grammar's own tree.
+  # snippet, which works on the grammar's own tree. An unwrapped pattern
+  # also unwraps the brackets that only group, for the representation's
+  # own stages, which see the tree after UnwrapBrackets.
   #
   # Some code doesn't parse on its own, such as Ruby's `{ |{{x}}| }`, or
   # `def {{method}}({{x}})` without its `end`. The engine then tries the
@@ -109,16 +111,17 @@ module Rosetta::Engine
     end
 
     # Compiling a pattern parses code, so this returns a cached pattern.
-    def self.[](language, code, inside: nil, raw: false)
-      (@cache ||= {})[[language, code, inside, raw]] ||= new(language, code, inside:, raw:)
+    def self.[](language, code, inside: nil, raw: false, unwrap: false)
+      (@cache ||= {})[[language, code, inside, raw, unwrap]] ||= new(language, code, inside:, raw:, unwrap:)
     end
 
     attr_reader :code
 
-    def initialize(language, code, inside: nil, raw: false)
+    def initialize(language, code, inside: nil, raw: false, unwrap: false)
       @language = language
       @code = code
       @raw = raw
+      @unwrap = unwrap
       @words = {}
       @anonymous = Set.new
       @lists = Set.new
@@ -222,6 +225,7 @@ module Rosetta::Engine
 
       root = tree
       tree = @language.run_stage(:GenerateAST, tree)
+      tree = @language.unwrap_brackets(tree) if @unwrap
       return run_or_node(tree, from, to) if node.equal?(root) && tree.equal?(root)
 
       contains?(tree, node) ? node : node_after_generate_ast(tree, from, to)
