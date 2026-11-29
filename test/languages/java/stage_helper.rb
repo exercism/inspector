@@ -15,3 +15,14 @@ module JavaStages
 
   def write(tree) = Rosetta::Engine::Serialize.(tree)
 end
+
+# Runs Java's analysis for an exercise, for the tests of its checks.
+module JavaAnalysis
+  # Each comment as its key, with its params if it has any.
+  def comments(slug, source)
+    analysis = Rosetta::Generate.("java", { "Solution.java" => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]
+    raise analysis.inspect unless analysis[:comments]
+
+    analysis.fetch(:comments).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+  end
+end

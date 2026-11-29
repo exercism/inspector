@@ -34,7 +34,10 @@ module Rosetta::Languages::Java::Representation
     # imported everything it needs.
     imports "import {{...}};" # «import java.util.List;»
 
-    # Read a code pattern that doesn't parse on its own as a statement in a method.
-    pattern_contexts "class A { void f() { {{pattern}} } }" # «if (a) b();»
+    # Read a code pattern that doesn't parse on its own as a statement in a
+    # method, an expression or a member of a class.
+    pattern_contexts "class A { void f() { {{pattern}} } }", # «if (a) b();»
+                     "class A { Object x = {{pattern}}; }",  # «a == true»
+                     "class A { {{pattern}} }"               # «void f() { }»
   end
 end

@@ -26,7 +26,19 @@ Java's parser reads each of these pairs as the same program, so Rosetta gives th
 
 ## Analysis
 
-This service doesn't make Java analyses yet, so there is nothing to compare with the old analyzer (`exercism/java-analyzer`).
+The analysis replaces the old Java analyzer (`exercism/java-analyzer`), for annalyns-infiltration, hamming, lasagna, leap, log-levels, need-for-speed, salary-calculator, secrets, tim-from-marketing, two-fer, wizards-and-warriors and wizards-and-warriors-2.
+It gives the same comment keys, params and types, apart from these differences.
+
+- The analysis checks for a `main` method and for printing in these twelve exercises. The old analyzer checked for them in every exercise.
+- The analysis gives no `exemplar` comment, because the website will celebrate exemplar solutions itself. It gives no `feedback_request` comment either.
+- An essential comment ends the analysis, so it is the last comment. The old analyzer carried on and gave every comment.
+- Hamming's `must_use_string_char_at_or_code_point_at` and `calculate_distance_in_constructor`, and log-levels' `use_substring_method_v2`, are left out. Each one asked for one design and flagged other correct solutions. Hamming's `constructor_too_long` and `method_too_long` are left out too, because the analysis's tree has no line numbers.
+- Log-levels gives no `avoid_hard_coded_test_cases`. The old check flagged any method with two of "error", "warning" and "info" in its strings, which includes correct solutions that look for `"[ERROR]"`.
+- Annalyns-infiltration's `some_parentheses_are_redundant` is left out, because the analysis's tree drops brackets that only group.
+- Annalyns-infiltration's `avoid_comparison_with_literal` also covers `!=`, and leap's `no_built_in_methods` also covers a fully qualified name such as `java.time.Year`, without an import.
+- Wizards-and-warriors-2 asks each `describe` with two or three parameters to call another `describe`. The old analyzer asked for an exact number of calls, and read the parameters' types from their names.
+- `prefer_string_concatenation` looks for `String.format` and `formatted`. The old analyzer looked for any method with "format" in its name.
+- `reuse_code` looks for a call to the method by its name. The old analyzer accepted any call with the method's name inside its own.
 
 ## Snippet
 
