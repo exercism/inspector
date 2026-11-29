@@ -2,7 +2,7 @@
 
 These are the Pyret-specific changes:
 
-- **The snippet skips the `use context` line at the top of the file.** The original snippet extractor kept it. For example, the snippet for this file used to start at `use context essentials2020`, and now starts at `fun leap(year):`:
+- **The snippet skips the `use context` line at the top of the file.** The original snippet extractor kept it. For example, the snippet for this file used to start at `use context essentials2020`, and now starts at `fun leap(year):`. The `use context` line only picks the libraries, so the snippet starts at the student's own code:
   ```pyret
   use context essentials2020
   provide: leap end
