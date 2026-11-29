@@ -2,7 +2,7 @@
 
 These are the CFML-specific changes:
 
-- **The snippet skips the `import` statements at the top of the file.** The original snippet extractor kept them.
+- **The snippet skips the `import` statements at the top of the file.** The original snippet extractor kept them. They only load components, so the snippet now starts at the solution's own code.
 - **The snippet keeps a `//` inside a string.** The original snippet extractor cut the line at the `//`. For example, `return "http://example.com";` used to show as `return "http:`, and now shows in full.
 
 ## Global changes
