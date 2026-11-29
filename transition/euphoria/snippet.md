@@ -2,7 +2,7 @@
 
 These are the Euphoria-specific changes:
 
-- **The snippet keeps the `include` lines after the first other statement.** The original snippet extractor left out every `include` line, wherever it was. For example, the snippet for this file used to have no `include std/io.e` line, and now shows it above `constant X = 1`:
+- **The snippet keeps the `include` lines after the first other statement.** The original snippet extractor left out every `include` line, wherever it was. The snippet skips only the boilerplate at the top of the file, and shows the rest of the code as the student wrote it. For example, the snippet for this file used to have no `include std/io.e` line, and now shows it above `constant X = 1`:
   ```euphoria
   include std/math.e
 
