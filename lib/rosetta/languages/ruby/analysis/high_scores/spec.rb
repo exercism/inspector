@@ -2,40 +2,9 @@
 # The tests create a HighScores with a list of scores, and call its methods.
 module Rosetta::Languages::Ruby::Analysis
   class HighScores < Common
-    METHODS = ["def initialize(scores); @scores = scores; end",
-               "def personal_best; scores.max; end",
-               "def latest; scores.last; end",
-               "def personal_top_three; scores.max(3); end",
-               "def latest_is_personal_best?; latest == personal_best; end"].freeze
-
-    def call
-      check_structure!
-      check_indentation!
-      check_reader!
-    end
-
-    private
-    ### Checks ###
-
-    # Leave anything but the five methods and a reader for the scores to a
-    # mentor.
-    def check_structure!
-      stop! unless target_class && defines_the_methods?
-    end
+    guard_indentation!
 
     # Suggest `attr_reader` in place of a method that returns the scores.
-    def check_reader!
-      actionable!("ruby.high-scores.attr_reader") if writes_the_reader_by_hand?
-    end
-
-    ### Questions ###
-
-    # The class has six members, which are the methods in any order, and
-    # a reader for the scores.
-    memoize
-    def target_class = find(tree, "class HighScores; {{_}}; {{_}}; {{_}}; {{_}}; {{_}}; {{_}}; end")
-
-    def defines_the_methods? = METHODS.all? { |method| contains?(target_class, method) }
-    def writes_the_reader_by_hand? = contains?(target_class, "def scores; @scores; end")
+    guard_avoids! "def scores; @scores; end", comment: "ruby.high-scores.attr_reader"
   end
 end

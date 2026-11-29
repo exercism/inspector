@@ -24,7 +24,7 @@ module Rosetta::Engine
     private
     def tree
       language = analysis.language
-      tree = Grammar[language.grammar].parse(source, **language.parse_options)
+      tree = Grammar[language.grammar].parse(source, spans: true, **language.parse_options)
       tree = language.run_stage(:GenerateAST, tree)
       tree = language.run_stage(:Normalise, tree)
       analysis.run_stage(:Normalise, tree)

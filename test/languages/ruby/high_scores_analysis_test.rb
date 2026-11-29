@@ -37,8 +37,8 @@ class RubyHighScoresAnalysisTest < Minitest::Test
     assert_equal ["ruby.general.incorrect_indentation"], analyse("attr_reader :scores\n\n#{METHODS}", indent: "   ")
   end
 
-  def test_another_member_leaves_the_class_to_a_mentor
-    assert_empty analyse("#{METHODS}\ndef scores\n  @scores\nend\n\ndef extra = 1")
+  def test_a_hand_written_reader_in_any_shape_of_class
+    assert_equal ["ruby.high-scores.attr_reader"], analyse("def scores\n  @scores\nend\n\ndef latest = scores[-1]")
   end
 
   private

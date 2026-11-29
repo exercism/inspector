@@ -180,6 +180,16 @@ module Rosetta::Engine
       found.count { |match| found.none? { |other| !other.equal?(match) && inside?(match, other) } }
     end
 
+    # The code of the node as the student wrote it, for a comment that
+    # quotes it, such as "1e12" where the tree holds the number's value. A
+    # node that a stage built has no place in the source, so it gives the
+    # tree's own text.
+    def source_of(node) = node.span ? source.byteslice(node.span.begin...node.span.end) : text_of(node)
+
+    # How many lines of the source the node covers, such as a method's
+    # length, or nil for a node that a stage built.
+    def line_count(node) = node.span && (source.byteslice(node.span.begin...node.span.end).count("\n") + 1)
+
     # The text of each comment in the main file, which the tree no longer
     # holds (see ExtractComments), such as "# TODO: tidy up".
     def code_comments = tree.comments.to_a
