@@ -1,31 +1,25 @@
-Rosetta replaces Basic for Lua, because Lua had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the Basic representation for Lua
 
-- Line breaks make no difference.
-- `function M.f(x)` and `M.f = function(x)` share a representation, and so do `function M:f(x)` and `M.f = function(self, x)`.
-- `f "x"` and `f("x")` share a representation.
-- `,` and `;` between table fields share a representation.
-- `require` calls, and the `local` that holds one, make no difference.
+Lua had no representer of its own, so the track used Basic, which splits the code into tokens line by line and renames nothing.
+These are the Lua-specific changes:
 
-## Solutions that now share a representation
+- **Line breaks no longer matter.** Basic kept each line. For example, `local x = 1` and `local y = 2` on two lines used to get a different representation from the same code on one line, and now they share one.
+- **A function declaration is the same as assigning a function.** For example, `function M.f(x) return x end` and `M.f = function(x) return x end` used to get different representations, and now share one. `function M:f(x)` and `M.f = function(self, x)` now share one too.
+- **A call with one string or table argument is the same with or without brackets.** For example, `print "x"` and `print("x")` used to get different representations, and now share one.
+- **`,` and `;` between table fields are the same.** For example, `{1, 2; 3}` and `{1, 2, 3}` now share a representation.
+- **`require` makes no difference, and nor does the `local` that holds it**, as with other imports. For example, `local s = require("strings")` followed by `local x = 1` now shares a representation with `local x = 1` on its own.
+- **Functions and fields set on a table get placeholders.** If the solution defines the table, names such as `M.two_fer` and `self.count` get placeholders, and so do the names of fields in a table constructor. A name defined elsewhere, such as `string.format`, keeps its name.
+- **`local function f` and `local f = function` stay different**, because only the first can call itself.
+- **Brackets around a call or `...` still count**, because they keep only its first value. For example, `local x = f()` and `local x = (f())` get different representations.
 
-- Line breaks make no difference. Basic kept each line.
-  `local x = 1` and `local y = 2` on two lines, and the same code on one line, were two representations. Now they're one.
-- A function declaration shares a representation with the assignment of a function.
-  `function M.f(x) return x end` and `M.f = function(x) return x end` were two representations. Now they're one.
-- A call with one string or table argument written without brackets shares a representation with the call with brackets.
-  `print "x"` and `print("x")` were two representations. Now they're one.
-- The separators between table fields share a representation.
-  `{1, 2; 3}` and `{1, 2, 3}` were two representations. Now they're one.
-- A `require` call makes no difference, as other imports don't, and nor does the `local` that holds it.
-  `local s = require("strings")` followed by `local x = 1` and `local x = 1` on its own were two representations. Now they're one.
+## Global changes
 
-## Other changes
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- The functions and fields set on a table defined by the solution, such as `M.two_fer` and `self.count`, get placeholders, and so do the names of fields in a table constructor. A name defined elsewhere, such as `string.format`, keeps its name.
-- `local function f` stays apart from `local f = function`, because only the first can call itself.
-- The brackets around a call or `...` stay, because they keep only its first value.
-  `local x = f()` and `local x = (f())` get two representations.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

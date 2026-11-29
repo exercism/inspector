@@ -1,13 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for MoonScript.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for MoonScript
 
-- The snippet skips the `import` lines at the top of the file. Snippet-extractor kept them.
-- A `--` inside a string stays. Snippet-extractor cut the line at any `--`.
+These are the MoonScript-specific changes:
 
-## What the snippet keeps or leaves out
-
-- The snippet skips the `import` lines at the top of the file. Snippet-extractor kept them.
-  For this file, the snippet started at `import concat from table`. Now it starts at `{`:
+- **The snippet skips the `import` lines at the top of the file.** The original snippet extractor kept them. For example, the snippet for this file used to start at `import concat from table`, and now starts at `{`:
   ```moonscript
   import concat from table
 
@@ -15,8 +10,11 @@ Rosetta replaces `exercism/snippet-extractor` for MoonScript.
     two_fer: (name = "you") -> "One for #{name}, one for me."
   }
   ```
-- A `--` inside a string stays, with the rest of the line. Snippet-extractor treated any `--` as the start of a comment.
-  For this line, the snippet showed `"One for #{name}, one for me `. Now it shows the whole line:
-  ```moonscript
-  "One for #{name}, one for me -- really"
-  ```
+- **A `--` inside a string stays.** The original snippet extractor treated any `--` as the start of a comment and cut the line there. For example, the line `"One for #{name}, one for me -- really"` used to show as `"One for #{name}, one for me `, and now shows in full.
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

@@ -1,29 +1,22 @@
-Rosetta replaces Basic for MIPS, because MIPS had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the Basic representation for MIPS Assembly
 
-- Line breaks and the spaces between operands make no difference.
-- Operands split by spaces and operands split by commas share a representation.
-- `clear()` and `clear` share a representation, and so do `store ('A')` and `store('A')`.
-- Rosetta reads only `.mips` files. Basic also read `.asm` and `.s` files.
+MIPS Assembly had no representer of its own, so the track used Basic, which splits the code into tokens line by line and renames nothing.
+These are the MIPS-specific changes:
 
-## Solutions that now share a representation
+- **Comments and the spaces between operands no longer matter.** Basic kept the comments, because Rouge has no MIPS lexer, and it kept the spaces between tokens. For example, `addi $t0, $zero, 400` and `addi $t0,$zero,400` used to get different representations, and now share one.
+- **Operands split by spaces are the same as operands split by commas**, because the assembler reads them the same way. For example, `addi $t0 $zero 400` and `addi $t0, $zero, 400` now share a representation.
+- **A macro call is the same with or without empty brackets, and with or without a space before its brackets.** For example, `clear()` and `clear` used to get different representations, and now share one, and so do `store ('A')` and `store('A')`.
+- **Labels, `.eqv` constants, macros and the parameters of macros get placeholders.** Registers and instructions keep their names. For example, `loop:` with `j loop` and `again:` with `j again` now share a representation.
+- **We only read `.mips` files.** Basic also read `.asm` and `.s` files, so a solution with no `.mips` file now gets no representation. For example, a solution in `impl.asm` used to get Basic's representation, and is now unrepresentable, with the reason `no_source_files`.
 
-- Comments and the spaces between operands make no difference. Basic kept the comments, because Rouge has no MIPS lexer, and it kept the spaces between tokens.
-  `addi $t0, $zero, 400` and `addi $t0,$zero,400` were two representations. Now they're one.
-- Operands split by spaces share a representation with operands split by commas, because the assembler reads them the same way.
-  `addi $t0 $zero 400` and `addi $t0, $zero, 400` were two representations. Now they're one.
-- A call to a macro is the same with or without a space before its brackets, and with or without empty brackets.
-  `clear()` and `clear` were two representations. Now they're one.
+## Global changes
 
-## Solutions that no longer get a representation
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Rosetta reads only `.mips` files. Basic also read `.asm` and `.s` files. A solution with no `.mips` file now gets no representation.
-  A solution in `impl.asm` had Basic's representation. Now it gets none, with the reason `no_source_files`.
-
-## Other changes
-
-- Labels, `.eqv` constants, macros and the parameters of macros get placeholders. Registers and instructions keep their names.
-  `loop:` with `j loop` and `again:` with `j again` get one representation.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

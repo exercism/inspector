@@ -1,27 +1,24 @@
-Rosetta replaces Basic for MoonScript, because MoonScript had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the Basic representation for MoonScript
 
-- Line breaks and indentation make no difference, so a body on its own line and on the same line share a representation.
-- `f a, b` and `f(a, b)` share a representation, and so do `f!` and `f()`.
-- A table with and without braces, and `{:count}` and `{count: count}`, share a representation.
-- `import ... from` and the assignment of a `require` make no difference.
+MoonScript had no representer of its own, so the track used Basic, which splits the code into tokens line by line and renames nothing.
+These are the MoonScript-specific changes:
 
-## Solutions that now share a representation
+- **Line breaks and indentation no longer matter**, so a body on the same line as its statement is the same as a body on its own line. Basic kept each line and the depth of its indentation. For example, `f = (x) -> x + 1` used to get a different representation from `f = (x) ->` with `x + 1` on the next line, and now they share one.
+- **A call is the same with or without brackets.** For example, `f a, b` and `f(a, b)` used to get different representations, and now share one, and so do `f!` and `f()`.
+- **A table is the same with or without braces, and a shorthand key is the same as the key written out.** For example, `x = a: 1, b: 2` and `x = {a: 1, b: 2}` now share a representation, and so do `{:count}` and `{count: count}`.
+- **`import ... from` and assigning a `require` make no difference**, as with other imports. For example, `List = require "pl.List"` followed by `x = 1` now shares a representation with `x = 1` on its own.
+- **Fields, table keys and class properties get placeholders.** This covers the fields assigned on `self`, a class or a table, such as `@count = 0` and `M.go = ->`. A name defined elsewhere, such as `table.insert`, keeps its name.
+- **A class's `new` and metamethods such as `__tostring` keep their names**, because MoonScript and Lua call them by these names.
+- **Brackets around a call or `...` still count**, because they keep only its first value.
 
-- Line breaks and indentation make no difference, so a body on the same line as its statement shares a representation with the body on its own line. Basic kept each line and the depth of its indentation.
-  `f = (x) -> x + 1` and `f = (x) ->` with `x + 1` on the next line were two representations. Now they're one.
-- A call with or without brackets shares a representation.
-  `f a, b` and `f(a, b)` were two representations. Now they're one, and `f!` and `f()` are one too.
-- A table without braces shares a representation with the same table in braces, and a shorthand key shares one with the key written out.
-  `x = a: 1, b: 2` and `x = {a: 1, b: 2}` were two representations. Now they're one.
-- `import ... from` and the assignment of a `require` make no difference, as other imports don't.
-  `List = require "pl.List"` followed by `x = 1` and `x = 1` on its own were two representations. Now they're one.
+## Global changes
 
-## Other changes
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- The fields assigned on `self`, a class or a table, such as `@count = 0` and `M.go = ->`, get placeholders, and so do table keys and class properties. A name defined elsewhere, such as `table.insert`, keeps its name.
-- A class's constructor `new` and metamethods such as `__tostring` keep their names, because MoonScript and Lua call them by these names.
-- The brackets around a call or `...` stay, because they keep only its first value.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

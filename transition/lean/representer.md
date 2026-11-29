@@ -1,33 +1,25 @@
-Rosetta replaces Basic for Lean, because Lean had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the Basic representation for Lean
 
-- Line breaks and indentation make no difference.
-- Unicode and ASCII spellings, such as `λ x ↦ x` and `fun x => x`, share a representation.
-- `;` and a new line share a representation, and so do `inductive Color where` and `inductive Color`.
-- The spaces inside a tactic proof now count, and a name inside one keeps its spelling.
+Lean had no representer of its own, so the track used Basic, which splits the code into tokens and renames nothing.
+These are the Lean-specific changes:
 
-## Solutions that now share a representation
+- **Line breaks and indentation no longer matter.** Basic kept each line and the depth of its indentation. For example, `def f (x : Nat) : Nat :=` with `x + 1` on the next line used to get a different representation from `def f (x : Nat) : Nat := x + 1`, and now they share one.
+- **Unicode and ASCII spellings are the same.** For example, `def f := λ x ↦ x` and `def f := fun x => x` used to get different representations, and now share one.
+- **`;` and a new line are the same.** For example, a `do` block with `a; b` on one line now shares a representation with the same block with `a` and `b` on separate lines.
+- **The `end` lines at the end of the file make no difference**, because Lean closes every namespace and section there. For example, `namespace Leap`, `def f := 1` and `end Leap` now share a representation with the same file without `end Leap`.
+- **The spaces inside a tactic proof or a syntax quotation now count.** We keep the text of each tactic, such as `simp [helper]`, and each quotation, such as `` `(x + 1) ``, as it is written, so a name defined by the solution also keeps its spelling there. Basic split them into tokens. For example, `by simp [helper]` and `by simp [ helper ]` used to share a representation, and now they're different.
+- **Each part of a dotted name is renamed on its own.** For example, in `xs.length`, `xs` gets a placeholder if the solution defines it, and `length` keeps its name.
+- **A library method implemented in an instance is renamed everywhere.** For example, if a solution implements `toString` in an instance of `ToString`, every `toString` in the solution gets a placeholder.
+- **In a pattern, a name is a variable unless it's a constructor.** A name counts as a constructor if it is the function of an application, such as `some` in `some x`, a dotted name, or one of `none`, `true` and `false`. For example, in `| some x => x`, `x` gets a placeholder and `some` keeps its name.
 
-- Line breaks and indentation make no difference. Basic kept each line and the depth of its indentation.
-  `def f (x : Nat) : Nat :=` with `x + 1` on the next line and `def f (x : Nat) : Nat := x + 1` were two representations. Now they're one.
-- The Unicode and ASCII spellings of the same token share a representation.
-  `def f := λ x ↦ x` and `def f := fun x => x` were two representations. Now they're one.
-- A `;` between statements shares a representation with a new line.
-  A `do` block with `a; b` on one line and the same block with `a` and `b` on separate lines were two representations. Now they're one.
-- The `end` lines at the end of the file make no difference, because Lean closes every namespace and section at the end of the file.
-  `namespace Leap`, `def f := 1` and `end Leap`, and the same file without `end Leap`, were two representations. Now they're one.
+## Global changes
 
-## Solutions that no longer share a representation
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Rosetta keeps the text of each tactic, such as `simp [helper]`, and of each syntax quotation, such as `` `(x + 1) ``, as it is written. So the spaces inside them count, and a name defined by the solution keeps its spelling there. Basic split them into tokens.
-  `by simp [helper]` and `by simp [ helper ]` were one representation. Now they're two.
-
-## Other changes
-
-- Rosetta splits a dotted name such as `xs.length` into its parts, and renames each part defined by the solution, so `xs` gets a placeholder there and `length` keeps its name.
-- If a solution implements a method of a library class in an instance, such as `toString`, that name gets a placeholder everywhere in the solution.
-- In a pattern, a name is a variable unless it is the function of an application, such as `some` in `some x`, a dotted name, or one of `none`, `true` and `false`.
-  In `| some x => x`, `x` gets a placeholder and `some` keeps its name.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

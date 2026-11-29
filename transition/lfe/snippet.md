@@ -1,8 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for LFE.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Lisp Flavoured Erlang
 
-- The snippet skips the `defmodule` form and the `include-lib` forms at the top of the file. Snippet-extractor skipped only the comments above them.
-  For this file, the snippet started at `(defmodule leap`. Now it starts at `(defun leap-year (year)`:
+These are the LFE-specific changes:
+
+- **The snippet skips the `defmodule` form and the `include-lib` forms at the top of the file.** The original snippet extractor only skipped the comments above them. For example, the snippet for this file used to start at `(defmodule leap`, and now starts at `(defun leap-year (year)`:
   ```lfe
   (defmodule leap
     (export (leap-year 1)))
@@ -12,3 +12,10 @@ Rosetta replaces `exercism/snippet-extractor` for LFE.
   (defun leap-year (year)
     (divisible? year 4))
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

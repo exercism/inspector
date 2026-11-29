@@ -1,13 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for MIPS.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for MIPS Assembly
 
-- A `#` inside a string or a character stays. Snippet-extractor cut the line at any `#`.
-- The snippet removes every `.globl` line. Snippet-extractor kept a `.globl` line straight after a `.text` line.
+These are the MIPS-specific changes:
 
-## What the snippet keeps or leaves out
-
-- A `#` inside a string or a character stays, with the rest of the line. Snippet-extractor treated any `#` as the start of a comment.
-  For this file, the snippet showed `hash: .asciiz "` and `li $t0, '`. Now it shows both lines in full:
+- **A `#` inside a string or a character stays.** The original snippet extractor treated any `#` as the start of a comment and cut the line there. For example, the snippet for this file used to show `hash: .asciiz "` and `li $t0, '`, and now shows both lines in full:
   ```mips
   .data
   hash: .asciiz "# not a comment"
@@ -15,11 +10,17 @@ Rosetta replaces `exercism/snippet-extractor` for MIPS.
   main:
     li $t0, '#'
   ```
-- The snippet removes every `.globl` line. Snippet-extractor kept the `.globl` line when it came straight after `.text`.
-  For this file, the snippet started at `.globl main`. Now it starts at `main:`:
+- **The snippet removes every `.globl` line.** The original snippet extractor kept a `.globl` line that came straight after `.text`. For example, the snippet for this file used to start at `.globl main`, and now starts at `main:`:
   ```mips
   .text
   .globl main
   main:
     li $t0, 1
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.
