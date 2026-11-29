@@ -20,3 +20,12 @@ module CrystalStages
   # The source as the body of a class.
   def in_class(body) = "class C\n#{body}\nend\n"
 end
+
+# Runs Crystal's analysis for an exercise, for the tests of its checks.
+module CrystalAnalysis
+  # Each comment as its key, with its params if it has any.
+  def comments(slug, source)
+    analysis = Rosetta::Generate.("crystal", { "solution.cr" => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]
+    analysis.fetch(:comments).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+  end
+end
