@@ -3,8 +3,8 @@
 The original Raku representer printed Rakudo's AST of each solution file, and replaced each name in it with a placeholder.
 These are the Raku-specific changes:
 
-- **Names that the solution doesn't define keep their names.** The original representer replaced every name in the AST, including `say`, `export` and `return`. For example, `sub f($x) { say $x }` and `sub f($x) { put $x }` used to share a representation, because `say` and `put` both became placeholders. Now they're different. We rename the names the solution defines: its subs, methods, classes, modules, constants, variables and parameters.
-- **A variable's sigil stays part of its name.** For example, `$count` and a sub called `count` are two different names.
+- **Names that the solution doesn't define keep their names.** The original representer replaced every name in the AST, including `say`, `export` and `return`. For example, `sub f($x) { say $x }` and `sub f($x) { put $x }` used to share a representation, because `say` and `put` both became placeholders. Now they're different, because `say` and `put` print values in different ways. We rename the names the solution defines: its subs, methods, classes, modules, constants, variables and parameters.
+- **A variable's sigil stays part of its name.** For example, `$count` and a sub called `count` are two different names, because Raku keeps variables and subs apart.
 - **A public attribute and a named parameter keep their names**, because callers use them. For example, `has $.size` and `has $.width` get different representations, and so do `sub f(:$size)` and `sub f(:$width)`.
 - **Pod blocks are dropped with the comments.** For example, a solution with a `=begin pod` block now shares a representation with the same solution without it.
 - **A pragma stays, although we drop the other imports**, because a pragma changes how the code runs. For example, `use v6;` followed by `my $x = 1;` gets a different representation from `my $x = 1;` on its own. `use`, `need`, `require` and `import` of a module are dropped.
