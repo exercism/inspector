@@ -1,6 +1,12 @@
 Rosetta replaces Basic for D. D had no representer of its own, so the track used Basic.
 [The README](../README.md#representer) lists the differences that apply to every language.
 
+- Line breaks no longer make a difference.
+- Rosetta renames every name the solution defines, and Basic renamed none.
+- Strings and numbers are read as their values, so `` `a` `` and `"a"`, and `0x1F` and `31`, are the same.
+- `=> x` and `{ return x; }` share a representation, and so do other spellings that D reads as the same.
+- Every D solution will get a new representation.
+
 ## Solutions that now share a representation
 
 - Line breaks make no difference. Basic kept them.
