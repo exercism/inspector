@@ -43,8 +43,10 @@ module Rosetta::Languages::JavaScript::Analysis
       comment!(type, key) if scopes(names, functions: true).any? { |scope| contains_type?(scope, *types) }
     end
 
+    # With no names, it checks every function.
     def check_for_stub_throw!(names)
-      essential!("#{track}.general.remove_stub_throw") if names.any? { |name| stub_throw?(function_named(name)) }
+      functions = names.empty? ? all_functions : names.map { |name| function_named(name) }
+      essential!("#{track}.general.remove_stub_throw") if functions.any? { |function| stub_throw?(function) }
     end
 
     ### Questions ###

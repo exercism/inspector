@@ -1,7 +1,7 @@
 # How Rosetta differs from the original JavaScript analyzer
 
 Rosetta analyses the same eight exercises as the original analyzer: two-fer, gigasecond, resistor-color, resistor-color-duo, lasagna, annalyns-infiltration, elyses-analytic-enchantments and vehicle-purchase.
-The 18 other exercises with an original analysis now get no comments.
+Every other exercise now gets one general check: `javascript.general.remove_stub_throw` (essential) if a function still has the stub's `throw new Error("Please implement ...")` after the student's code. The 18 other exercises with an original analysis only gave an exemplar celebration, which the website will do for every track instead.
 
 Most comments now look only for the code they talk about, so they fire on many more solutions. The original analyzer gave them only to a solution close to its one expected shape.
 
