@@ -1,40 +1,27 @@
-Rosetta replaces `exercism/clojure-representer` for Clojure.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Clojure representer
 
-- Rosetta expands a fixed list of core macros, and keeps every other macro as written.
-- Rosetta expands a macro defined by the solution, which the old representer left as written.
-- A `{:pre ...}` map no longer shares a representation with an `assert`.
-- Library calls through an alias, such as `str/upper-case`, keep their names.
-- Strings, ratios and numbers with a radix or suffix keep their spelling.
-- A map's written order makes no difference, and a set of names keeps its written order.
+These are the Clojure-specific changes:
 
-## Solutions that now share a representation
+- **A macro defined by the solution is expanded where it is used**, if its parameters are plain names and its body is one syntax-quoted template. A `~rest` of its rest parameter becomes `(list ...)` of the arguments. The original representer never ran the solution's code, so it left these calls as written. For example, `` (defmacro m [a] `(inc ~a)) `` followed by `(m x)`, and the same macro followed by `(inc x)`, used to get different representations, and now share one.
+- **`for` becomes calls to `map`, `mapcat`, `filter` and `take-while`**, which give the same sequence. The original representer printed the lazy-sequence code produced by expanding `for`. For example, `(for [x xs] (inc x))` and `(map (fn [x] (inc x)) xs)` now share a representation.
+- **`ns` stays as one form**, with its name and every clause other than `:require`, `:use` and `:import`, and without its docstring and attribute map. The original representer printed the code produced by expanding `ns`, which sets the docstring. For example, `(ns app "Doc.")` and `(ns app)` now share a representation.
+- **A top-level `comment` form no longer matters.** The original representer printed the `nil` that it expands to. For example, `(defn f [x] x)` followed by `(comment (f 1))`, and `(defn f [x] x)` on its own, now share a representation.
+- **The order of a map's entries no longer matters if they are all strings, characters, numbers or keywords.** The original representer kept the order of a map with up to eight entries. For example, `(def m {:b 1 :a 2})` and `(def m {:a 2 :b 1})` now share a representation.
+- **Every Clojure file the student submits counts.** The original representer only read `src/<exercise>.clj`. For example, a solution with `two_fer.clj` and an extra `helpers.clj`, and a solution with the same `two_fer.clj` and no `helpers.clj`, used to share a representation. Now they're different.
+- **Rosetta expands a fixed list of core macros, and keeps every other macro as written.** The list is `->`, `->>`, `as->`, `cond->`, `cond->>`, `some->`, `some->>`, `when`, `when-not`, `if-not`, `cond`, `and`, `or`, `if-let`, `when-let`, `for`, `fn`, `defn`, `defn-`, `defmacro`, and `let` when it destructures. Every other form stays as written, such as `doseq`, `case`, `condp` and a `loop` that destructures. The original representer expanded every macro. For example, `(doseq [x xs] (println x))` used to be represented by the loop code produced by expanding `doseq`, and now stays as `doseq`.
+- **A `{:pre ...}` condition map and an `assert` in the body are now different.** The original representer expanded `defn`, which turns the map into an `assert`. For example, `(defn f [x] {:pre [(pos? x)]} x)` and `(defn f [x] (assert (pos? x)) x)` used to share a representation. Now they're different.
+- **A call through a namespace alias keeps the alias and the function's name.** The original representer replaced both with a placeholder. For example, `(str/upper-case x)` and `(str/lower-case x)` used to share a representation, and now they're different. `(str/upper-case x)` and `(s/upper-case x)`, with `clojure.string` loaded as `s`, are different as well.
+- **Strings, ratios and numbers with a radix or suffix keep their spelling.** A string keeps its escapes as written, and a ratio, a number with a radix and a number with a suffix keep their text. The original representer printed the values given by the reader. For example, `"a\nb"` and a string with a real line break used to share a representation, and now they're different. The same goes for `2/4` and `1/2`, `2r101` and `5`, and `1N` and `1`.
+- **A set keeps its written order unless its items are all strings, characters, numbers or keywords.** The original representer printed every set in the order of its items' hashes. For example, `(defn f [a b] #{a b})` and `(defn f [a b] #{b a})` used to share a representation. Now they're different.
 
-- A macro defined by the solution is expanded where it is used, if its parameters are plain names and its body is one syntax-quoted template. A `~rest` of its rest parameter becomes `(list ...)` of the arguments. The old representer never ran the solution's code, so it left these calls as written.
-  `` (defmacro m [a] `(inc ~a)) `` followed by `(m x)`, and the same macro followed by `(inc x)`, were two representations. Now they're one.
-- `for` becomes calls to `map`, `mapcat`, `filter` and `take-while`, which give the same sequence. The old representer printed the lazy-sequence code that `for` expands to.
-  `(for [x xs] (inc x))` and `(map (fn [x] (inc x)) xs)` were two representations. Now they're one.
-- `ns` stays as one form, with its name and every clause other than `:require`, `:use` and `:import`, and without its docstring and attribute map. The old representer printed the code that `ns` expands to, which sets the docstring.
-  `(ns app "Doc.")` and `(ns app)` were two representations. Now they're one.
-- A top-level `comment` form makes no difference. The old representer printed the `nil` that it expands to.
-  `(defn f [x] x)` followed by `(comment (f 1))`, and `(defn f [x] x)` on its own, were two representations. Now they're one.
-- The order of a map's entries makes no difference if they are all strings, characters, numbers or keywords. The old representer kept the order of a map with up to eight entries.
-  `(def m {:b 1 :a 2})` and `(def m {:a 2 :b 1})` were two representations. Now they're one.
+## Global changes
 
-## Solutions that no longer share a representation
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Rosetta reads every Clojure file that the student submitted. The old representer only read `src/<exercise>.clj`.
-  A solution with `two_fer.clj` and an extra `helpers.clj`, and a solution with the same `two_fer.clj` and no `helpers.clj`, were one representation. Now they're two.
-- Rosetta expands only these macros: `->`, `->>`, `as->`, `cond->`, `cond->>`, `some->`, `some->>`, `when`, `when-not`, `if-not`, `cond`, `and`, `or`, `if-let`, `when-let`, `for`, `fn`, `defn`, `defn-`, `defmacro`, and `let` when it destructures. Every other form stays as written, such as `doseq`, `case`, `condp` and a `loop` that destructures. The old representer expanded every macro.
-  `(doseq [x xs] (println x))` was represented by the loop code that `doseq` expands to. Now it stays as `doseq`.
-- A `{:pre ...}` condition map stays apart from an `assert` in the body. The old representer expanded `defn`, which turns the map into an `assert`.
-  `(defn f [x] {:pre [(pos? x)]} x)` and `(defn f [x] (assert (pos? x)) x)` were one representation. Now they're two.
-- A call through a namespace alias keeps the alias and the function's name. The old representer replaced both with a placeholder.
-  `(str/upper-case x)` and `(str/lower-case x)` were one representation. Now they're two. `(str/upper-case x)` and `(s/upper-case x)`, with `clojure.string` loaded as `s`, are two as well.
-- A string keeps its escapes as written. A ratio, a number with a radix and a number with a suffix keep their text. The old representer printed the values given by the reader.
-  `"a\nb"` and a string with a real line break were one representation. Now they're two. So were `2/4` and `1/2`, `2r101` and `5`, and `1N` and `1`.
-- A set keeps its written order unless its items are all strings, characters, numbers or keywords. The old representer printed every set in the order of its items' hashes.
-  `(defn f [a b] #{a b})` and `(defn f [a b] #{b a})` were one representation. Now they're two.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
