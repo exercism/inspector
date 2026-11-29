@@ -10,11 +10,11 @@ None of them is made, because a change to Arturo's own behaviour needs the maint
 2. **Rename the attributes a function takes.** A function can take an attribute such as `.roman`, and read it with `attr 'roman`. Rosetta renames the `roman` in `attr 'roman`, because a literal word defines a name, but keeps the `.roman` in the call. Two solutions that differ only in an attribute's name then stay apart. One golden solution uses `attr`.
 3. **Keep the names of Arturo's magic methods.** Inside `define`, some method names have a meaning of their own, as `init` runs when an object is made. Rosetta renames them like any other label, so `init: method [x][...]` and `setup: method [x][...]` get the same representation.
 
-## Spellings that Arturo reads as the same
+## Syntactic sugar that Arturo reads as the same
 
 4. **Write `$` as `function`.** `$[x][x * 2]` and `function [x][x * 2]` make the same function. Today they stay apart.
 5. **Write `\hour` as `this\hour`.** Inside a method, `\hour` is short for `this\hour`. Today they stay apart.
-6. **Write a symbol as the word it stands for.** Arturo reads `a % b` as `mod a b`, `a + b` as `add a b` and `a = b` as `equal? a b`. Today each spelling stays apart. 18 golden solutions use `%` or `mod`.
+6. **Write a symbol as the word it stands for.** Arturo reads `a % b` as `mod a b`, `a + b` as `add a b` and `a = b` as `equal? a b`. Today the symbol and the word stay apart. 18 golden solutions use `%` or `mod`.
 7. **Write a string in braces over several lines as its value.** Arturo trims the margin of the lines of `{...}`, and of the strings that start with `«` or `---`. Rosetta keeps those strings as written, so two solutions that indent such a string differently stay apart. Four golden solutions have one.
 
 ## Equivalences for the maintainers to decide

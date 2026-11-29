@@ -11,7 +11,7 @@ The counts come from the 127 golden solutions.
 2. **Drop the module declaration.** `module leap;` names the module, and the exercise sets the name. 123 golden solutions have one. Rosetta already renames it, so only a solution with no module declaration stays apart from one with it. Java drops its package declaration.
 3. **Drop `this.` before a member.** `this.count` and `count` name the same member when no parameter or local variable has that name. C# drops `this.`. 9 golden solutions write `this.`.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 4. **Write a body in braces that holds one statement as that statement.** `if (a) b;` and `if (a) { b; }` do the same thing, but D's parser keeps the braces as a block. 40 golden solutions have a body without braces, and 64 have braces around one statement.
 5. **Write a uniform function call as a plain call.** `a.f(b)` and `f(a, b)` make the same call when `f` is a free function, and so do `xs.empty` and `xs.empty()`. D's parser gives each pair a different tree, and Rosetta can't always tell whether `f` is a member or a free function.

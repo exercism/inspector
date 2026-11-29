@@ -5,7 +5,7 @@ These are changes that could improve it.
 None of them is in Rosetta yet, because a change to Bash's own behaviour needs a human to decide it.
 The counts come from a text search of the 379 golden solutions, so they are approximate.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 1. **Write `${x}` as `$x` where the braces hold only the name.** Bash expands both in the same way, and the braces only matter before a letter, digit or `_` that would otherwise join the name, which the tree already shows. 32 golden solutions use `${name}` with nothing else in the braces. This includes `"${@}"` and `"$@"`.
 2. **Write `$x` as `x` inside arithmetic.** In `$(( $a + 1 ))` and `$(( a + 1 ))`, Bash reads the same variable, apart from rare cases where the variable holds an expression. About 100 golden solutions use `$` inside arithmetic, and about 250 use bare names.

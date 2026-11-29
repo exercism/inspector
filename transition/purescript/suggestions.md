@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to PureScript's own behaviour needs the maintainers to decide it.
 
-## Spellings that the compiler reads as the same
+## Syntactic sugar that the compiler reads as the same
 
 1. **Group operators by their fixity.** The grammar reads every chain of operators from the left, so `a + b * c` comes out as `(a + b) * c`. Rosetta therefore keeps the brackets around an operator expression inside another one, and `a + (b * c)` stays apart from `a + b * c`, although the compiler reads them the same. Regrouping by the Prelude's fixities would merge them. A solution can declare its own fixities with `infixl`, `infixr` and `infix`, so regrouping would have to read those too.
 2. **Read a module's alias as the module.** After `import Data.Map as M`, `M.lookup` and `Map.lookup` (after `as Map`) are the same function. The engine drops the import, so today they stay apart.

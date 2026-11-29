@@ -9,7 +9,7 @@ None of them is made, because a change to Clojure's own behaviour needs the main
 1. **Sort every set.** The order of a set's items never makes a difference, and the engine's sort ignores the names a solution chose, so `#{a (inc b)}` and `#{(inc b) a}` could get one representation. Today only sets of strings, characters, numbers and keywords are sorted.
 2. **Sort the entries of every map.** The same holds for a map's entries, such as `{:b x :a 1}` and `{:a 1 :b x}`.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 3. **Read the escapes in strings.** `"A"` and `"A"` are the same string, and so are `"a\nb"` and a string with a real line break.
 4. **Read ratios and numbers in other bases.** `2/4` and `1/2` are the same ratio, and `2r101` and `5` are the same number.

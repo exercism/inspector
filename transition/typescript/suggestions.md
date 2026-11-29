@@ -13,6 +13,6 @@ None of them is made, because a change to TypeScript's own behaviour needs the m
 2. **Rename destructured names.** `const { a } = obj` and `const { a: b } = obj` keep `a` and `b`, because a shorthand name is also a property's name. Renaming `b` in the second form would group solutions that only differ in that name.
 3. **Rename a class expression's name.** `const A = class B {}` renames `A` and keeps `B`.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 4. **Read every escape.** Only the common escapes are read, so `"\q"` and `"q"` stay apart, although JavaScript gives them the same value.

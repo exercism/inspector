@@ -5,10 +5,10 @@ These are changes that could improve it.
 None of them is made, because a change to OCaml's own behaviour needs the maintainers to decide it.
 The counts come from the 244 golden solutions.
 
-## Spellings that OCaml's parser reads as the same
+## Syntactic sugar that OCaml's parser reads as the same
 
-1. **Write a list as the conses it stands for.** OCaml's parser reads `[a; b]` as `a :: b :: []`, so the two are the same list. Mentors may still point a student to the shorter spelling. 4 golden solutions end a cons with `:: []`.
-2. **Write `a.(i)` and `s.[i]` as the calls they stand for.** OCaml's parser reads `a.(i)` as `Array.get a i` and `s.[i]` as `String.get s i`, but the tree keeps the short spellings apart from the calls. 43 golden solutions use `.(` and 37 use `.[`.
+1. **Write a list as the conses it stands for.** OCaml's parser reads `[a; b]` as `a :: b :: []`, so the two are the same list. Mentors may still point a student to the shorter syntax. 4 golden solutions end a cons with `:: []`.
+2. **Write `a.(i)` and `s.[i]` as the calls they stand for.** OCaml's parser reads `a.(i)` as `Array.get a i` and `s.[i]` as `String.get s i`, but the tree keeps the short syntax apart from the calls. 43 golden solutions use `.(` and 37 use `.[`.
 3. **Write an operator in brackets and the same operator between its operands the same way.** OCaml's parser reads `( + ) a b` and `a + b` as the same application. Today only an operator in brackets without operands, as in `List.fold_left ( + ) 0`, is the operator itself. 9 golden solutions put an operator in brackets.
 4. **Write a character as its value.** `'\n'` and `'\010'` are the same character, but each character keeps its text today.
 5. **Write `let f x = e` and `let f = fun x -> e` the same way.** OCaml's parser gives both the same tree. No golden solution writes `let f = fun x ->`, and mentors do comment on it.

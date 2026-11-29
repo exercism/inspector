@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to Prolog's own behaviour needs the maintainers to decide it.
 
-## Spellings that Prolog's reader reads as the same
+## Syntactic sugar that Prolog's reader reads as the same
 
 1. **Write operator notation and functional notation as one term.** Prolog reads `X + 1` and `+(X, 1)` as the same term, and `(a, b)` and `','(a, b)` too. Today the grammar gives them different nodes, so they stay apart. No golden solution writes an operator in functional notation.
 2. **Read the other escapes.** `"\x41\"`, `"\101\"` and `"A"` are the same string, and `\e`, `\a`, `\b`, `\f`, `\v`, `\0` and a backslash before a line break each stand for one character. Today these escapes stay as they are written.

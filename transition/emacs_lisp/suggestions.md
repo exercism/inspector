@@ -12,7 +12,7 @@ The counts come from the 190 golden solutions.
 3. **Drop the `require` inside `eval-when-compile`.** `(eval-when-compile (require 'cl-lib))` only loads a library while the file compiles. Today the engine drops a bare `require` and keeps this form. No golden solution has one.
 4. **Keep the `lexical-binding` cookie.** `;;; -*- lexical-binding: t; -*-` is a comment, so the engine drops it, but it changes how closures and `let` behave. 133 golden solutions have it and 58 don't. Every solution passes its tests either way, so dropping it is probably right, but a human should confirm it.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 5. **Write `'nil` as `nil` and `'t` as `t`**, and the same for a quoted number, string or keyword, because each evaluates to itself. Two golden solutions quote `nil` or `t`.
 6. **Write `#'(lambda ...)` as `(lambda ...)`.** Both make the same function. Nine golden solutions use `#'(lambda ...)`.

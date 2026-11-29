@@ -10,7 +10,7 @@ The counts come from the 132 golden solutions that parse.
 1. **Drop the visibility modifiers.** `public export` and `export` both make a function visible to the tests, and a helper's visibility makes no difference to whether the solution works. 127 golden solutions use `export` and 30 use `public export`, so today `public export f : Int` and `export f : Int` stay apart.
 2. **Drop the totality settings.** `%default total` and the `total`, `partial` and `covering` modifiers only change what the compiler checks. 4 golden solutions use `%default` and 3 use a modifier.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 3. **Write `f $ x` as `f (x)`.** Both apply `f` to `x`. 38 golden solutions use `$`. Today Rosetta keeps `$` as an operator.
 4. **Write `` a `div` b `` as `div a b`.** Both call `div` with the same arguments. 26 golden solutions use backticks.

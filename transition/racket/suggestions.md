@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to Racket's own behaviour needs the maintainers to decide it.
 
-## Spellings that Racket reads as the same
+## Syntactic sugar that Racket reads as the same
 
 1. **Read the other string escapes.** `"A"`, `"\x41"`, `"\101"` and `"A"` are the same string. Today these escapes stay as they are written. No golden solution uses one.
 2. **Rename the names that a structure generates.** `(struct point (x y))` defines `point-x`, `point-y`, `point?` and `set-point-x!` as well as `point`. Today `point` and its fields get placeholders, and `point-x` keeps its text, so two solutions that name the structure differently stay apart.

@@ -3,7 +3,7 @@
 These are improvements to CoffeeScript's representation for the maintainers to discuss.
 None of them is in Rosetta yet.
 
-- **Implicit returns.** `f = -> return x` and `f = -> x` stay apart. A function returns the value of its last statement, so dropping a `return` at the end of a function would make them the same. A mentor might still suggest one spelling over the other.
+- **Implicit returns.** `f = -> return x` and `f = -> x` stay apart. A function returns the value of its last statement, so dropping a `return` at the end of a function would make them the same. A mentor might still suggest one over the other.
 - **`unless` and `until`.** `unless a` and `if not a` stay apart, and so do `until a` and `while not a`. They do the same thing, but a mentor might suggest `unless` over `if not`, or the other way round.
 - **Exports.** Rosetta keeps `module.exports = Leap`. Every solution needs it to pass its tests, so dropping it would only merge solutions that export the class in another way, such as `module.exports = class Leap` and `class Leap` followed by `module.exports = Leap`. A mentor would give those the same feedback.
 - **Properties set on a class.** `Leap.isLeap = (year) -> ...` defines `isLeap`, but Rosetta renames only the members written in a class's body and the properties set on `this` or a prototype, so `isLeap` keeps its name. The keys of other objects keep their names too. Renaming properties set on a class would make solutions that differ only in those names the same.

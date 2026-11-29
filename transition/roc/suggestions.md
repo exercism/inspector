@@ -5,10 +5,10 @@ These are changes that could improve it.
 None of them is made, because a change to Roc's own behaviour needs the maintainers to decide it.
 The counts come from the 35 golden solutions that parse.
 
-## Spellings that mean the same
+## Syntactic sugar that means the same
 
 1. **Write a block with one expression as the expression.** `|year| { year % 4 == 0 }` and `|year| year % 4 == 0` give the same function. The compiler's parser keeps the braces as a block, so they stay apart today. 22 golden solutions use a block that holds only one expression.
-2. **Write a field given by its name the same as the field given as `name: name`.** `{ x, y }` and `{ x: x, y: y }` build the same record. The parser gives the two spellings different nodes. 2 golden solutions use the shorter form.
+2. **Write a field given by its name the same as the field given as `name: name`.** `{ x, y }` and `{ x: x, y: y }` build the same record. The parser gives each its own node. 2 golden solutions use the shorter form.
 3. **Write a pipe, a method call and a module call the same way.** `list |> List.len`, `list.len()` and `List.len(list)` call the same function. Mentors may comment on the style, so this needs a decision. 15 golden solutions use `|>`, 28 call a method with `.`, and 25 call a function through its module.
 4. **Write `&&` and `and`, and `||` and `or`, the same way.** Older versions of Roc used `&&` and `||`, and newer ones use `and` and `or`. No golden solution uses `&&` or `||`, and 11 use `and` or `or`.
 5. **Write an `if` branch with braces the same as one without.** `if a { b } else { c }` and `if a b else c` give the same result. 13 golden solutions have a branch without braces.

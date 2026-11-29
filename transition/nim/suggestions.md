@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to Nim's own behaviour needs the maintainers to decide it.
 
-## Spellings that the parser reads as the same
+## Syntactic sugar that the parser reads as the same
 
 1. **Read the escapes in strings.** Nim's parser reads `"\x41"` and `"A"` as the same string. Today each escape keeps its text.
 2. **Read `s.len-1` as a subtraction.** The grammar reads `s.len-1` as the call `s.len(-1)`, although Nim reads it as `s.len - 1`. This splits a production group in reverse-string.

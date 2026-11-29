@@ -5,7 +5,7 @@ These are changes that could improve it.
 None of them is in Rosetta yet, because a change to LFE's own behaviour needs a human to decide it.
 The counts come from a text search of the 84 golden solutions, so they are approximate.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 1. **Write a character as its code.** LFE's reader reads `#\a` as the integer 97, so `(=:= c #\a)` and `(=:= c 97)` are the same program. Today they stay apart, because a mentor might comment on the choice. 11 golden solutions use characters.
 2. **Write a function with one clause the same as a function with plain parameters.** The compiler gives the same code for `(defun f ((x) (g x)))` and `(defun f (x) (g x))`, and for `(match-lambda ((x) (g x)))` and `(lambda (x) (g x))`, but the reader gives them different forms. Most golden solutions that use clauses have more than one, so this would merge few of them.

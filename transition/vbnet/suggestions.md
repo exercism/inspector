@@ -14,7 +14,7 @@ The counts come from a search of the 174 golden solutions.
 5. **Drop `Call`.** `Call F(x)` and `F(x)` run the same call. No golden solution uses `Call`.
 6. **Drop `Option Strict`, `Option Explicit` and `Option Infer`.** They only change which code compiles, and every solution compiles. `Option Compare` must stay, because `Option Compare Text` changes how strings compare. No golden solution has an `Option` statement.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 7. **Write `Dim x As New Foo()` as `Dim x = New Foo()`, or the other way round.** Both declare a variable of type `Foo` and give it a new object. 46 golden solutions use `As New`, and 17 use `= New`.
 8. **Write a single-line `If` as a block `If`.** `If a Then x = 1` and `If a Then` / `x = 1` / `End If` run the same code, but VB.NET's parser gives them different trees. 23 golden solutions use a single-line `If`.

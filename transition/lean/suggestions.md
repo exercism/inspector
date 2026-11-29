@@ -11,7 +11,7 @@ The counts come from the 121 golden solutions.
 2. **Drop `private` and `protected`.** A helper's visibility makes no difference to whether the solution works. 17 golden solutions use one, so today `private def go` and `def go` stay apart.
 3. **Drop `termination_by` and `decreasing_by`.** They only help the compiler prove that a function stops. 5 golden solutions use one.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 4. **Write `f $ x` and `f <| x` as `f x`.** All three apply `f` to `x`, and Lean turns `<|` into an application. 5 golden solutions use `$` and 3 use `<|`.
 5. **Write `x |>.f a` as `x.f a`.** Lean reads `|>.` as a call of the field `f` on `x`. 18 golden solutions use `|>.`.

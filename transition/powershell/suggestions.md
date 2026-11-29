@@ -5,9 +5,9 @@ These are changes that could improve it.
 None of them is made, because a change to PowerShell's own behaviour needs the maintainers to decide it.
 The counts come from the 205 golden solutions.
 
-## Spellings that PowerShell reads as the same
+## Syntactic sugar that PowerShell reads as the same
 
-1. **Write `-not` and `!` the same way.** Both are the same operator, but the parser keeps the spelling. 30 golden solutions use `-not` and 1 uses `!`.
+1. **Write `-not` and `!` the same way.** Both are the same operator, but the parser keeps the one written in the solution. 30 golden solutions use `-not` and 1 uses `!`.
 2. **Write the case-insensitive operators the same way as the default ones.** `-ieq` and `-eq` compare in the same way, and so do `-imatch` and `-match`. 1 golden solution uses an `-i` operator.
 3. **Write `$PSItem` as `$_`.** Both name the current pipeline object. No golden solution uses `$PSItem`, and 57 use `$_`.
 4. **Write each type accelerator as its full type.** `[int]`, `[int32]` and `[System.Int32]` name the same type, and so do `[string]` and `[System.String]`. 71 golden solutions use `[int]`, 2 use `[int32]` and 3 use `[System.String]`.

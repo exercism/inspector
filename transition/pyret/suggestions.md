@@ -11,7 +11,7 @@ The counts come from the 111 golden solution files.
 2. **Drop docstrings.** `doc: "Returns the sum."` at the start of a function makes no difference to what it does. 21 golden solutions have one.
 3. **Drop type annotations.** `fun f(x :: Number) -> Number:` and `fun f(x):` give the same result for every input that passes the annotations, and the tests only use such inputs. 56 golden solutions use `::`. A mentor may comment on annotations, which is the reason to keep them.
 
-## Spellings that are apart today
+## Syntactic sugar that stays apart today
 
 4. **Write `block:` as `:`.** `fun f() block: ... end` and `fun f(): ... end` run the same code. Pyret only allows several statements in a body after `block:`, and its parser records which one was written, so they stay apart today. 10 golden solutions write `block:`.
 5. **Write `L.map` as `map` after `import lists as L`.** The two call the same function. 27 golden solutions import a module under a name. Today the module's name stays, so `L.map` and `lists.map` stay apart from each other and from `map`.

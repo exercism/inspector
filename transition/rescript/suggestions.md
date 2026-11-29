@@ -4,7 +4,7 @@
 These are changes that could improve it.
 None of them is made, because a change to ReScript's own behaviour needs the maintainers to decide it.
 
-## Spellings that ReScript reads as the same
+## Syntactic sugar that ReScript reads as the same
 
 1. **Write a partial application as the function it stands for.** ReScript's parser reads `String.equal(_, x)` as `__x => String.equal(__x, x)`. Today the two stay apart. Five golden solutions use `_` this way.
 2. **Read the other string escapes.** `"A"`, `"\x41"` and `"A"` are the same string. Today these escapes stay as they are written. No golden solution uses one.

@@ -5,9 +5,9 @@ These are changes that could improve it.
 None of them is made, because a change to ARM64 assembly's own behaviour needs the maintainers to decide it.
 The counts come from the 111 golden solution files, with their comments removed.
 
-## Spellings that the assembler reads as the same
+## Syntactic sugar that the assembler reads as the same
 
-1. **Write `fp` as `x29` and `lr` as `x30`.** The assembler reads each pair as the same register, so `stp fp, lr, [sp, #-16]!` and `stp x29, x30, [sp, #-16]!` assemble to the same instruction. A mentor might still prefer one spelling. 21 golden solutions use `fp` or `lr`, and 9 use `x29` or `x30`.
+1. **Write `fp` as `x29` and `lr` as `x30`.** The assembler reads each pair as the same register, so `stp fp, lr, [sp, #-16]!` and `stp x29, x30, [sp, #-16]!` assemble to the same instruction. A mentor might still prefer one name. 21 golden solutions use `fp` or `lr`, and 9 use `x29` or `x30`.
 2. **Write the condition `hs` as `cs` and `lo` as `cc`.** Each pair is one condition with two names, so `b.lo` and `b.cc` are the same branch. 12 golden solutions use `hs` or `lo`, and none uses `cs` or `cc`.
 3. **Write `.quad`, `.8byte` and `.xword` as `.dword`.** On AArch64 each one stores 8-byte values, so `.quad 1` and `.dword 1` store the same data. 11 golden solutions use `.dword`, 4 use `.quad` and 2 use `.8byte`.
 4. **Write `.string` as `.asciz`.** Both store a string followed by a zero byte. 21 golden solutions use `.string`, and 4 use `.asciz`.
