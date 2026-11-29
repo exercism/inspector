@@ -35,7 +35,21 @@ Rosetta also gives the same representation to an accessor's name written as a sy
 
 ## Analysis
 
-This service doesn't make Crystal analyses yet, so there is nothing to compare with the old analyzer (`exercism/crystal-analyzer`).
+The analysis replaces the old Crystal analyzer (`exercism/crystal-analyzer`), for the 16 exercises it covered.
+It gives the same comment keys, params and types, apart from these differences.
+
+- The old analyzer ran Ameba, Crystal's linter, on every solution, and passed on its messages (`crystal.ameba.*`). This analysis doesn't run a linter.
+- The old analyzer celebrated a solution that matched the exemplar (`crystal.general.same_as_exemplar`). The website gives that comment.
+- A reuse comment (`crystal.general.reuse`) holds if the method uses the helper anywhere. The old analyzer looked for a call to the helper, so it always gave the comment for a constant, such as chess-game's `FILES` and `RANKS`, and for castle-dinner's `check_drink?`.
+- Castle-dinner's `use_or` and `uses_or` look for `||` in `replace_drink`. The old analyzer never found `||`, so it gave `use_or` to every solution.
+- Darts' `uses_hypot` holds for a call to `Math.hypot`. The old analyzer gave it when a variable was named `hypot`. Darts' `hypot` also holds for `Math.sqrt`, which its text names.
+- Gigasecond's `pow` holds only for `10 ** 9` (or `10.0 ** 9`), because its text suggests writing the value as `1e9`. The old analyzer gave it for any `**`.
+- Navigation-computer's `to_i` holds for any integer literal converted with `to_i`, `to_i64` or a similar method. The old analyzer only looked at three named constants.
+- Two-fer's `incorrect_default_param` holds if the parameter's default isn't `"you"`. The old analyzer also gave it to a solution with no default, such as one that overloads `two_fer`.
+- Crystal-hunter's `true_false` also holds for `!=`, and for a boolean on the left, such as `true == x`.
+- Leap's `do_not_use_if_statement` also holds for `unless`.
+- Sieve's `do_not_use_div_rem` also holds for `//`.
+- Weighing-machine's `missing_method` holds if the class doesn't use `getter precision`, `setter metric` or `property weight`. The comment is essential, so the analysis ends with the first one missing. The old analyzer gave all three, and accepted any call with an argument named after the property.
 
 ## Snippet
 
