@@ -6,6 +6,24 @@ Every other Ruby exercise now gets three general comments (see "Every other exer
 
 ## Two-fer
 
+### Changes
+
+There are two new essential comments, which don't have any text yet:
+
+- `ruby.two-fer.unexpected_conditional` fires on more than one conditional, or a conditional that doesn't test the parameter, such as `name = "you" if name.nil?` followed by `name = "you" if name.empty?`.
+- `ruby.two-fer.unexpected_reassignment` fires on more than one `||=`, or an `||=` that doesn't give the parameter "you", such as `person = name` followed by `person ||= "you"`.
+
+The following comments have changed type (the original analyzer gave no types, so the website showed every comment as informative):
+
+- Essential: `ruby.general.no_target_module`, `ruby.general.no_target_method` and `ruby.two-fer.missing_default_param`.
+- Actionable: `ruby.two-fer.splat_args`, `ruby.two-fer.string_concatenation`, `ruby.two-fer.incorrect_default_param`, `ruby.two-fer.reassigning_param`, `ruby.general.explicit_return` and `ruby.general.incorrect_indentation`.
+
+`ruby.two-fer.missing_default_param` now also appears after `ruby.two-fer.splat_args`, so `def self.two_fer(*names)` gets both.
+
+Two-fer still has three comments that only fire on failing code: `ruby.general.no_target_module`, `ruby.general.no_target_method` and `ruby.two-fer.missing_default_param`.
+
+### Fixes
+
 The following comments now fire on more solutions:
 
 - `ruby.general.explicit_return` now checks every solution, including a `return` at the end of each branch of a final `if`. The original analyzer only checked methods with one statement. For example, this method used to get only `ruby.two-fer.incorrect_default_param`, and now gets `ruby.general.explicit_return` too:
@@ -27,36 +45,35 @@ The following comments now fire on more solutions:
   end
   ```
 - `ruby.two-fer.incorrect_default_param` now fires on a ternary that tests the parameter, such as `name == "you" ? "One for you, one for me." : "One for #{name}, one for me."`. The original analyzer crashed on it.
-- `ruby.two-fer.missing_default_param` now also appears after `ruby.two-fer.splat_args`, so `def self.two_fer(*names)` gets both.
-
-There are two new essential comments, which don't have any text yet:
-
-- `ruby.two-fer.unexpected_conditional` fires on more than one conditional, or a conditional that doesn't test the parameter, such as `name = "you" if name.nil?` followed by `name = "you" if name.empty?`.
-- `ruby.two-fer.unexpected_reassignment` fires on more than one `||=`, or an `||=` that doesn't give the parameter "you", such as `person = name` followed by `person ||= "you"`.
-
-The following comments have changed type (the original analyzer gave no types, so the website showed every comment as informative):
-
-- Essential: `ruby.general.no_target_module`, `ruby.general.no_target_method` and `ruby.two-fer.missing_default_param`.
-- Actionable: `ruby.two-fer.splat_args`, `ruby.two-fer.string_concatenation`, `ruby.two-fer.incorrect_default_param`, `ruby.two-fer.reassigning_param`, `ruby.general.explicit_return` and `ruby.general.incorrect_indentation`.
-
-Two-fer still has three comments that only fire on failing code: `ruby.general.no_target_module`, `ruby.general.no_target_method` and `ruby.two-fer.missing_default_param`.
 
 ## Leap
+
+### Changes
 
 `ruby.leap.std_lib` is now actionable. Nothing else has changed.
 
 ## High-scores
 
-The following comments now fire on more solutions:
+### Changes
 
-- `ruby.general.incorrect_indentation` now checks every solution with the five methods and one more member, such as `attr_reader :scores` or `attr_accessor :scores`. The original analyzer only checked the two shapes it approved. For example, a solution indented with four spaces that uses `attr_accessor :scores` used to get no comment, and now gets this one.
 - `ruby.high-scores.attr_reader` now also appears after `ruby.general.incorrect_indentation`. The original analyzer stopped at the indentation comment.
+- `ruby.high-scores.attr_reader` and `ruby.general.incorrect_indentation` are now actionable.
+
+### Fixes
+
+`ruby.general.incorrect_indentation` now checks every solution with the five methods and one more member, such as `attr_reader :scores` or `attr_accessor :scores`. The original analyzer only checked the two shapes it approved. For example, a solution indented with four spaces that uses `attr_accessor :scores` used to get no comment, and now gets this one.
+
+### Regressions
 
 `ruby.high-scores.attr_reader` now fires on fewer solutions, because `initialize` must be exactly `@scores = scores`. The original analyzer only compared its first two lines, so a solution that also set `@count = scores.size` used to get the comment, and now doesn't. Rosetta only comments on the shape the original analyzer approved, and leaves the others to a mentor.
 
-`ruby.high-scores.attr_reader` and `ruby.general.incorrect_indentation` are now actionable.
-
 ## Acronym
+
+### Changes
+
+`ruby.acronym.block_syntax.shorthand` is informative, and it has no text yet (the original analyzer's comment had none either).
+
+### Regressions
 
 `ruby.acronym.block_syntax.shorthand` now fires on fewer solutions. It needs a method with one statement that calls `tr` on the method's own parameter, so this method used to get the comment, and now doesn't. Rosetta looks for one exact shape here, and leaves the others to a mentor:
 
@@ -67,9 +84,9 @@ def self.abbreviate(phrase)
 end
 ```
 
-It's informative, and it has no text yet (the original analyzer's comment had none either).
-
 ## Lasagna
+
+### Changes
 
 Lasagna is new. It has five comments:
 
@@ -103,6 +120,8 @@ puts Lasagna.new.remaining_minutes_in_oven(30)
 
 ## Assembly-line
 
+### Changes
+
 Assembly-line is new. It has the same five comments as lasagna:
 
 - `ruby.general.explicit_return`, `ruby.general.leftover_scaffolding` and `ruby.general.self_before_method_call`, as above.
@@ -112,6 +131,8 @@ Assembly-line is new. It has the same five comments as lasagna:
 For example, `(@speed * 221 * 0.9 / 60).floor` in `working_items_per_minute` gets both `ruby.general.reuse_method` and `ruby.general.magic_number`.
 
 ## Every other exercise
+
+### Changes
 
 Every Ruby exercise without its own analysis above now gets three comments, which the original analyzer never gave on these exercises:
 
