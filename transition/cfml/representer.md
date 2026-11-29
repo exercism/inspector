@@ -1,32 +1,26 @@
-Rosetta replaces Basic, the token-based representation that CFML used before, because CFML had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original CFML representer
 
-- The case of names, keywords and operators makes no difference.
-- Line breaks, indentation, a final `;` and empty statements make no difference.
-- Each word operator, such as `EQ` or `AND`, shares a representation with its symbol.
-- `{a = 1}` and `{a: 1}`, `elseif` and `else if`, and `#a#` and `a` share a representation.
-- Rosetta renames the variables set on the `this`, `variables` and `local` scopes.
+CFML had no representer of its own, so it used Basic, the token-based representation.
+These are the CFML-specific changes from Basic:
 
-## Solutions that now share a representation
+- **The names defined by the solution no longer matter, including the variables set on the `this`, `variables` and `local` scopes.** This covers functions, parameters, local variables, and the variables of `for ... in` loops, closures and `catch`. Built-in functions, named arguments, attributes and types keep their names. For example, `variables.total = 1` and `variables.sum = 1`, in functions with different names, used to get different representations, and now share one.
+- **The case of names, keywords and operators no longer matters.** CFML ignores it, so Rosetta does too. Strings keep their case, and the mapping gives each renamed name in lower case. For example, `return ArrayLen(Values);` and `return arraylen(values);` now share a representation.
+- **Line breaks and indentation no longer matter.** For example, a function written over three lines and the same function written on one line now share a representation.
+- **A `;` after the last statement, and an empty statement, no longer matter.** For example, `return a }` and `return a; }` now share a representation.
+- **Each word operator and its symbol are the same.** For example, `return a EQ b AND NOT a;` and `return a == b && !a;` now share a representation. `===` and `==` stay apart.
+- **`=` and `:` in a struct are the same.** For example, `return {a = 1};` and `return {a: 1};` now share a representation. A quoted key stays apart from an unquoted one.
+- **`elseif` and `else if` are the same.** For example, `} elseif (a) {` and `} else if (a) {` now share a representation.
+- **Brackets around a lone arrow function parameter no longer matter.** For example, `xs.map(x => x)` and `xs.map((x) => x)` now share a representation.
+- **The `#` around an expression outside a string no longer matters.** For example, `return #a#;` and `return a;` now share a representation.
 
-- The names of variables set on the `this`, `variables` and `local` scopes make no difference, as with functions, parameters, local variables, and the variables of `for ... in` loops, closures and `catch`. Built-in functions, named arguments, attributes and types keep their names.
-  `variables.total = 1` and `variables.sum = 1`, in functions with different names, were two representations. Now they're one.
-- CFML ignores the case of names, keywords and operators, so the case makes no difference. Strings keep their case, and the mapping gives each renamed name in lower case.
-  `return ArrayLen(Values);` and `return arraylen(values);` were two representations. Now they're one.
-- Line breaks and indentation make no difference.
-  A function written over three lines and the same function written on one line were two representations. Now they're one.
-- A `;` after the last statement, and an empty statement, make no difference.
-  `return a }` and `return a; }` were two representations. Now they're one.
-- Each word operator shares a representation with its symbol. `===` and `==` stay apart.
-  `return a EQ b AND NOT a;` and `return a == b && !a;` were two representations. Now they're one.
-- `=` and `:` in a struct make no difference. A quoted key stays apart from an unquoted one.
-  `return {a = 1};` and `return {a: 1};` were two representations. Now they're one.
-- `elseif` and `else if` make no difference.
-  `} elseif (a) {` and `} else if (a) {` were two representations. Now they're one.
-- Brackets around a lone arrow function parameter make no difference.
-  `xs.map(x => x)` and `xs.map((x) => x)` were two representations. Now they're one.
-- The `#` around an expression outside a string makes no difference.
-  `return #a#;` and `return a;` were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
