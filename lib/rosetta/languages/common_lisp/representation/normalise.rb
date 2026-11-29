@@ -1,8 +1,8 @@
 # docs/representation.md defines the verbs in this file, and
 # docs/writing-generate-ast.md defines the helpers.
 # Remember that all solutions pass the tests and we don't need to run the code,
-# so normalising only has to keep what a mentor would comment on. Each rule
-# here gives one form to spellings that Common Lisp treats the same way.
+# so normalising only has to keep what a mentor would comment on. Each rule here
+# gives one form to syntactic sugar that Common Lisp treats the same way.
 module Rosetta::Languages::CommonLisp::Representation
   class Normalise < Rosetta::Engine::Normalise
     # Write a quoted `nil` as `nil`.

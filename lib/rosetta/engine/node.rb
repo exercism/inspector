@@ -6,7 +6,7 @@ module Rosetta::Engine
   # them.
   #
   # - type: the node's type, as a String ("call", "identifier", or for an
-  #   anonymous token its canonical spelling, such as "(" or "def").
+  #   anonymous token its canonical text, such as "(" or "def").
   # - text: the source text. Only leaves keep it.
   # - named: false for anonymous tokens (keywords, punctuation, operators).
   # - field: the field name the parent gives this node ("name", "body"...).

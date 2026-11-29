@@ -1,8 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree of terms that Prolog's own reader (read_term) gives.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree of terms that Prolog's own reader
+# (read_term) gives.
 module Rosetta::Languages::Prolog::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Unwrap brackets that only group, because the tree's shape shows the grouping.

@@ -3,9 +3,9 @@ module Rosetta::Engine
   # number in one canonical form (see WriteNumbersAsValues). `1_000` and
   # `1000`, `0x10` and `16`, and `0.90` and `0.9` are the same number.
   #
-  # Each reader returns nil for text it doesn't understand, and the stage
-  # then keeps the text as it is. So a spelling these readers don't know
-  # can never merge with a different number.
+  # Each reader returns nil for text it doesn't understand, and the stage then
+  # keeps the text as it is. So if these readers don't know how a number is
+  # written, it can never merge with a different number.
   module Numbers
     PREFIXES = { "0x" => 16, "0o" => 8, "0b" => 2 }.freeze
     DIGITS = { 2 => /\A[01]+\z/, 8 => /\A[0-7]+\z/, 10 => /\A\d+\z/, 16 => /\A\h+\z/ }.freeze

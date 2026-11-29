@@ -1,11 +1,11 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the tree that Uiua's own parser would read, with one form for each spelling
-# that Uiua reads the same way. Uiua code is mostly a flat run of words, and
-# the grammar only gives structure to bindings, functions, arrays, strands,
-# modules and data definitions.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the tree that Uiua's own parser would read, with one form
+# for all syntactic sugar that Uiua reads the same way. Uiua code is mostly a
+# flat run of words, and the grammar only gives structure to bindings,
+# functions, arrays, strands, modules and data definitions.
 module Rosetta::Languages::Uiua::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the brackets, the `_` between the items of a strand, the `~` of a
@@ -58,7 +58,7 @@ module Rosetta::Languages::Uiua::Common
       "assert" => "⍤", "validate" => "⊨", "derivative" => "∂", "integral" => "∫"
     }.freeze
 
-    # Uiua reads these ASCII spellings as the glyphs.
+    # Uiua reads these ASCII forms as the glyphs.
     ASCII = { "*" => "×", "%" => "÷", "`" => "¯" }.freeze
 
     # Uiua reads these primitives as numbers, and the grammar reads their
@@ -83,10 +83,10 @@ module Rosetta::Languages::Uiua::Common
     private
     ### Primitives ###
 
-    # Write each primitive as its glyph, however it is spelled, and write its
+    # Write each primitive as its glyph, whichever form it is in, and write its
     # subscript in subscript digits. Uiua's formatter makes these changes, so
-    # Uiua reads the spellings as the same program. A name of a primitive
-    # with no glyph, such as `datetime`, stays a name.
+    # Uiua reads all these forms as the same program. A name of a primitive with
+    # no glyph, such as `datetime`, stays a name.
     #
     # reverse  ->  ⇌
     # rev  ->  ⇌

@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the forms that LFE's own reader gives, which are lists, symbols and values,
-# and marks the names that each form defines.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the forms that LFE's own reader gives, which are lists,
+# symbols and values, and marks the names that each form defines.
 module Rosetta::Languages::Lfe::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Label the first item of each list as its head, so that the import

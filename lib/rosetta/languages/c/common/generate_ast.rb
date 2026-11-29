@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# a simpler tree, which gives one form to the spellings that a C compiler
-# reads as one.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into a simpler tree, which gives one form to the syntactic
+# sugar that a C compiler reads as the same program.
 module Rosetta::Languages::C::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the keywords that sit in a fixed place, because the node types

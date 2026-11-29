@@ -1,8 +1,8 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that Unison's parser gives.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that Unison's parser gives.
 #
 # The grammar writes each expression as one flat list of its parts, with no
 # node for a call, so `f (g x) y` is `f`, a bracketed `g x`, and `y`. The

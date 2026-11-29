@@ -1,9 +1,9 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that a CFML engine's parser (Lucee's or Adobe
-# ColdFusion's) gives.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that a CFML engine's parser (Lucee's or
+# Adobe ColdFusion's) gives.
 module Rosetta::Languages::CFML::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the keywords that sit in a fixed place, because the node types
@@ -31,8 +31,8 @@ module Rosetta::Languages::CFML::Common
     # f(a, b);  ->  (call_expression f (arguments a b))
     strip_tokens "(", ")", "[", "]", "{", "}", ",", ";", ".", ":", "?", "?:", "="
 
-    # Keep the `:` of an assignment, because `=` and `:` are different
-    # spellings there.
+    # Keep the `:` of an assignment, because an assignment can be written with
+    # `=` or `:`, and this stage keeps the two apart.
     keep_tokens ":", in: :assignment_expression
 
     # Unwrap brackets that only group, because the tree's shape shows the
@@ -55,8 +55,8 @@ module Rosetta::Languages::CFML::Common
                 prefixes: {},
                 separators: []
 
-    # CFML spells most operators in words as well as in symbols, and the
-    # parser reads each word as its symbol.
+    # CFML has a word as well as a symbol for most operators, and the parser
+    # reads each word as its symbol.
     OPERATORS = {
       "and" => "&&",
       "or" => "||",

@@ -1,8 +1,8 @@
 # docs/common.md and docs/writing-generate-ast.md define the declarations and
 # helpers in this file.
-# Tree-sitter's tree keeps every token and spelling, but a mentor would give
-# the same feedback however a solution is written. So this stage turns it into
-# the simpler tree that GHC's parser gives.
+# Tree-sitter's tree keeps every token and every piece of syntactic sugar, but a
+# mentor would give the same feedback however a solution is written. So this
+# stage turns it into the simpler tree that GHC's parser gives.
 module Rosetta::Languages::Haskell::Common
   class GenerateAST < Rosetta::Engine::GenerateAST
     # Strip the keywords that sit in a fixed place, because the node types
@@ -18,8 +18,8 @@ module Rosetta::Languages::Haskell::Common
     strip_tokens "..", only_in: :arithmetic_sequence
 
     # Strip the brackets, separators and arrows, because they are layout.
-    # GHC reads explicit braces and semicolons the same as indentation, and
-    # the Unicode spellings the same as the ASCII ones.
+    # GHC reads explicit braces and semicolons the same as indentation, and the
+    # Unicode symbols the same as the ASCII ones.
     # f [a, b]  ->  (apply f (list a b))
     # do { a; b }  ->  (do a b)
     # a ∷ Int  ->  a :: Int
