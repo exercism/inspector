@@ -19,8 +19,10 @@ module Rosetta::Engine
   #   text that Serialize writes in its place.
   # - span: the node's byte range in the source. Grammar#parse only sets it
   #   when asked to, because only CodePattern needs it.
+  # - comments: set on the root by ExtractComments, to the text of each
+  #   comment it took out of the tree.
   class Node
-    attr_accessor :type, :text, :named, :field, :children, :quoted, :renamed, :placeholder, :span
+    attr_accessor :type, :text, :named, :field, :children, :quoted, :renamed, :placeholder, :span, :comments
 
     def initialize(type, children = [], text: nil, named: true, field: nil, quoted: false)
       @type = type.to_s

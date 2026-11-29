@@ -79,7 +79,7 @@ module Rosetta::Engine
 
       # Runs the engine's steps around the language's own call method.
       def call(tree)
-        tree = DropComments.(tree, language.comment_types)
+        tree = ExtractComments.(tree, language.comment_types)
         tree = WriteNumbersAsValues.(tree, **numbers)
         tree = super(tree)
         tree = LabelListHeads.(tree, list_types)

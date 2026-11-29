@@ -32,7 +32,7 @@ module Rosetta::Languages::Ruby::Analysis
     # Students often leave in the stub's `# raise` comments, a `debug` call,
     # or code below the class that they used to try the solution out.
     def check_for_leftover_scaffolding!
-      leftover = source.match?(/^\s*#\s*raise\b/) ||
+      leftover = code_comments.any? { |comment| comment.match?(/\A#\s*raise\b/) } ||
                  contains?(tree, "debug {{...}}") ||
                  tree.named_children.any? { |node| !%w[class module].include?(node.type) && !require?(node) }
       actionable!("ruby.general.leftover_scaffolding") if leftover

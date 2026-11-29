@@ -55,9 +55,9 @@ module Rosetta::Languages::Java::Analysis
     end
 
     # The stubs have `// TODO` comments, which are no longer true once the
-    # tests pass. The tree has no comments, so this check reads the source.
+    # tests pass.
     def check_for_todo_comments!
-      actionable!("java.general.remove_todo_comments") if source.match?(%r{//.*TODO})
+      actionable!("java.general.remove_todo_comments") if code_comments.any? { |comment| comment.include?("TODO") }
     end
 
     def check_avoids_nodes!(types, names, key, type)

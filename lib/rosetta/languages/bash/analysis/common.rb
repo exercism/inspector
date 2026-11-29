@@ -22,9 +22,8 @@ module Rosetta::Languages::Bash::Analysis
     private
     ### Checks ###
 
-    # The analysis's tree has no comments, so this check reads the source.
     def check_for_leftover_boilerplate!
-      actionable!("bash.general.boilerplate_comment") if source.lines.any? { |line| line.chomp == BOILERPLATE }
+      actionable!("bash.general.boilerplate_comment") if code_comments.any? { |comment| comment.strip == BOILERPLATE }
     end
 
     def check_avoids_commands!(names, key)

@@ -180,6 +180,10 @@ module Rosetta::Engine
       found.count { |match| found.none? { |other| !other.equal?(match) && inside?(match, other) } }
     end
 
+    # The text of each comment in the main file, which the tree no longer
+    # holds (see ExtractComments), such as "# TODO: tidy up".
+    def code_comments = tree.comments.to_a
+
     # Whether the main file is indented in steps of this many spaces (see
     # IndentedInSteps).
     def indented_in_steps_of?(width) = IndentedInSteps.(source, width)

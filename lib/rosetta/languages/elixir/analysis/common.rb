@@ -284,11 +284,11 @@ module Rosetta::Languages::Elixir::Analysis
     end
 
     def check_for_boilerplate_comment!
-      actionable!("elixir.solution.boilerplate_comment") if source.match?(/^\s*# Please (implement|define) /i)
+      actionable!("elixir.solution.boilerplate_comment") if code_comments.any? { |comment| comment.match?(/\A#\s*Please (implement|define) /i) }
     end
 
     def check_for_todo_comment!
-      informative!("elixir.solution.todo_comment") if source.match?(/(^|\s)#\s*(TODO|FIXME)\b/i)
+      informative!("elixir.solution.todo_comment") if code_comments.any? { |comment| comment.match?(/\A#\s*(TODO|FIXME)\b/i) }
     end
 
     # A solution that passes its tests can use the functions that return

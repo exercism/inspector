@@ -96,6 +96,7 @@ analyse("def is_leap?(y), do: y")
   def test_leftover_comments
     assert_equal ["elixir.solution.boilerplate_comment"], analyse("# Please implement the leap_year? function\ndef f, do: 1")
     assert_equal ["elixir.solution.todo_comment"], analyse("# TODO: tidy this\ndef f, do: 1")
+    assert_empty analyse("def f, do: \"Ding! # TODO\"")
   end
 
   def test_rescue
