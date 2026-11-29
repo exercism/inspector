@@ -7,7 +7,7 @@ These are the Nim-specific changes:
   proc tag*(s: string): string =
     "#" & s.toUpperAscii
   ```
-- **The snippet skips `import`, `from`, `include` and `export` statements only at the top of the file.** The original snippet extractor removed every line that started with one of these words, wherever it was. For example, the snippet for this file used to end at the `proc` line, and now ends with `export math`:
+- **The snippet skips `import`, `from`, `include` and `export` statements only at the top of the file.** The original snippet extractor removed every line that started with one of these words, wherever it was. For example, the snippet for this file used to end at the `proc` line, and now ends with `export math`. A line further down is part of the solution's code, so the snippet shows it:
   ```nim
   import math
 
