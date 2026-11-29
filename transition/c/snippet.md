@@ -9,7 +9,7 @@ These are the C-specific changes:
 
   int f(void) { return 1; }
   ```
-- **The snippet keeps the `#ifndef` line in a file with an include guard around all its code.** The original snippet extractor skipped it. The snippet comes from the `.c` file in C's exercises, so this rarely shows. For example, the snippet for this file used to start at `#define LEAP_H`, and now starts at `#ifndef LEAP_H`:
+- **The snippet keeps the `#ifndef` line in a file with an include guard around all its code.** The original snippet extractor skipped it. The snippet comes from the `.c` file in C's exercises, so this rarely shows. The `#define` makes little sense without its `#ifndef`, so the snippet now shows the guard as it was written. For example, the snippet for this file used to start at `#define LEAP_H`, and now starts at `#ifndef LEAP_H`:
   ```c
   #ifndef LEAP_H
   #define LEAP_H
