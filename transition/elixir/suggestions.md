@@ -1,6 +1,6 @@
 # Suggestions for Elixir
 
-[`transition/elixir/representer.md`](../../../transition/elixir/representer.md) says how Rosetta differs from the old Elixir representer.
+[`representer.md`](./representer.md) says how Rosetta differs from the old Elixir representer.
 These are changes that could improve it.
 None of them is made, because a change to Elixir's own behaviour needs the maintainers to decide it.
 
