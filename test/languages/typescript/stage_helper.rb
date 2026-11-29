@@ -15,3 +15,12 @@ module TypeScriptStages
 
   def write(tree) = Rosetta::Engine::Serialize.(tree)
 end
+
+# Runs TypeScript's analysis for an exercise, for the tests of its checks.
+module TypeScriptAnalysis
+  # Each comment as its key, with its params if it has any.
+  def comments(slug, source)
+    analysis = Rosetta::Generate.("typescript", { "solution.ts" => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]
+    analysis.fetch(:comments).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+  end
+end

@@ -15,3 +15,12 @@ module JavaScriptStages
 
   def write(tree) = Rosetta::Engine::Serialize.(tree)
 end
+
+# Runs JavaScript's analysis for an exercise, for the tests of its checks.
+module JavaScriptAnalysis
+  # Each comment as its key, with its params if it has any.
+  def comments(slug, source, track: "javascript", file: "solution.js")
+    analysis = Rosetta::Generate.(track, { file => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]
+    analysis.fetch(:comments).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+  end
+end
