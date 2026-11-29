@@ -42,6 +42,17 @@ class JavaScriptResistorColorAnalysisTest < Minitest::Test
     assert_equal ["essential"], types(source)
   end
 
+  def test_an_export_list
+    constant = "const COLORS = ['black', 'brown'];"
+    inline = ["javascript.resistor-color.export_inline",
+              { "method.signature": "const colorCode = (color) => ...", "constant.signature": constant }]
+    assert_equal [inline],
+      comments("resistor-color", "#{constant}\nconst colorCode = (color) => COLORS.indexOf(color);\nexport { COLORS, colorCode };")
+    assert_equal ["informative"],
+      comment_types("resistor-color", "#{constant}\nexport function colorCode(color) { return COLORS.indexOf(color); }\n" \
+                                      "export { COLORS };")
+  end
+
   private
   def analyse(source) = comments("resistor-color", COLORS + source)
   def types(source) = comment_types("resistor-color", COLORS + source)

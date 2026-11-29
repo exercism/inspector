@@ -21,6 +21,20 @@ class JavaHammingAnalysisTest < Minitest::Test
       JAVA
   end
 
+  def test_a_method_over_20_lines
+    assert_equal [["java.general.method_too_long", { methodNames: "getHammingDistance" }]],
+      analyse("int getHammingDistance() {\n#{statements(19)}\n  return 0;\n}")
+    assert_empty analyse("int getHammingDistance() {\n#{statements(17)}\n  return 0;\n}")
+  end
+
+  def test_a_constructor_over_20_lines
+    assert_equal [["java.general.constructor_too_long", { constructorNames: "Hamming" }]],
+      analyse("Hamming(String a, String b) {\n#{statements(19)}\n  this.a = a;\n}\nint getHammingDistance() { return 0; }")
+  end
+
   private
   def analyse(body) = comments("hamming", "class Hamming {\n#{body}\n}\n")
+
+  # One statement on each line.
+  def statements(count) = Array.new(count) { |i| "  int x#{i} = #{i};" }.join("\n")
 end

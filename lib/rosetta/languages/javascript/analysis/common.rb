@@ -34,6 +34,11 @@ module Rosetta::Languages::JavaScript::Analysis
       # A comment if one of the named functions still has the stub's
       # `throw`, such as after its `return`.
       def guard_stub_throw!(*names) = guards << [:check_for_stub_throw!, names]
+
+      # A tip if an `export { }` list exports the named function, which
+      # quotes the function's outline as `method.signature`.
+      #   guard_export_inline! "gigasecond", comment: "javascript.gigasecond.export_inline"
+      def guard_export_inline!(name, comment:) = guards << [:check_for_function_in_export_list!, name, comment]
     end
 
     private
@@ -47,6 +52,12 @@ module Rosetta::Languages::JavaScript::Analysis
     def check_for_stub_throw!(names)
       functions = names.empty? ? all_functions : names.map { |name| function_named(name) }
       essential!("#{track}.general.remove_stub_throw") if functions.any? { |function| stub_throw?(function) }
+    end
+
+    def check_for_function_in_export_list!(name, key)
+      function = function_named(name)
+      outline = function && outline(function)
+      informative!(key, "method.signature": outline) if outline && exported_in_list?(name)
     end
 
     ### Questions ###
@@ -140,6 +151,63 @@ module Rosetta::Languages::JavaScript::Analysis
         declarator = statement.named_children.find { |node| node.type == "variable_declarator" }
         [kind, declarator] if declarator && !FUNCTION_VALUES.include?(declarator[:value]&.type)
       end
+    end
+
+    # Each variable declared inside the function's body.
+    def local_variables(function)
+      found = []
+      body(function)&.each_descendant { |node| found << node if node.type == "variable_declarator" }
+      found
+    end
+
+    # Whether an `export { }` list names the function or constant, which
+    # could be exported where it is defined.
+    #   export { gigasecond }
+    def exported_in_list?(name)
+      exports = tree.named_children.select { |statement| statement.type == "export_statement" }
+      clauses = exports.flat_map { |statement| statement.named_children.select { |node| node.type == "export_clause" } }
+      clauses.any? { |clause| clause.named_children.any? { |specifier| specifier[:name]&.text == name } }
+    end
+
+    # The declaration at the top of the file of the variable with this name,
+    # exported or not.
+    #   "COLORS"  ->  <the node of `const COLORS = ["black", "brown"];`>
+    def declaration_of(name)
+      statements = tree.named_children.map { |node| node.type == "export_statement" ? node[:declaration] : node }
+      statements.compact.find do |statement|
+        %w[lexical_declaration variable_declaration].include?(statement.type) &&
+          statement.named_children.any? { |node| node.type == "variable_declarator" && node[:name]&.text == name }
+      end
+    end
+
+    # The function's code as the student wrote it, up to the end of its
+    # parameters, or nil if the function has no place in the source. A
+    # function given to a variable starts at its `const`, `let` or `var`.
+    #   export const area = (width) => width * 2;  ->  "const area = (width)"
+    def signature(function)
+      definition = definition(function)
+      start = function.type == "variable_declarator" ? declaration_of(function_name(function)) : function
+      ending = definition[:parameters] || definition[:parameter]
+      return unless start&.span && ending&.span
+
+      source.byteslice(start.span.begin...parameters_end(definition, ending)).rstrip
+    end
+
+    # The tree keeps an arrow function's one parameter without its
+    # brackets, so the signature runs on to the `=>`.
+    #   (width) => width * 2  ->  "(width)"
+    def parameters_end(definition, parameters)
+      return parameters.span.end unless definition.type == "arrow_function"
+
+      source.byteindex("=>", parameters.span.end) || parameters.span.end
+    end
+
+    # The function's signature with "..." for its body, as the comments
+    # about exports quote it.
+    #   export const area = (width) => width * 2;  ->  "const area = (width) => ..."
+    def outline(function)
+      signature = signature(function)
+      signature && "#{signature}#{' =>' if definition(function).type == 'arrow_function'} ..."
     end
 
     def function?(node)

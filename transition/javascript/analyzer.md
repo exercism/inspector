@@ -54,9 +54,24 @@ The following comments now fire on more solutions:
 
 ## Gigasecond
 
-### Regressions
+### Changes
 
-Students no longer get `javascript.gigasecond.export_inline` (which quoted the function's signature), or `javascript.gigasecond.prefer_top_level_constant` and `javascript.gigasecond.prefer_extracted_top_level_constant` (which quoted the value). Each had a param that quoted the student's code. For example, `export const gigasecond = (date) => new Date(date.getTime() + 1e12);` used to get `javascript.gigasecond.prefer_top_level_constant`, and now gets no comment. Rosetta reads the code after it has tidied it, so it can't quote the student's code as they wrote it.
+The following comments now fire on more solutions:
+
+- `javascript.gigasecond.prefer_top_level_constant` fires if `gigasecond` has a gigasecond written as `10 ** 12`, `Math.pow(10, 12)`, `1e12` or a product such as `1e9 * 1000`. The original analyzer only gave it if the file had no constant at the top. For example, this solution used to get no comment, and now gets this one with `value: 10 ** 12`:
+  ```javascript
+  const MS_PER_SECOND = 1000;
+  export const gigasecond = (date) => new Date(date.getTime() + 10 ** 12);
+  ```
+- `javascript.gigasecond.prefer_extracted_top_level_constant` fires if `gigasecond` declares a variable with one of those numbers as its value. The original analyzer also only gave it if the file had no constant at the top.
+- `javascript.gigasecond.export_inline` fires if an `export { }` list exports `gigasecond`. The original analyzer only gave it to a solution it approved. For example, this solution used to get only `javascript.gigasecond.dont_use_date_parse`, and now also gets `javascript.gigasecond.export_inline` with `method.signature: function gigasecond(date) ...`:
+  ```javascript
+  const GIGASECOND = 1e12;
+  function gigasecond(date) {
+    return new Date(Date.parse(date) + GIGASECOND);
+  }
+  export { gigasecond };
+  ```
 
 ### Fixes
 
@@ -72,13 +87,13 @@ export const gigasecond = (date) => { calls++; return new Date(date.getTime() + 
 
 ## Resistor-color
 
-### Regressions
+### Changes
 
-Students no longer get `javascript.resistor-color.export_inline`, which had a param that quoted the function's signature. Rosetta reads the code after it has tidied it, so it can't quote the student's code as they wrote it. For example, this solution used to get the comment, and now gets none:
+`javascript.resistor-color.export_inline` now fires on more solutions. It fires if an `export { }` list exports `colorCode` or `COLORS`. The original analyzer only gave it to a solution it approved. For example, this solution used to get only `javascript.resistor-color.dont_normalise_inputs`, and now also gets `javascript.resistor-color.export_inline`:
 
 ```javascript
 const COLORS = ['black', 'brown'];
-const colorCode = (color) => COLORS.indexOf(color);
+const colorCode = (color) => COLORS.indexOf(color.toLowerCase());
 export { COLORS, colorCode };
 ```
 
@@ -91,9 +106,22 @@ Students no longer get these comments:
 - `javascript.resistor-color-duo.limit_number_of_colors` and `javascript.resistor-color-duo.must_declare_function`, which only fired on a failing solution.
 - `must_optimise_helper`, `must_use_a_helper`, `must_add_missing_call` and `expected_different_call`, which measured how far a solution was from the exemplar. For example, `export const decodedValue = (colors) => Number(colors.slice(0, 2).map((c) => COLORS.indexOf(c)).join(''));` used to get `javascript.resistor-color-duo.must_use_a_helper`, and now gets no comment. These comments flagged correct solutions written another way, and mentors and representation feedback cover the approach.
 
-### Regressions
+The following comments now fire on more solutions:
 
-Students no longer get `javascript.resistor-color-duo.export_inline` (which quoted the function's signature) and `javascript.resistor-color-duo.prefer_extracted_top_level_constant` (which quoted the value), because Rosetta can't quote the student's code as they wrote it.
+- `javascript.resistor-color-duo.prefer_extracted_top_level_constant` fires if `decodedValue` declares a variable with a list or an object as its value. The original analyzer only gave it if the file had no list or object at the top. For example, this solution used to get no comment, and now gets this one with `name: CODES`:
+  ```javascript
+  export const COLORS = ['black', 'brown', 'red'];
+  export function decodedValue([tens, ones]) {
+    const CODES = { black: 0, brown: 1, red: 2 };
+    return CODES[tens] * 10 + CODES[ones];
+  }
+  ```
+- `javascript.resistor-color-duo.export_inline` fires if an `export { }` list exports `decodedValue`. The original analyzer only gave it to a solution it approved. For example, this solution used to get no `javascript.resistor-color-duo.export_inline`, and now gets it as well as `javascript.resistor-color-duo.prefer_number_over_parse` and `javascript.resistor-color-duo.use_math_instead_of_type_juggling`:
+  ```javascript
+  export const COLORS = ['black', 'brown'];
+  const decodedValue = ([tens, ones]) => Number.parseInt(`${COLORS.indexOf(tens)}${COLORS.indexOf(ones)}`);
+  export { decodedValue };
+  ```
 
 ### Fixes
 
