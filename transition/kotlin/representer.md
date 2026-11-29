@@ -1,25 +1,22 @@
-Kotlin had no representer of its own, so the track used Basic, and Rosetta now replaces Basic for Kotlin.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Kotlin representer
 
-- Line breaks and indentation make no difference.
-- A name in backticks shares a representation with the same name without them.
-- `$a` and `${a}`, and a raw string and an ordinary string with the same value, give the same representation.
-- Escapes, number spellings, trailing commas and `;` make no difference.
+Kotlin had no representer of its own, so the track used Basic. These are the Kotlin-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `fun f() = 1` and `fun f() =` with `1` on the next line used to get different representations, and now share one.
+- **A name in backticks is the same name without them.** For example, ``fun f(`n`: Int) = `n` `` and `fun f(n: Int) = n` now share a representation.
+- **`$a` and `${a}` in a string are the same.** For example, `"One for ${name}, one for me."` and `"One for $name, one for me."` now share a representation.
+- **A raw string and an ordinary string with the same value are the same.** For example, `"""you"""` and `"you"` now share a representation.
+- **A character written with an escape is the same as the character itself.** For example, `'A'` and `'A'` now share a representation.
+- **A trailing comma and a `;` at the end of a statement make no difference.** For example, `listOf(1, 2,);` and `listOf(1, 2)` now share a representation.
 
-- Line breaks and indentation make no difference. Basic kept each line and the width of its indentation.
-  `fun f() = 1` and `fun f() =` with `1` on the next line were two representations. Now they're one.
-- A name in backticks is the same name without them.
-  ``fun f(`n`: Int) = `n` `` and `fun f(n: Int) = n` were two representations. Now they're one.
-- `$a` and `${a}` in a string give the same representation.
-  `"One for ${name}, one for me."` and `"One for $name, one for me."` were two representations. Now they're one.
-- A raw string and an ordinary string with the same value give the same representation.
-  `"""you"""` and `"you"` were two representations. Now they're one.
-- A character written with an escape shares a representation with the character itself.
-  `'\u0041'` and `'A'` were two representations. Now they're one.
-- A trailing comma and a `;` at the end of a statement make no difference.
-  `listOf(1, 2,);` and `listOf(1, 2)` were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

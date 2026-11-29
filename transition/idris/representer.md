@@ -1,27 +1,23 @@
-Rosetta replaces Basic for Idris, because Idris had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Idris representer
 
-- Line breaks and indentation make no difference, and nor do explicit braces and semicolons.
-- `Show A where` and `implementation Show A where` share a representation.
-- The Unicode arrows `←` and `⇒` give the same representation as `<-` and `=>`.
-- Number spellings with the same value, and a string's common escapes, make no difference.
-- If a solution implements a library interface, the names of its methods, such as `show`, get placeholders everywhere.
+Idris had no representer of its own, so the track used Basic. These are the Idris-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Line breaks and indentation make no difference.** Basic kept each line and the width of its indentation. For example, `f x =` with `x` on the next line and `f x = x` used to get different representations, and now share one.
+- **Explicit braces and semicolons are the same as layout.** For example, `case x of { Z => 0; _ => 1 }` and the same two cases on separate lines now share a representation.
+- **An implementation with and without the `implementation` keyword is the same.** For example, `Show A where` and `implementation Show A where`, with the same `show`, now share a representation.
+- **The Unicode arrows `←` and `⇒` are the same as `<-` and `=>`.**
+- **A lower case name in a type is a type variable**, so it gets a placeholder like any name the solution defines, unless it is applied to arguments. For example, `f : a -> a` with `f x = x` and `f : b -> b` with `f y = y` now share a representation.
+- **If a solution implements a library interface, such as `Show`, the names of its methods, such as `show`, get placeholders everywhere**, including in calls on other types. For example, in `Show A where show _ = "a"` and `f n = show n`, both `show`s get the same placeholder.
+- **Number spellings with the same value, and a string's common escapes, make no difference.** The list below gives each one.
 
-- Line breaks and indentation make no difference. Basic kept each line and the width of its indentation.
-  `f x =` with `x` on the next line and `f x = x` were two representations. Now they're one.
-- Explicit braces and semicolons share a representation with layout.
-  `case x of { Z => 0; _ => 1 }` and the same two cases on separate lines were two representations. Now they're one.
-- An implementation with and without the `implementation` keyword shares a representation.
-  `Show A where` and `implementation Show A where`, with the same `show`, were two representations. Now they're one.
-- A lower case name in a type is a type variable, so it gets a placeholder like any name the solution defines, unless it is applied to arguments.
-  `f : a -> a` with `f x = x` and `f : b -> b` with `f y = y` were two representations. Now they're one.
+## Global changes
 
-## Other changes
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- If a solution implements an interface from the library, such as `Show`, the names of the methods it defines, such as `show`, get placeholders everywhere, including in calls on other types.
-  In `Show A where show _ = "a"` and `f n = show n`, both `show`s get the same placeholder.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

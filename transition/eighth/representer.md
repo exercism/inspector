@@ -1,27 +1,21 @@
-Rosetta replaces Basic for 8th. 8th had no representer of its own, so the track used Basic, which split the code at whitespace and kept every word, comments included.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original 8th representer
 
-- Comments make no difference, including stack-effect comments such as `\ n -- ?`. Basic kept them.
-- Line breaks and spacing make no difference.
-- Rosetta renames every word the solution defines, and Basic renamed none.
-- Strings and numbers are read as their values, so `0xff`, `$ff` and `255` are the same.
-- `needs` lines make no difference.
-- Every 8th solution will get a new representation.
+8th had no representer of its own, so the track used Basic. Basic split the code at whitespace and kept every word, comments included. These are the 8th-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Comments make no difference, including stack-effect comments such as `\ n -- ?`.** Rosetta drops every comment: `\ text`, `-- text`, `SED: text` and `(* text *)`. Basic had no way to find 8th's comments, so it kept them. For example, `: f \ n -- n` followed by `2 n:* ;` and `: f 2 n:* ;` used to get different representations, and now share one.
+- **Line breaks and the spaces between words make no difference.** Basic kept the line breaks. For example, `: f 2 n:* ;` on one line and the same definition over three lines now share a representation.
+- **Rosetta renames every word the solution defines.** Basic renamed none. Rosetta renames every word defined with `:`, `constant` or `var`, wherever it appears, including after `'`. For example, `: double 2 n:* ; ' double w:exec` and `: twice 2 n:* ; ' twice w:exec` now share a representation, and `w:exec` keeps its name.
+- **`needs` lines make no difference.** Rosetta drops each `needs` line, as an import. For example, `needs types/set` followed by `: f 1 ;` and `: f 1 ;` on its own now share a representation.
+- **Every 8th solution will get a new representation**, because 8th's version goes from Basic's 5 to 6.
 
-- Rosetta drops every comment: `\ text`, `-- text`, `SED: text` and `(* text *)`. Basic had no way to find 8th's comments, so it kept them.
-  `: f \ n -- n` followed by `2 n:* ;` and `: f 2 n:* ;` were two representations. Now they're one.
-- Line breaks and the spaces between words make no difference. Basic kept the line breaks.
-  `: f 2 n:* ;` on one line and the same definition over three lines were two representations. Now they're one.
-- Rosetta renames every word defined with `:`, `constant` or `var`, wherever it appears, including after `'`.
-  `: double 2 n:* ; ' double w:exec` and `: twice 2 n:* ; ' twice w:exec` were two representations. Now they're one, and `w:exec` keeps its name.
-- Rosetta drops each `needs` line, as an import.
-  `needs types/set` followed by `: f 1 ;` and `: f 1 ;` on its own were two representations. Now they're one.
+## Global changes
 
-## Other changes
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Every 8th solution will get a new representation, because 8th's version goes from Basic's 5 to 6.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

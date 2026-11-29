@@ -1,29 +1,22 @@
-Rosetta replaces Basic for Emacs Lisp. Emacs Lisp had no representer of its own, so the track used Basic.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Emacs Lisp representer
 
-- Line breaks no longer make a difference.
-- Rosetta renames every name the solution defines, including quoted symbols, and Basic renamed none.
-- `require` forms make no difference.
-- `'x` and `(quote x)`, `#'f` and `(function f)`, and `()` and `nil` are the same.
-- Strings, characters and numbers are read as their values, so `#x1F` and `31` are the same.
-- Every Emacs Lisp solution will get a new representation.
+Emacs Lisp had no representer of its own, so the track used Basic. These are the Emacs Lisp-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Line breaks no longer make a difference.** For example, `(defun f (n) (* n 2))` on one line and the same function over two lines used to get different representations, and now share one.
+- **Rosetta renames every name the solution defines, including quoted symbols.** Basic renamed none. Rosetta renames the names of functions, macros, methods, global variables, aliases, errors, structures and classes with their slots and accessors, and every parameter and local variable (bound by `let`, `let*`, `if-let`, `when-let*`, `dolist`, `dotimes`, `seq-let`, `cl-flet`, `cl-labels`, `cl-loop`, `condition-case` and the others). It renames a quoted symbol with the same name too, such as the feature in `(provide 'two-fer)`. For example, `(defun double (n) (* n 2))` followed by `(provide 'double)`, and `(defun twice (m) (* m 2))` followed by `(provide 'twice)`, now share a representation.
+- **`require` forms make no difference.** Rosetta drops them, as imports. Basic kept them. For example, `(require 'cl-lib)` followed by `(defun f (n) n)`, and `(defun f (n) n)` on its own, now share a representation.
+- **A quote mark is the same as the list the reader turns it into.** For example, `(mapcar 'car x)` and `(mapcar (quote car) x)` now share a representation, and so do `#'car` and `(function car)`.
+- **The empty list and `nil` are the same.** For example, `(defun f () ())` and `(defun f () nil)` now share a representation.
+- **Every Emacs Lisp solution will get a new representation**, because Emacs Lisp's version goes from Basic's 5 to 6.
 
-- Line breaks make no difference. Basic kept them.
-  `(defun f (n) (* n 2))` on one line and the same function over two lines were two representations. Now they're one.
-- Rosetta renames the names of functions, macros, methods, global variables, aliases, errors, structures and classes with their slots and accessors, and every parameter and local variable (bound by `let`, `let*`, `if-let`, `when-let*`, `dolist`, `dotimes`, `seq-let`, `cl-flet`, `cl-labels`, `cl-loop`, `condition-case` and the others). It renames a quoted symbol with the same name too, such as the feature in `(provide 'two-fer)`.
-  `(defun double (n) (* n 2))` followed by `(provide 'double)`, and `(defun twice (m) (* m 2))` followed by `(provide 'twice)`, were two representations. Now they're one.
-- Rosetta drops `require` forms, as imports. Basic kept them.
-  `(require 'cl-lib)` followed by `(defun f (n) n)`, and `(defun f (n) n)` on its own, were two representations. Now they're one.
-- A quote mark shares a representation with the list that the reader turns it into.
-  `(mapcar 'car x)` and `(mapcar (quote car) x)` were two representations. Now they're one, and so are `#'car` and `(function car)`.
-- The empty list and `nil` share a representation.
-  `(defun f () ())` and `(defun f () nil)` were two representations. Now they're one.
+## Global changes
 
-## Other changes
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Every Emacs Lisp solution will get a new representation, because Emacs Lisp's version goes from Basic's 5 to 6.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

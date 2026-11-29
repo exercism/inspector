@@ -1,8 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for Euphoria.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Euphoria
 
-- The snippet keeps the `include` lines after the first other statement. Snippet-extractor left out every `include` line, wherever it was.
-  For this file, the snippet had no `include std/io.e` line. Now it shows it above `constant X = 1`:
+These are the Euphoria-specific changes:
+
+- **The snippet keeps the `include` lines after the first other statement.** The original snippet extractor left out every `include` line, wherever it was. For example, the snippet for this file used to have no `include std/io.e` line, and now shows it above `constant X = 1`:
   ```euphoria
   include std/math.e
 
@@ -13,5 +13,11 @@ Rosetta replaces `exercism/snippet-extractor` for Euphoria.
   include std/io.e
   constant X = 1
   ```
-- The snippet shows a `public include` line at the top of the file in full. Snippet-extractor left out the `include` and the path, and showed `public` on a line of its own.
-  For `public include std/math.e` followed by a function, the snippet started with `public`. Now it starts with `public include std/math.e`.
+- **The snippet shows a `public include` line at the top of the file in full.** The original snippet extractor left out the `include` and the path, and showed `public` on a line of its own. For example, for `public include std/math.e` followed by a function, the snippet used to start with `public`, and now starts with `public include std/math.e`.
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

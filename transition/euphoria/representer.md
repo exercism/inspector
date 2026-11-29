@@ -1,29 +1,22 @@
-Rosetta replaces Basic for Euphoria. Euphoria had no representer of its own, so the track used Basic, which split the code at whitespace and kept every word, comments included.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Euphoria representer
 
-- Comments make no difference. Basic kept them.
-- Line breaks and spacing make no difference.
-- Rosetta renames every name the solution defines, and Basic renamed none.
-- `include` lines make no difference.
-- Strings and numbers are read as their values, so `#1F`, `0x1F` and `31` are the same.
-- Every Euphoria solution will get a new representation.
+Euphoria had no representer of its own, so the track used Basic. Basic split the code at whitespace and kept every word, comments included. These are the Euphoria-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Comments make no difference.** Basic had no way to find Euphoria's comments, so it kept them. For example, a function with a `-- note` line above it and the same function without it used to get different representations, and now share one.
+- **Line breaks and spacing make no difference.** For example, `function f(integer n) return n * 2 end function` on one line and the same function over three lines now share a representation.
+- **Rosetta renames every name the solution defines.** Basic renamed none. Rosetta renames routines, types, parameters, variables, constants, enum members, loop variables and the namespace a file declares. For example, `function double(integer n) return n * 2 end function` and `function twice(integer m) return m * 2 end function` now share a representation.
+- **`include` lines make no difference.** Rosetta drops them, with or without `public`, `export` or `global`, as imports. Basic kept them. For example, `public include std/math.e` followed by `constant A = 1`, and `constant A = 1` on its own, now share a representation.
+- **The `$` that may end a list of constants or enum members makes no difference.** For example, `constant A = 1, B = 2, $` and `constant A = 1, B = 2` now share a representation.
+- **Every Euphoria solution will get a new representation**, because Euphoria's version goes from Basic's 5 to 6.
 
-- Rosetta drops every comment. Basic had no way to find Euphoria's comments, so it kept them.
-  A function with a `-- note` line above it and the same function without it were two representations. Now they're one.
-- Line breaks make no difference. Basic kept them.
-  `function f(integer n) return n * 2 end function` on one line and the same function over three lines were two representations. Now they're one.
-- Rosetta renames routines, types, parameters, variables, constants, enum members, loop variables and the namespace a file declares.
-  `function double(integer n) return n * 2 end function` and `function twice(integer m) return m * 2 end function` were two representations. Now they're one.
-- Rosetta drops `include` lines, with or without `public`, `export` or `global`, as imports. Basic kept them.
-  `public include std/math.e` followed by `constant A = 1`, and `constant A = 1` on its own, were two representations. Now they're one.
-- The `$` that may end a list of constants or enum members makes no difference.
-  `constant A = 1, B = 2, $` and `constant A = 1, B = 2` were two representations. Now they're one.
+## Global changes
 
-## Other changes
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Every Euphoria solution will get a new representation, because Euphoria's version goes from Basic's 5 to 6.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

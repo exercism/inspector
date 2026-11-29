@@ -1,8 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for Java.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Java
 
-- The snippet keeps a `//` or `/*` inside a string, and the rest of its line. Snippet-extractor took `//` in a string for the start of a comment and cut the line there.
-  For this file, the snippet showed `String url = "http:`. Now it shows the whole line:
+These are the Java-specific changes:
+
+- **The snippet keeps a `//` or `/*` inside a string, and the rest of its line.** The original snippet extractor took `//` in a string for the start of a comment and cut the line there. For example, the snippet for this file used to show `String url = "http:`, and now shows the whole line:
   ```java
   class Leap {
       boolean isLeapYear(int year) {
@@ -11,3 +11,10 @@ Rosetta replaces `exercism/snippet-extractor` for Java.
       }
   }
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

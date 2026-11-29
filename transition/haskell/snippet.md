@@ -1,8 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for Haskell.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Haskell
 
-- The snippet skips the module header and the imports at the top of the file. Snippet-extractor skipped only the comments and pragmas above them.
-  For this file, the snippet started at `module Leap (isLeapYear) where`. Now it starts at `isLeapYear :: Integer -> Bool`:
+These are the Haskell-specific changes:
+
+- **The snippet skips the module header and the imports at the top of the file.** The original snippet extractor skipped only the comments and pragmas above them. For example, the snippet for this file used to start at `module Leap (isLeapYear) where`, and now starts at `isLeapYear :: Integer -> Bool`:
   ```haskell
   {-# LANGUAGE TupleSections #-}
   module Leap (isLeapYear) where
@@ -11,3 +11,10 @@ Rosetta replaces `exercism/snippet-extractor` for Haskell.
 
   isLeapYear :: Integer -> Bool
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

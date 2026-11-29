@@ -1,26 +1,23 @@
-Rosetta replaces Basic for Groovy, because Groovy had no representer of its own.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Groovy representer
 
-- A call without brackets shares a representation with the same call with brackets.
-- A closure after a call's brackets shares a representation with the same closure inside them.
-- `def`, `var` and leaving out `def` after `static` give the same representation.
-- Map keys with and without quotes, and the two `for` loops over a collection, give the same representation.
-- Quote styles, escapes and number spellings that give the same value give the same representation.
+Groovy had no representer of its own, so the track used Basic. These are the Groovy-specific changes from Basic:
 
-## Solutions that now share a representation
+- **A call without brackets is the same as the call with brackets.** For example, `collection.collect func` and `collection.collect(func)` used to get different representations, and now share one.
+- **A closure after a call's brackets is the same as the closure inside them.** For example, `list.inject(0) { s, x -> s + x }` and `list.inject(0, { s, x -> s + x })` now share a representation.
+- **`def`, `var` and leaving out `def` after `static` are the same.** For example, `static def colors = ["black", "brown"]` and `static colors = ["black", "brown"]` now share a representation.
+- **A map key or named argument written as a name is the same as the key in quotes.** For example, `[a: 1]` and `['a': 1]` now share a representation.
+- **The two loops over a collection are the same.** For example, `for (x : xs) { println x }` and `for (x in xs) { println x }` now share a representation.
+- **The braces around an interpolated name or property make no difference.** For example, `"a${b}"` and `"a$b"` now share a representation, and so do `"${a.b}"` and `"$a.b"`.
+- **Quote styles, escapes and number spellings that give the same value give the same representation.** The list below gives each one.
 
-- A call without brackets shares a representation with the same call with brackets.
-  `collection.collect func` and `collection.collect(func)` were two representations. Now they're one.
-- A closure written after a call's brackets shares a representation with the same closure inside them.
-  `list.inject(0) { s, x -> s + x }` and `list.inject(0, { s, x -> s + x })` were two representations. Now they're one.
-- `def` and `var` share a representation, and so do a method with `static def` and the same method with `static` alone.
-  `static def colors = ["black", "brown"]` and `static colors = ["black", "brown"]` were two representations. Now they're one.
-- A map key or named argument written as a name shares a representation with the same key in quotes.
-  `[a: 1]` and `['a': 1]` were two representations. Now they're one.
-- The two loops over a collection share a representation.
-  `for (x : xs) { println x }` and `for (x in xs) { println x }` were two representations. Now they're one.
-- The braces around an interpolated name or property make no difference.
-  `"a${b}"` and `"a$b"` were two representations. Now they're one, and so are `"${a.b}"` and `"$a.b"`.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
