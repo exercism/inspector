@@ -2,7 +2,7 @@
 
 These are the LFE-specific changes:
 
-- **The snippet skips the `defmodule` form and the `include-lib` forms at the top of the file.** The original snippet extractor only skipped the comments above them. For example, the snippet for this file used to start at `(defmodule leap`, and now starts at `(defun leap-year (year)`:
+- **The snippet skips the `defmodule` form and the `include-lib` forms at the top of the file.** The original snippet extractor only skipped the comments above them. This lets the card start with the student's own code. For example, the snippet for this file used to start at `(defmodule leap`, and now starts at `(defun leap-year (year)`:
   ```lfe
   (defmodule leap
     (export (leap-year 1)))

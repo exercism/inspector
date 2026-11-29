@@ -3,12 +3,12 @@
 Lisp Flavoured Erlang had no representer of its own, so the track used Basic, which splits the code into tokens line by line and renames nothing.
 These are the LFE-specific changes:
 
-- **Line breaks and the spaces between forms no longer matter.** Basic kept each line. For example, `(defun f (x) (+ x 1))` on one line used to get a different representation from the same function with `(+ x 1)` on its own line, and now they share one.
+- **Line breaks and the spaces between forms no longer matter.** Basic kept each line. For example, `(defun f (x) (+ x 1))` on one line used to get a different representation from the same function with `(+ x 1)` on its own line, and now they share one. LFE's reader reads both as the same form.
 - **Square and round brackets are the same**, because LFE's reader reads them the same way. For example, `(let [(x 1)] x)` and `(let ((x 1)) x)` used to get different representations, and now share one.
-- **A quote mark is the same as the form it stands for.** For example, `'ok` and `(quote ok)` used to get different representations, and now share one.
-- **`include-lib` and `include-file` make no difference**, and nor do `import` and `module-alias` inside `defmodule`, as with other imports. `export` still counts. For example, `(include-lib "lfe/include/clj.lfe")` followed by `(defun f () 1)` now shares a representation with `(defun f () 1)` on its own.
+- **A quote mark is the same as the form it stands for.** For example, `'ok` and `(quote ok)` used to get different representations, and now share one. LFE's reader reads `'ok` as `(quote ok)`.
+- **`include-lib` and `include-file` make no difference**, and nor do `import` and `module-alias` inside `defmodule`, as with other imports. `export` still counts. For example, `(include-lib "lfe/include/clj.lfe")` followed by `(defun f () 1)` now shares a representation with `(defun f () 1)` on its own. A solution that passes its tests has already loaded what it needs.
 - **An atom gets the same placeholder as a function with the same name**, because we rename by text. For example, in `(defun go () (spawn 'go))`, both `go`s get the same placeholder.
-- **The functions made by a record keep their names.** For example, `make-robot` keeps its name, and the record and its fields get placeholders.
+- **The functions made by a record keep their names.** For example, `make-robot` keeps its name, and the record and its fields get placeholders. LFE makes these names from the record's name, so the solution never writes them in a definition.
 
 ## Global changes
 
