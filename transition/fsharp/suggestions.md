@@ -1,6 +1,6 @@
 # Suggestions for F#
 
-[`transition/fsharp/representer.md`](../../../transition/fsharp/representer.md) says how Rosetta differs from the old F# representer.
+[`transition/fsharp/representer.md`](./representer.md) says how Rosetta differs from the old F# representer.
 These are changes that could improve it.
 None of them is made, because a change to F#'s own behaviour needs the maintainers to decide it.
 
