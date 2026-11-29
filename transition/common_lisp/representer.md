@@ -1,46 +1,28 @@
-Rosetta replaces `exercism/common-lisp-representer` for Common Lisp.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Common Lisp representer
 
-- Rosetta renames every name the solution defines, where the old representer only renamed `defun` functions, their parameters and the package.
-- Docstrings and the `:use` and `:export` options of `defpackage` make no difference.
-- A loop's `for` and `with` clauses keep only their variable, so their bounds make no difference.
-- More spellings of the same form share a representation, such as `'()` and `nil`.
-- Rosetta reads every Lisp file, and represents `#.` forms.
+These are the Common Lisp-specific changes:
 
-## Solutions that now share a representation
+- **Rosetta renames every name the solution defines.** These are functions, macros, methods, global variables, structures and their slots, classes with their slots and accessors, local bindings (`let`, `flet`, `labels`, `dolist`, `multiple-value-bind` and the others), loop variables and condition handlers' variables. The original representer only renamed the package, its exports, and the names and parameters of `defun`. For example, `(defun f (x) (let ((y x)) y))` and `(defun f (x) (let ((z x)) z))` used to get different representations, and now share one. So do `(defvar *a* 1)` and `(defvar *b* 1)`.
+- **Docstrings no longer matter.** The original representer recorded whether each `defun` had one. For example, `(defun f (x) "Doc." x)` and `(defun f (x) x)` now share a representation.
+- **The `:use`, `:export` and `:import-from` options of `defpackage` no longer matter**, like `require`, `export`, `import` and `use-package` forms. The original representer kept them. For example, `(defpackage :leap (:use :cl) (:export :leap-year-p))` and `(defpackage :leap (:use :common-lisp))` now share a representation.
+- **A loop's `for` and `with` clauses keep only their variable, so their bounds no longer matter.** The original representer kept the whole clause. For example, `(loop for i from 0 below n sum i)` and `(loop for i from 1 to n sum i)` now share a representation.
+- **`'()`, `'nil`, `()` and `nil` are the same, and so are `#'(lambda ...)` and `(lambda ...)`.** The original representer kept these apart. For example, `(defun f () '())` and `(defun f () nil)` now share a representation.
+- **`cl:car` and `car` are the same, and so are `:common-lisp` and `:cl`, and `#:name` and `:name`.** For example, `(defpackage #:sublist ...)` and `(defpackage :sublist ...)` now share a representation.
+- **Numbers are written as their values.** For example, `#x1F` and `31` now share a representation, and so do `2/4` and `1/2`. A float with an exponent marker other than `e`, such as `1.0d0`, keeps its text.
+- **The options left in a `defpackage` are sorted by their code.** The original representer sorted them by their keyword.
+- **Every Lisp file the student submits counts.** The original representer only read `<exercise>.lisp`. For example, a solution with `leap.lisp` and an extra `helpers.lisp`, and a solution with the same `leap.lisp` and no `helpers.lisp`, used to share a representation. Now they're different.
+- **A `#.` form now gets a representation**, like any other code. The original representer refused it, because SBCL's reader would run it. For example, `(defun f () #.(+ 1 2))` used to have no representation, and now has one.
+- **A solution with a syntax error gets Basic's representation.** The original representer gave SBCL's reader error as the representation. For example, `(defun f (x) x`, with its missing bracket, used to get a reader error, and now gets a representation that starts `basic`.
+- **A keyword gets the same placeholder as a name defined by the solution with the same text.** For example, in `(defpackage :twofer (:export :twofer))` and `(defun twofer () 1)`, `:twofer` and `twofer` get one placeholder.
 
-- Rosetta renames every name the solution defines: functions, macros, methods, global variables, structures and their slots, classes with their slots and accessors, local bindings (`let`, `flet`, `labels`, `dolist`, `multiple-value-bind` and the others), loop variables and condition handlers' variables. The old representer only renamed the package, its exports, and the names and parameters of `defun`.
-  `(defun f (x) (let ((y x)) y))` and `(defun f (x) (let ((z x)) z))` were two representations. Now they're one. So were `(defvar *a* 1)` and `(defvar *b* 1)`.
-- Docstrings make no difference. The old representer recorded whether each `defun` had one.
-  `(defun f (x) "Doc." x)` and `(defun f (x) x)` were two representations. Now they're one.
-- The `:use`, `:export` and `:import-from` options of `defpackage` make no difference, like `require`, `export`, `import` and `use-package` forms. The old representer kept them.
-  `(defpackage :leap (:use :cl) (:export :leap-year-p))` and `(defpackage :leap (:use :common-lisp))` were two representations. Now they're one.
-- A loop's `for` and `with` clauses keep only their variable, so their bounds make no difference. The old representer kept the whole clause.
-  `(loop for i from 0 below n sum i)` and `(loop for i from 1 to n sum i)` were two representations. Now they're one.
-- `'()`, `'nil`, `()` and `nil` share a representation, and so do `#'(lambda ...)` and `(lambda ...)`. The old representer kept these apart.
-  `(defun f () '())` and `(defun f () nil)` were two representations. Now they're one.
-- `cl:car` shares a representation with `car`, `:common-lisp` with `:cl`, and `#:name` with `:name`.
-  `(defpackage #:sublist ...)` and `(defpackage :sublist ...)` were two representations. Now they're one.
-- Numbers are written as their values.
-  `#x1F` and `31` were two representations. Now they're one. So were `2/4` and `1/2`. A float with an exponent marker other than `e`, such as `1.0d0`, keeps its text.
-- The options left in a `defpackage` are sorted by their code. The old representer sorted them by their keyword.
+## Global changes
 
-## Solutions that no longer share a representation
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Rosetta reads every Lisp file that the student submitted. The old representer only read `<exercise>.lisp`.
-  A solution with `leap.lisp` and an extra `helpers.lisp`, and a solution with the same `leap.lisp` and no `helpers.lisp`, were one representation. Now they're two.
-
-## Solutions that now get a representation
-
-- A `#.` form is represented like any other code. The old representer refused it, because SBCL's reader would run it.
-  `(defun f () #.(+ 1 2))` had no representation. Now it has one.
-- A solution with a syntax error, such as a missing bracket, gets Basic's representation. The old representer gave SBCL's reader error as the representation.
-  `(defun f (x) x` got a reader error. Now it gets a representation that starts `basic`.
-
-## Other changes
-
-- A keyword gets the same placeholder as a name defined by the solution with the same text.
-  In `(defpackage :twofer (:export :twofer))` and `(defun twofer () 1)`, `:twofer` and `twofer` get one placeholder.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
