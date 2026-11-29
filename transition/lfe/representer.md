@@ -1,4 +1,4 @@
-# How Rosetta differs from the Basic representation for Lisp Flavoured Erlang
+# How Rosetta differs from the original Lisp Flavoured Erlang representer
 
 Lisp Flavoured Erlang had no representer of its own, so the track used Basic, which splits the code into tokens line by line and renames nothing.
 These are the LFE-specific changes:

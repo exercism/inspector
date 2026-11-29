@@ -1,4 +1,4 @@
-# How Rosetta differs from the Basic representation for Odin
+# How Rosetta differs from the original Odin representer
 
 Odin had no representer of its own, so the track used Basic. Rouge has no Odin lexer, so Basic split the code at whitespace, dropped the `import` lines and renamed nothing.
 These are the Odin-specific changes:

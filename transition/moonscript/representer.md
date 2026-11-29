@@ -1,4 +1,4 @@
-# How Rosetta differs from the Basic representation for MoonScript
+# How Rosetta differs from the original MoonScript representer
 
 MoonScript had no representer of its own, so the track used Basic, which splits the code into tokens line by line and renames nothing.
 These are the MoonScript-specific changes:

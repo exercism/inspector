@@ -1,4 +1,4 @@
-# How Rosetta differs from the Basic representation for Lean
+# How Rosetta differs from the original Lean representer
 
 Lean had no representer of its own, so the track used Basic, which splits the code into tokens and renames nothing.
 These are the Lean-specific changes:
