@@ -6,10 +6,10 @@ Futhark had no representer of its own, so the track used Basic, which splits the
 These are the Futhark-specific changes from Basic:
 
 - **A top-level `let` and `def` are the same**, because Futhark's parser reads them the same way. `entry` and `local` stay as they are. For example, `let is_leap (y: i32): bool = ...` and `def is_leap (y: i32): bool = ...` used to get different representations, and now share one.
-- **The `in` between two `let`s no longer matters.** For example, `let a = 1 in let b = 2 in b` and `let a = 1 let b = 2 in b` now share a representation.
-- **A comma after the last item no longer matters.** For example, `[1, 2,]` and `[1, 2]` now share a representation, and so do `{a = 1,}` and `{a = 1}`.
-- **A number keeps its type suffix.** We write each number as its value, so `0x80u32` and `128u32` now share a representation, but `1i32`, `1i64` and `1` stay apart.
-- **Only `\n` escapes are read.** Any other escape keeps its spelling, and a character such as `'a'` stays apart from the string `"a"`.
+- **The `in` between two `let`s no longer matters.** For example, `let a = 1 in let b = 2 in b` and `let a = 1 let b = 2 in b` now share a representation. Futhark's parser reads both as the same code.
+- **A comma after the last item no longer matters.** For example, `[1, 2,]` and `[1, 2]` now share a representation, and so do `{a = 1,}` and `{a = 1}`. Futhark's parser ignores the comma.
+- **A number keeps its type suffix.** We write each number as its value, so `0x80u32` and `128u32` now share a representation, but `1i32`, `1i64` and `1` stay apart. Numbers of different types can behave differently, so Basic kept them apart too.
+- **Only `\n` escapes are read.** Any other escape keeps its spelling, and a character such as `'a'` stays apart from the string `"a"`. Basic kept every escape as written, and a character and a string are different types.
 
 ## Global changes
 

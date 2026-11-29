@@ -2,7 +2,7 @@
 
 These are the Futhark-specific changes:
 
-- **The snippet skips the `import` and `open` declarations at the top of the file.** The original snippet extractor kept them. For example, the snippet for this file used to start at `import "lib/github.com/diku-dk/sorts/merge_sort"`, and now starts at `def sort_scores`:
+- **The snippet skips the `import` and `open` declarations at the top of the file.** The original snippet extractor kept them. This lets the card start with the student's own code. For example, the snippet for this file used to start at `import "lib/github.com/diku-dk/sorts/merge_sort"`, and now starts at `def sort_scores`:
   ```futhark
   import "lib/github.com/diku-dk/sorts/merge_sort"
 
