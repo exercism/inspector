@@ -1,38 +1,29 @@
-Rosetta replaces `exercism/cpp-representer` for C++.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original C++ representer
 
-- Library functions and methods keep their names, so `s.size()` and `s.length()` no longer share a representation.
-- Operator words, `class` and `typename` in a template, and braces around a single statement make no difference.
-- `using namespace std;` makes no difference.
-- `#define`s, and include guards written with `#if !defined`, now make a difference.
-- Brackets that only group still make a difference.
+These are the C++-specific changes:
 
-## Solutions that now share a representation
+- **Operator words and their symbols are the same.** For example, `return a and not b;` and `return a && !b;` used to get different representations, and now share one.
+- **`class` and `typename` in a template parameter are the same.** For example, `template <class T>` and `template <typename T>` now share a representation.
+- **Braces around the body of an `if`, `else` or loop no longer matter if the body is a single statement**, and `else if` is the same as `else { if ... }`. For example, `if (a) return 1;` and `if (a) { return 1; }` now share a representation.
+- **Each string is written as its value, and strings written next to each other are joined.** For example, `return "a" "b";` and `return "ab";` now share a representation, and so do `R"(a\n)"` and `"a\\n"`.
+- **Each integer that fits in an int, and each decimal without a suffix, is written as its value.** For example, `return 1'000;`, `return 0x3E8;` and `return 1000;` used to get three representations, and now share one.
+- **`using namespace std;` and `using std::string;` outside a class no longer matter**, because they only make names available. A `using` in a class, such as `using B::B;`, stays. For example, `using namespace std;` followed by `string f()`, and `string f()` on its own, now share a representation.
+- **Library functions and methods keep their names.** The original representer replaced every name with a placeholder, apart from the name after `std::`. For example, `return s.size();` and `return s.length();` used to share a representation. Now they're different.
+- **`#define`s, and every `#if`, `#ifdef` and `#ifndef` other than an include guard, now make a difference**, because they change the code. The original representer dropped every preprocessor line. For example, `#define N 3` followed by `return N;`, and `return 3;`, used to share a representation. Now they're different.
+- **An include guard written as `#if !defined(LEAP_H)` stays**, so it no longer shares a representation with `#ifndef LEAP_H` or `#pragma once`. For example, a header wrapped in `#if !defined(TWO_FER_H)` and the same header wrapped in `#ifndef TWO_FER_H` used to share a representation. Now they're different.
 
-- Operator words share a representation with their symbols.
-  `return a and not b;` and `return a && !b;` were two representations. Now they're one.
-- `class` and `typename` in a template parameter make no difference.
-  `template <class T>` and `template <typename T>` were two representations. Now they're one.
-- Braces around the body of an `if`, `else` or loop make no difference when the body is a single statement, and `else if` shares a representation with `else { if ... }`.
-  `if (a) return 1;` and `if (a) { return 1; }` were two representations. Now they're one.
-- Each string is written as its value, and strings written next to each other are joined.
-  `return "a" "b";` and `return "ab";` were two representations. Now they're one. So were `R"(a\n)"` and `"a\\n"`.
-- Each integer that fits in an int, and each decimal without a suffix, is written as its value.
-  `return 1'000;`, `return 0x3E8;` and `return 1000;` were three representations. Now they're one.
-- `using namespace std;` and `using std::string;` outside a class make no difference, because they only make names available. A `using` in a class, such as `using B::B;`, stays.
-  `using namespace std;` followed by `string f()`, and `string f()` on its own, were two representations. Now they're one.
-## Solutions that no longer share a representation
+## Global changes
 
-- Library functions and methods keep their names. The old representer replaced every name with a placeholder, apart from the name after `std::`.
-  `return s.size();` and `return s.length();` were one representation. Now they're two.
-- `#define`s, and every `#if`, `#ifdef` and `#ifndef` other than an include guard, stay, because they change the code. The old representer dropped every preprocessor line.
-  `#define N 3` followed by `return N;`, and `return 3;`, were one representation. Now they're two.
-- An include guard written as `#if !defined(LEAP_H)` stays, so it no longer shares a representation with `#ifndef LEAP_H` or `#pragma once`.
-  A header wrapped in `#if !defined(TWO_FER_H)` and the same header wrapped in `#ifndef TWO_FER_H` were one representation. Now they're two.
-## Solutions that still get two representations
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Brackets that only group still make a difference, as they did before.
-  `return (a * b) + 1;` and `return a * b + 1;` get two representations.
+- We strip comments and imports.
+- We normalise names, quote style and number spelling.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
+
+One of the README's global changes doesn't apply to C++:
+
+- **Brackets that only group still make a difference**, as they did before. For example, `return (a * b) + 1;` and `return a * b + 1;` get different representations.
 
 ## Spellings that share a representation
 
