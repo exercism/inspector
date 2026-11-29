@@ -18,3 +18,14 @@ module GoStages
   # The source as the body of a function.
   def in_function(body) = "package p\n\nfunc F() {\n#{body}\n}\n"
 end
+
+# Runs Go's analysis for an exercise, for the tests of its checks.
+module GoAnalysis
+  # Each comment as its key, with its params if it has any.
+  def comments(slug, source)
+    analysis = Rosetta::Generate.("go", { "solution.go" => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]
+    raise analysis.inspect unless analysis[:comments]
+
+    analysis.fetch(:comments).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+  end
+end
