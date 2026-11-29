@@ -45,7 +45,7 @@ module ToyLanguage
       found
     end
 
-    def function_name(method) = method.children.first.text
+    def function_name(method) = method[:name].text
   end
 
   class Guarded < Rosetta::Engine::ExerciseAnalysis
@@ -100,7 +100,8 @@ class ExerciseAnalysisTest < Minitest::Test
     good = "def greet(n)\n  n\nend\ndef shout(n)\n  greet(n).upcase\nend"
     assert_empty declared(good)
     assert_equal ["toy.no_puts"], declared("def greet(n)\n  puts(n)\nend")
-    assert_equal ["toy.reuse", "toy.upcase"], declared("def shout(n)\n  n\nend")
+    assert_equal ["toy.reuse"], declared("def shout(n)\n  n.upcase\nend")
+    assert_equal ["toy.upcase"], declared("def shout(n)\n  greet(n)\nend")
     assert_equal(["toy.constant"], declared("def greet(n)\n  n + 42\nend\nX = 42"))
     assert_empty declared("X = 42")
   end
