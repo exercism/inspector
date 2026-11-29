@@ -1,6 +1,6 @@
 # Suggestions for GDScript
 
-[`transition/gdscript/representer.md`](../../../transition/gdscript/representer.md) says how Rosetta differs from the old GDScript representer.
+[`transition/gdscript/representer.md`](./representer.md) says how Rosetta differs from the old GDScript representer.
 These are changes that could improve it.
 None of them is made, because a change to GDScript's own behaviour needs the maintainers to decide it.
 
