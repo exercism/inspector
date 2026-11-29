@@ -26,10 +26,6 @@ The following comments now fire on different solutions:
 
 `java.annalyns-infiltration.avoid_comparison_with_literal` also covers `!=`. For example, `return knightIsAwake != true;` used to get no comment, and now gets this one.
 
-### Regressions
-
-Students no longer get `java.annalyns-infiltration.some_parentheses_are_redundant`, because the analysis's tree drops brackets that only group. For example, `return knightIsAwake || (archerIsAwake && prisonerIsAwake);` used to get the comment, and now doesn't.
-
 ## Hamming
 
 ### Changes
