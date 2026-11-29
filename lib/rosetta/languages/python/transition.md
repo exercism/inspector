@@ -34,7 +34,26 @@ Python's parser reads each of these pairs as the same program, so Rosetta gives 
 
 ## Analysis
 
-This service doesn't make Python analyses yet, so there is nothing to compare with the old analyzer (`exercism/python-analyzer`).
+The analysis replaces the old Python analyzer (`exercism/python-analyzer`).
+The old analyzer had rules of its own only for two-fer, and ran Pylint on every exercise.
+The analysis has the two-fer rules below, with the same comment keys, and doesn't run Pylint.
+Every solution passes its tests, so the analysis leaves out the comments that only fire on failing code.
+
+These two-fer rules are ported with changes:
+
+- `no_def_arg` is actionable, where it was essential, because a solution with `*args` can pass the tests. It fires if `two_fer` itself has no default value. The old analyzer accepted a default value on any function in the file.
+- `simple_concat` fires on `+` with a string on one side, and `percent_formatting` fires on `%` with a string on the left. The old analyzer fired on every `+` and `%`, so `1 + 2` and `n % 3` got the comments too.
+- `simple_concat` and `percent_formatting` appear at most once each. The old analyzer added a copy of the comment for each `+` or `%`.
+- `conditionals` is ported as it was. It fires on any `if` statement in the file, and a conditional expression (`a if b else c`) gets no comment.
+
+These rules are left out:
+
+- `python.general.malformed_code` fires when the file can't be read or doesn't parse. The analysis gives the error `parse_error` in its place.
+- `python.two-fer.no_method` and `python.two-fer.no_return` fire only on solutions that fail the tests.
+- `python.two-fer.wrong_def_arg` fires on any default value other than `"you"`, as an essential comment. A solution with `name=None` and a conditional passes the tests, and `conditionals` already comments on it.
+- `python.general.general_recommendations` lists ten general Python tips, and fires when Pylint finds nothing to say.
+- The `python.pylint.*` comments are Pylint's own messages.
+- The old analyzer gave each solution a status (approved, or referred to a mentor), and the website no longer reads it. It approved two-fer solutions that used `str.format` or an f-string, and the analysis gives these no comment.
 
 ## Snippet
 
