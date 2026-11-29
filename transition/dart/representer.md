@@ -4,8 +4,8 @@ Dart had no representer of its own, so the track used Basic. These are the Dart-
 
 - **Line breaks no longer make a difference.** For example, `bool f(int y) { return y > 1; }` on one line and the same function with its `{` on a line of its own used to get different representations, and now share one.
 - **Rosetta renames every name the solution defines.** Basic renamed none.
-- **`export` directives make no difference, as imports make none.** Basic dropped only the imports. For example, `export 'src/a.dart';` followed by `int x = 1;` and `int x = 1;` on its own used to get different representations, and now share one.
-- **Braces around a name in a string make no difference.** For example, `'Hi $name'` and `'Hi ${name}'` now share a representation.
+- **`export` directives make no difference, as imports make none.** Basic dropped only the imports. For example, `export 'src/a.dart';` followed by `int x = 1;` and `int x = 1;` on its own used to get different representations, and now share one. An `export` only makes names available to other files, so it doesn't change how the solution works.
+- **Braces around a name in a string make no difference.** For example, `'Hi $name'` and `'Hi ${name}'` now share a representation. Dart reads both as the same string.
 - **Every Dart solution will get a new representation**, because Dart's version goes from Basic's 5 to 6.
 
 ## Global changes
