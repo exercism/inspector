@@ -13,7 +13,9 @@ module Rosetta::Languages::JavaScript::Analysis
     # numbers in LARGE_NUMBER, which have a comment of their own.
     BILLION = ["1e9", "10 ** 9", "Math.pow(10, 9)"].freeze
     GIGASECOND = ["1e12", "10 ** 12", "Math.pow(10, 12)",
-                  *BILLION.flat_map { |billion| ["#{billion} * 1000", "1000 * #{billion}"] }].freeze
+                  *BILLION.flat_map do |billion|
+                    ["#{billion} * 1000", "1000 * #{billion}", "(#{billion}) * 1000", "1000 * (#{billion})"]
+                  end].freeze
 
     # new Date(date.valueOf() + GIGASECOND)
     guard_avoids! "{{_}}.valueOf()", in: "gigasecond", comment: "javascript.gigasecond.dont_use_date_value",
