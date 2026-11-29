@@ -1,24 +1,32 @@
 # How Rosetta differs from the tools it replaces
 
-Rosetta replaces three tools for each track: the track's representer, its analyzer and `exercism/snippet-extractor`.
-This folder says how each of Rosetta's outputs differs from the tool it replaces, so that maintainers can see what will change for their students.
-Each language has a folder here, named after its folder in [`lib/rosetta/languages/`](../lib/rosetta/languages/), such as [`ruby/`](./ruby/).
-The folder holds `representer.md` and `snippet.md`, and `analyzer.md` if the track had an analyzer or has an analysis now.
-If a track had no representer of its own, its `representer.md` compares Rosetta with Basic, the token-based representation that the track used before.
+Rosetta replaces three tools:
+- Track representers
+- Track analyzer
+- Our global snippet extractor
+
+This `transition` folder explains any student-facing differences from those tools, so that the authors of the original tools can understand anything that's changed. In general, for this first version, we've aimed to keep things as close as possible, with the exceptions of:
+- Fixing bugs
+- Making global uncontroversial improvements
+
+Each language has a subfolder here, which contains `representer.md` and `snippet.md`, and `analyzer.md` if the track had an analyzer or has an analysis now. If a track had no representer of its own, its `representer.md` compares Rosetta with Basic, the token-based representation that the track used before.
 
 This file lists the differences that apply to every language.
 Each language's files list only that language's own differences.
 
-## In short
+## Global Clanges
 
-- **Representer:** comments, imports, names, quote style, number spelling and grouping brackets no longer change a representation.
-- **Representer:** a solution that doesn't parse still gets a representation, from Basic.
-- **Analyzer:** comments only cover what helps a solution that passes its tests. Failing-only, exemplar-shape, exemplar-celebration and linter comments are gone.
-- **Analyzer:** a solution can get several comments, each with a type. An essential comment ends the analysis.
+## Summary
+
+- **Representer:** We strip comments and imports, normalise names, quote style, number spelling and grouping brackets.
+- **Analyzer:** We've removed comments on failing solutions (never shown to students) and exemplar-matching celebratory comments (we'll do this globally at the website level instead).
+- **Analyzer:** a solution can a single essential comment or several other comments comments (analyzers were split on this, but this was the desired original behaviour).
 - **Analyzer:** only the solution's main file is analysed.
-- **Snippet:** every comment is removed, on every track.
+- **Snippet:** Comment are always removed.
 
-## Representer
+### Representer
+
+As a reminder, the purpose of representations is to group solutions that are materially the same in approach and technique. These can then have comments written applied to anyone that submits something in this pattern, and the comments should be about the approach/techniques. Representations are **not** intended to suggest that two solutions are **identical**. There might be valid feedback a mentor would give to one but not the other (e.g. we might normalised `x == false`, which could be better written as `!x` in a language), but we do not care about that from the perspective of representations - we care about the bigger picture of a solution. Because all solutions that reach this point pass the tests, we know that the student's code is functional, even if not fully optimal.
 
 ### Solutions that now share a representation
 
@@ -31,7 +39,7 @@ Each language's files list only that language's own differences.
 - In a language with several ways to quote a string, the quotes make no difference, and nor does an escape that stands for an ordinary character.
   In Ruby, `'you'` and `"you"` get one representation, and so do `"a\sb"` and `"a b"`.
 - In a language with several ways to write a number, the spelling makes no difference, as long as the language reads both spellings as the same value of the same type.
-  In Ruby, `1_000`, `1000` and `0x3E8` get one representation, and `1000` and `1000.0` get two.
+  For example, in Ruby, `1_000`, `1000` and `0x3E8` get one representation, and `1000` and `1000.0` get two.
 - Brackets that only group make no difference.
   In Ruby, `x = (a * b) + c` and `x = a * b + c` were two representations. Now they're one.
 - The names and order of the files make no difference. Rosetta reads every file with the language's extension, apart from test and config files, and joins them in an order set by their code.
@@ -41,8 +49,7 @@ Each language's files list only that language's own differences.
 
 ### Solutions that now get a representation
 
-- If a solution doesn't parse, it gets Basic's representation, so it still shares a representation with the solutions that differ from it only in comments and spacing. Basic splits the code into tokens and renames nothing, and its representation starts with a line that says `basic`.
-  In Ruby, a file that the grammar rejects, such as `def x(`, gets a representation that starts `basic`.
+- If a solution doesn't parse, it gets a representation from our "Basic" representation. This is a fallback in case our parsers are buggy or out of date. It's a rare case, as solutions pass the tests to get to this point.
 
 ### Solutions that get no representation
 
