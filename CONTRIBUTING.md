@@ -317,7 +317,7 @@ Record a language-specific difference in the language's file when you make it.
 Update a comment whenever the code below it changes.
 Write every comment by the rules in "Writing comments and docs" below.
 
-Put a blank line above a comment that describes the code below it, so each comment and its code read as one unit. The comment needs no blank line when it's the first thing in a method, class, module or block, follows another comment, or follows `private`. Rubocop checks this with `Rosetta/EmptyLineBeforeComment` (in `rubocop/cop/rosetta/`) and can fix it with `bundle exec rubocop -a`.
+Put a blank line above a comment that describes the code below it, so each comment and its code read as one unit. The comment needs no blank line when it's the first thing in a method, class, module or block, follows another comment, or follows `private`. Rubocop checks this with `Rosetta/EmptyLineBeforeComment` (in `.rubocop/`) and can fix it with `bundle exec rubocop -a`.
 
 ### GenerateAST's declarations
 

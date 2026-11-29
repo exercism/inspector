@@ -1,33 +1,24 @@
-Rosetta replaces `exercism/ruby-representer` for Ruby.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Ruby representer
 
-## Solutions that now share a representation
+These are the Ruby-specific changes:
 
-- The order of the methods and other code inside a class or module makes no difference.
-  `class A; def a = 1; def b = 2; end` and `class A; def b = 2; def a = 1; end` were two representations. Now they're one.
-- The order of the keys in a hash makes no difference.
-  `x = {a: 1, b: 2}` and `x = {b: 2, a: 1}` were two representations. Now they're one.
-- A method marked with `private def` shares a representation with the same method below a `private` line, and the same goes for `protected` and `public`.
-  `private def a = 1` and `private` followed by `def a = 1`, inside a class, were two representations. Now they're one.
+- **The order of methods in a class or module no longer matters.** For example, `class A; def a = 1; def b = 2; end` and `class A; def b = 2; def a = 1; end` used to get different representations, and now share one.
+- **The order of keys in a hash no longer matters.** For example, `x = {a: 1, b: 2}` and `x = {b: 2, a: 1}` now share a representation.
+- **`private def` and a `private` line are the same.** `private def a = 1` and `private` followed by `def a = 1` now share a representation, and the same goes for `protected` and `public`.
+- **Every Ruby file the student submits counts.** The original representer only read the files listed in the exercise's `.meta/config.json`, so a solution with an extra `helper.rb` used to share a representation with one without it. Now they're different.
+- **`|a,|` and `|a|` are now different**, because `|a,|` takes an array's first element. `pairs.map { |a,| a }` and `pairs.map { |a| a }` used to share a representation.
+- **Rare escapes keep their spelling.** We only read the escapes used in real solutions (`\n`, `\t`, `\s`, `\e`, `\0`, `\\`, `\"`, `\'` and `\#`), so `x = "\x41"` and `x = "A"` no longer share a representation.
+- **`f.(x)` now gets a representation**, the same as `f.call(x)`. The original representer crashed on it.
+- **Methods made by `attr_reader`, `attr_writer` and `attr_accessor` keep their names.** In `attr_reader :size` and `def area = size * 2`, the original representer replaced `size` in `area` with a placeholder. Now `size` stays. The groups are the same as before, because the original representer kept the name in `attr_reader :size` too.
 
-## Solutions that no longer share a representation
+## Global changes
 
-- Rosetta reads every Ruby file that the student submitted. The old representer only read the files listed in `files.solution` in the exercise's `.meta/config.json`.
-  A solution with `leap.rb` and an extra `helper.rb`, and a solution with the same `leap.rb` and no `helper.rb`, were one representation. Now they're two.
-- `|a,|` and `|a|` in a block's parameters are now different, because `|a,|` takes an array's first element.
-  `pairs.map { |a,| a }` and `pairs.map { |a| a }` were one representation. Now they're two.
-- Rosetta reads only the escapes used in real solutions: `\n`, `\t`, `\s`, `\e`, `\0`, `\\`, `\"`, `\'` and `\#`. Any other escape keeps its spelling.
-  `x = "\x41"` and `x = "A"` were one representation. Now they're two.
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-## Solutions that now get a representation
-
-- A solution that calls a lambda or proc with `.()` now gets a representation. The old representer crashed on it.
-  `f.(x)` had no representation. Now it shares one with `f.call(x)`.
-
-## Other changes
-
-- The methods defined with `attr_reader`, `attr_writer` and `attr_accessor` keep their names, because these are calls and a call defines no name. The old representer replaced the calls to such a method with a placeholder, but kept the name in `attr_reader :size`, so the groups stay the same.
-  In `attr_reader :size` and `def area = size * 2`, the old representer replaced `size` in `area` with a placeholder. Now `size` stays.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

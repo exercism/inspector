@@ -1,10 +1,8 @@
-Rosetta replaces `exercism/snippet-extractor` for Ruby.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Ruby
 
-## What the snippet leaves out
+These are the Ruby-specific changes:
 
-- The snippet skips the `require_relative` statements at the top of the file, as well as the `require` statements. Snippet-extractor stopped at the first `require_relative`.
-  For this file, the snippet started at `require_relative "helper"`. Now it starts at `class Year`:
+- **The snippet skips every `require_relative` at the top of the file, as well as every `require`.** The original snippet extractor stopped at the first `require_relative`. For example, the snippet for this file used to start at `require_relative "helper"`, and now starts at `class Year`:
   ```ruby
   require "set"
   require_relative "helper"
@@ -12,8 +10,7 @@ Rosetta replaces `exercism/snippet-extractor` for Ruby.
   class Year
   end
   ```
-- The snippet skips the `require` statements after a `=begin` comment at the top of the file. Snippet-extractor skipped the comment and stopped at the `require`.
-  For this file, the snippet started at `require "date"`. Now it starts at `class Year`:
+- **The snippet skips a `require` after a `=begin` comment.** The original snippet extractor skipped the comment, then stopped at the `require`. For example, the snippet for this file used to start at `require "date"`, and now starts at `class Year`:
   ```ruby
   =begin
   Leap years.
@@ -23,3 +20,10 @@ Rosetta replaces `exercism/snippet-extractor` for Ruby.
   class Year
   end
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

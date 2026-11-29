@@ -2,7 +2,7 @@ plugins:
   - rubocop-performance
 
 require:
-  - ./rubocop/cop/rosetta/empty_line_before_comment
+  - ./.rubocop/empty_line_before_comment
 
 AllCops:
   NewCops: disable
@@ -109,6 +109,6 @@ Style/ClassAndModuleChildren:
   Enabled: false
 
 # A comment describes the code below it, so it needs a blank line above it
-# (see rubocop/cop/rosetta/empty_line_before_comment.rb).
+# (see .rubocop/empty_line_before_comment.rb).
 Rosetta/EmptyLineBeforeComment:
   Enabled: true
