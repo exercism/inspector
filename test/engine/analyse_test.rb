@@ -14,8 +14,9 @@ class AnalyseTest < Minitest::Test
     assert_equal(["ruby.leap.std_lib"], analyse("leap", files).map { |comment| comment[:comment] })
   end
 
-  def test_an_exercise_without_an_analysis_gets_no_comments
-    assert_empty analyse("bob", { "bob.rb" => "def x(" })
+  def test_an_exercise_without_its_own_analysis_gets_the_general_one
+    comments = analyse("bob", { "bob.rb" => "class Bob\n  def self.hey(x)\n    return x\n  end\nend\n" })
+    assert_equal(["ruby.general.explicit_return"], comments.map { |comment| comment[:comment] })
   end
 
   def test_a_main_file_that_does_not_parse_cannot_be_analysed

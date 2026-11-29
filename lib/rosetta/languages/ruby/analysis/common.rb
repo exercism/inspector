@@ -34,19 +34,22 @@ module Rosetta::Languages::Ruby::Analysis
     def check_for_leftover_scaffolding!
       leftover = source.match?(/^\s*#\s*raise\b/) ||
                  contains?(tree, "debug {{...}}") ||
-                 tree.named_children.any? { |node| !%w[class module].include?(node.type) }
+                 tree.named_children.any? { |node| !%w[class module].include?(node.type) && !require?(node) }
       actionable!("ruby.general.leftover_scaffolding") if leftover
     end
 
     # `self.prep(layers)` inside the class works the same as `prep(layers)`.
-    # A setter (`self.name = x`) needs `self`, so it doesn't count.
+    # A setter (`self.name = x`) and `self.class` need `self`, so they don't
+    # count.
     def check_for_self_before_method_call!
       calls = count(tree, "self.{{_}}({{...}})", "self.{{_}}")
-      setters = count(tree, "self.{{_}} = {{_}}")
-      informative!("ruby.general.self_before_method_call") if calls > setters
+      needed = count(tree, "self.{{_}} = {{_}}") + source.scan(/\bself\.class\b/).size
+      informative!("ruby.general.self_before_method_call") if calls > needed
     end
 
     ### Questions ###
+
+    def require?(node) = matches?(node, "require {{_}}", "require_relative {{_}}")
 
     def all_functions
       found = []

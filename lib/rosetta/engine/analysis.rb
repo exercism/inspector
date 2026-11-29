@@ -8,9 +8,11 @@ module Rosetta::Engine
   # for each exercise, such as `analysis/two_fer/` for two-fer. The folder's
   # `spec.rb` holds the exercise's analysis, such as Ruby::Analysis::TwoFer
   # (see ExerciseAnalysis), and its `comments/` folder holds the text of
-  # each comment.
+  # each comment. An exercise without a folder gets the language's
+  # GeneralExercise, in `analysis/general_exercise.rb`, which holds the
+  # checks that suit any exercise.
   class Analysis
-    SHARED_FILES = { Normalise: "normalise", Common: "common" }.freeze
+    SHARED_FILES = { Normalise: "normalise", Common: "common", GeneralExercise: "general_exercise" }.freeze
 
     class << self
       # Ruby calls this when a language defines its Analysis::Spec. The
@@ -42,10 +44,14 @@ module Rosetta::Engine
       def exercises = @exercises ||= {}
 
       # The analysis of the exercise, such as Ruby::Analysis::TwoFer for
-      # two-fer, or nil if the exercise has none.
+      # two-fer. An exercise without its own analysis gets the language's
+      # GeneralExercise, or nil if the language has none.
       def analysis_for(exercise_slug)
+        analyses = Rosetta::Engine.output_module(self)
         name = exercises[exercise_slug]
-        name && Rosetta::Engine.output_module(self).const_get(name, false)
+        return analyses.const_get(name, false) if name
+
+        analyses.const_get(:GeneralExercise, false) if analyses.const_defined?(:GeneralExercise, false)
       end
 
       # Runs the analysis's stage with this name on the tree, and returns

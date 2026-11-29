@@ -12,9 +12,8 @@ class AnalysisTest < Minitest::Test
   def test_finds_the_analysis_of_an_exercise_by_its_slug
     assert_equal Ruby::Analysis::TwoFer, Ruby::Analysis::Spec.analysis_for("two-fer")
     assert_equal Ruby::Analysis::HighScores, Ruby::Analysis::Spec.analysis_for("high-scores")
-    assert_nil Ruby::Analysis::Spec.analysis_for("bob")
-    assert_nil Ruby::Analysis::Spec.analysis_for("normalise")
-    assert_nil Ruby::Analysis::Spec.analysis_for("exercise-analysis")
+    assert_equal Ruby::Analysis::GeneralExercise, Ruby::Analysis::Spec.analysis_for("bob")
+    assert_equal Ruby::Analysis::GeneralExercise, Ruby::Analysis::Spec.analysis_for("normalise")
   end
 
   def test_rejects_a_version_out_of_range

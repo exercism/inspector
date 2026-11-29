@@ -47,12 +47,14 @@ class RubyLasagnaAnalysisTest < Minitest::Test
   def test_self_before_a_method_call
     assert_equal ["ruby.general.self_before_method_call"], analyse("def remaining(actual)\n  self.other(actual)\nend")
     assert_empty analyse("def name=(value)\n  self.name = value\nend")
+    assert_empty analyse("def kind\n  self.class.name\nend")
   end
 
   def test_leftover_scaffolding
     assert_equal ["ruby.general.leftover_scaffolding"],
       comments("lasagna", "class Lasagna\n  def remaining(actual)\n    # raise 'Please implement'\n    40 - actual\n  end\nend\n")
     assert_equal ["ruby.general.leftover_scaffolding"], comments("lasagna", "class Lasagna\nend\n\nputs Lasagna.new\n")
+    assert_empty comments("lasagna", "require \"date\"\n\nclass Lasagna\nend\n")
   end
 
   private

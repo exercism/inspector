@@ -22,7 +22,7 @@ class ProcessRequestTest < Minitest::Test
 
   def test_returns_each_output_asked_for
     body = JSON.parse(request(track_slug: "ruby", outputs: %w[analysis representation],
-      solution_files: { "a.rb" => "x = 1" })[:body])
+      solution_files: { "a.rb" => "class A\nend\n" })[:body])
     assert_equal %w[analysis representation], body.keys
     assert_equal({ "comments" => [], "version" => Rosetta::Languages::Ruby::Analysis::Spec.version }, body["analysis"])
     refute_nil body["representation"]["representation"]
