@@ -11,7 +11,7 @@ These are the ReScript-specific changes from Basic:
 - **A guard written with `when` is the same as one written with `if`.** For example, `| n when n > 1 => 1` and `| n if n > 1 => 1` now share a representation.
 - **A string is written as its value, and template strings stay apart.** Its `\n`, `\t`, `\r`, `\b`, `\\`, `\"` and `\'` escapes are read, so `"a\tb"` and a string holding a real tab now share a representation. Any other escape stays as it is written. A template string such as `` `hi` `` stays apart from `"hi"`, because ReScript's parser marks it as different, and a character stays apart from a string.
 - **A number is written as its value, and a BigInt keeps its text.** For example, `0xFF` and `255` now share a representation, and so do `1.` and `1.0`. An integer stays apart from a float, and a BigInt such as `10n` keeps its text.
-- **Only `.res` files count.** We ignore any `.resi` interface file.
+- **Only `.res` files count.** We ignore any `.resi` interface file. An interface file only lists what the `.res` file defines, so it says nothing about the approach.
 
 ## Global changes
 

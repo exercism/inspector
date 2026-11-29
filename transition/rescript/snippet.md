@@ -9,7 +9,7 @@ These are the ReScript-specific changes:
 
   let isLeapYear = year => mod(year, 4) == 0
   ```
-- **The snippet keeps an `open` further down the file.** The original snippet extractor removed every `open` and the rest of its line, wherever it was. For example, `open Array` inside a function used to be left out, and now shows.
+- **The snippet keeps an `open` further down the file.** The original snippet extractor removed every `open` and the rest of its line, wherever it was. For example, `open Array` inside a function used to be left out, and now shows. An `open` inside a function changes which names that code uses, so the snippet shows it.
 - **The snippet keeps `//` inside a string.** The original snippet extractor read it as the start of a comment, and cut the rest of the line. For example, `let url = "https://exercism.org"` used to show as `let url = "https:`, and now shows in full.
 
 ## Global changes
