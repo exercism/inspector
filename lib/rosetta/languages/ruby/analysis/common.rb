@@ -1,6 +1,6 @@
 # docs/analysis.md defines the helpers in this file.
 module Rosetta::Languages::Ruby::Analysis
-  class ExerciseAnalysis < Rosetta::Engine::ExerciseAnalysis
+  class Common < Rosetta::Engine::ExerciseAnalysis
     private
     ### Checks ###
 

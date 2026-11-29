@@ -1,7 +1,7 @@
 # docs/analysis.md defines the helpers in this file.
 # The tests create a HighScores with a list of scores, and call its methods.
 module Rosetta::Languages::Ruby::Analysis
-  class HighScores < ExerciseAnalysis
+  class HighScores < Common
     METHODS = ["def initialize(scores); @scores = scores; end",
                "def personal_best; scores.max; end",
                "def latest; scores.last; end",

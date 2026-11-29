@@ -1,7 +1,7 @@
 # docs/analysis.md defines the helpers in this file.
 # The tests call Acronym.abbreviate with a phrase.
 module Rosetta::Languages::Ruby::Analysis
-  class Acronym < ExerciseAnalysis
+  class Acronym < Common
     def call
       check_for_block_that_only_calls_chr!
     end

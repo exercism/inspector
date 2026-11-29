@@ -1,7 +1,7 @@
 # docs/analysis.md defines the helpers in this file.
 # The tests call Year.leap? with a year.
 module Rosetta::Languages::Ruby::Analysis
-  class Leap < ExerciseAnalysis
+  class Leap < Common
     def call
       check_for_standard_library!
     end

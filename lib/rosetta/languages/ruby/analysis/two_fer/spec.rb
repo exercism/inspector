@@ -1,7 +1,7 @@
 # docs/analysis.md defines the helpers in this file.
 # The tests call TwoFer.two_fer with a name and without one.
 module Rosetta::Languages::Ruby::Analysis
-  class TwoFer < ExerciseAnalysis
+  class TwoFer < Common
     # Each check can end the analysis with an essential comment, so a check
     # only runs if the checks before it let the solution through.
     def call

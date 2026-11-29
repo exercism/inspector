@@ -4,11 +4,13 @@ module Rosetta::Engine
   # settings are a class called Spec that subclasses this one, such as
   # Ruby::Analysis::Spec, and declare the analysis's version. Beside the
   # Spec are a Normalise stage that only the analysis runs, the language's
-  # ExerciseAnalysis with the helpers shared by every exercise, and one
-  # analysis for each exercise, such as Ruby::Analysis::TwoFer in
-  # `analysis/two_fer.rb` for two-fer (see ExerciseAnalysis).
+  # Common class with the helpers shared by every exercise, and a folder
+  # for each exercise, such as `analysis/two_fer/` for two-fer. The folder's
+  # `spec.rb` holds the exercise's analysis, such as Ruby::Analysis::TwoFer
+  # (see ExerciseAnalysis), and its `comments/` folder holds the text of
+  # each comment.
   class Analysis
-    SHARED_FILES = { Normalise: "normalise", ExerciseAnalysis: "exercise_analysis" }.freeze
+    SHARED_FILES = { Normalise: "normalise", Common: "common" }.freeze
 
     class << self
       # Ruby calls this when a language defines its Analysis::Spec. The
@@ -17,10 +19,10 @@ module Rosetta::Engine
       def inherited(spec)
         super
         folder = File.join(Rosetta::Engine.folder_of(Rosetta::Engine.language_module(spec)), "analysis")
-        files = Dir[File.join(folder, "*.rb")].map { |path| File.basename(path, ".rb") } - SHARED_FILES.values - ["spec"]
-        files.each { |file| spec.exercises[file.tr("_", "-")] = class_name(file) }
+        exercises = Dir[File.join(folder, "*", "spec.rb")].map { |path| File.basename(File.dirname(path)) }
+        exercises.each { |exercise| spec.exercises[exercise.tr("_", "-")] = class_name(exercise) }
         AutoloadFiles.(Rosetta::Engine.output_module(spec), folder,
-          SHARED_FILES.merge(files.to_h { |file| [class_name(file), file] }))
+          SHARED_FILES.merge(exercises.to_h { |exercise| [class_name(exercise), "#{exercise}/spec"] }))
       end
 
       # The Spec of the language, such as Ruby::Common::Spec.
