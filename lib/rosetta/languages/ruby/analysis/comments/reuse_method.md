@@ -1,1 +1,1 @@
-`%{method}` works something out again that `%{helper}` already does. Calling `%{helper}` from `%{method}` keeps the rule in one place, so a change to it only needs making once.
+Your `%{method}` method does the same thing as the `%{helper}` method already does. Rather than duplicating code, you could call `%{helper}` from `%{method}` to keep the logic in one place.
