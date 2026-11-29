@@ -9,9 +9,18 @@ module Rosetta::Languages::JavaScript::Analysis
     # source.
     LARGE_NUMBER = /(?<![\w.])(1000000000000|1000000000 \* 1000|1000 \* 1000000000|1000 \* 1000 \* 1000)(?![\w.])/
 
+    # The readable ways to write a gigasecond. The patterns also match the
+    # numbers in LARGE_NUMBER, which have a comment of their own.
+    BILLION = ["1e9", "10 ** 9", "Math.pow(10, 9)"].freeze
+    GIGASECOND = ["1e12", "10 ** 12", "Math.pow(10, 12)",
+                  *BILLION.flat_map { |billion| ["#{billion} * 1000", "1000 * #{billion}"] }].freeze
+
     # new Date(date.valueOf() + GIGASECOND)
     guard_avoids! "{{_}}.valueOf()", in: "gigasecond", comment: "javascript.gigasecond.dont_use_date_value",
                   type: :essential
+
+    # export { gigasecond }
+    guard_export_inline! "gigasecond", comment: "javascript.gigasecond.export_inline"
 
     def call
       check_signature!
@@ -19,6 +28,7 @@ module Rosetta::Languages::JavaScript::Analysis
       check_for_variable_constant!
       check_for_date_parse!
       check_for_seconds!
+      check_for_number_in_function!
     end
 
     private
@@ -60,9 +70,36 @@ module Rosetta::Languages::JavaScript::Analysis
       end
     end
 
+    # A constant at the top of the file names the gigasecond once, outside
+    # the function.
+    #   const gigasecond = (date) => new Date(date.getTime() + 10 ** 12);
+    #   const gigasecond = (date) => { const GIGASECOND = 10 ** 12; ... };
+    def check_for_number_in_function!
+      number = gigasecond_numbers.first
+      return unless number
+
+      constant = local_variables(entry).find { |declarator| gigasecond_numbers.any? { |found| found.equal?(declarator[:value]) } }
+      if constant
+        actionable!("javascript.gigasecond.prefer_extracted_top_level_constant", name: constant[:name],
+                                                                                 value: source_of(constant[:value]))
+      else
+        actionable!("javascript.gigasecond.prefer_top_level_constant", name: "GIGASECOND_IN_MS", value: source_of(number))
+      end
+    end
+
     ### Questions ###
 
     memoize
     def entry = function_named("gigasecond")
+
+    # Each gigasecond written as a readable number in the function.
+    memoize
+    def gigasecond_numbers
+      found = []
+      entry&.each_descendant do |node|
+        found << node if matches?(node, *GIGASECOND) && !source_of(node).gsub(/\s+/, " ").match?(LARGE_NUMBER)
+      end
+      found
+    end
   end
 end

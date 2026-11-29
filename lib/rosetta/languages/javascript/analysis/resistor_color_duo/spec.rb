@@ -3,6 +3,9 @@
 # the first two.
 module Rosetta::Languages::JavaScript::Analysis
   class ResistorColorDuo < Common
+    # export { decodedValue }
+    guard_export_inline! "decodedValue", comment: "javascript.resistor-color-duo.export_inline"
+
     # Number.parseInt(`${tens}${ones}`)
     guard_avoids! "parseInt({{...}})", "Number.parseInt({{...}})", in: "decodedValue",
                   comment: "javascript.resistor-color-duo.prefer_number_over_parse"
@@ -12,6 +15,7 @@ module Rosetta::Languages::JavaScript::Analysis
       check_for_loop!
       check_for_digits_string!
       check_for_indexes!
+      check_for_local_list!
     end
 
     private
@@ -44,6 +48,18 @@ module Rosetta::Languages::JavaScript::Analysis
       return unless contains?(body(entry), "{{parameter}}[0]", bindings:) && contains?(body(entry), "{{parameter}}[1]", bindings:)
 
       informative!("javascript.resistor-color-duo.destructuring_in_parameter", parameter: bindings["parameter"])
+    end
+
+    # A list or object declared inside the function is built again on every
+    # call, where a constant at the top of the file is built once.
+    #   const decodedValue = (colors) => { const COLORS = ["black", ...]; ... };
+    def check_for_local_list!
+      signature = outline(entry)
+      constant = local_variables(entry).find { |declarator| %w[array object].include?(declarator[:value]&.type) }
+      return unless signature && constant
+
+      actionable!("javascript.resistor-color-duo.prefer_extracted_top_level_constant", name: constant[:name], value: "...",
+                                                                                       "method.signature": signature)
     end
 
     ### Questions ###

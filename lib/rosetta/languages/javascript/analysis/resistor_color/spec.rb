@@ -12,6 +12,7 @@ module Rosetta::Languages::JavaScript::Analysis
     def call
       check_signature!
       check_for_index_search!
+      check_for_export_list!
     end
 
     private
@@ -30,6 +31,18 @@ module Rosetta::Languages::JavaScript::Analysis
       elsif (current = loop_in(body(entry)))
         essential!("javascript.resistor-color.use_array_comprehensions", current:)
       end
+    end
+
+    # export { COLORS, colorCode }
+    def check_for_export_list!
+      return unless exported_in_list?("colorCode") || exported_in_list?("COLORS")
+
+      method = outline(entry)
+      constant = declaration_of("COLORS")
+      return unless method && constant&.span
+
+      informative!("javascript.resistor-color.export_inline", "method.signature": method,
+                                                              "constant.signature": source_of(constant))
     end
 
     ### Questions ###
