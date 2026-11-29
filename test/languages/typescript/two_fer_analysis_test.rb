@@ -55,6 +55,15 @@ class TypeScriptTwoFerAnalysisTest < Minitest::Test
               "  return `One for ${name}, one for me.`;\n}")
   end
 
+  def test_no_return_type
+    return_type = ["typescript.general.prefer_explicit_return_type", { signature: "const twoFer = (name = 'you')" }]
+    source = "export const twoFer = (name = 'you') => `One for ${name}, one for me.`;"
+    assert_equal [return_type], analyse(source)
+    assert_equal ["actionable"], types(source)
+    assert_equal [["typescript.general.prefer_explicit_return_type", { signature: "static twoFer(name: string = \"you\")" }]],
+      analyse("export class TwoFer {\n  static twoFer(name: string = \"you\") {\n    return `One for ${name}, one for me.`;\n  }\n}")
+  end
+
   private
   def analyse(source) = comments("two-fer", source)
   def types(source) = comment_types("two-fer", source)

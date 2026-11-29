@@ -24,6 +24,7 @@ module Rosetta::Languages::TypeScript::Analysis
 
     def call
       check_for_boxed_type!
+      check_for_return_type!
       super
     end
 
@@ -36,6 +37,16 @@ module Rosetta::Languages::TypeScript::Analysis
       return unless type&.type == "type_identifier" && BOXED_TYPES.include?(type.text)
 
       essential!("typescript.general.unexpected_boxed_type", "boxed.type": type.text, "literal.type": type.text.downcase)
+    end
+
+    # An exported function with a return type fails to compile if a change
+    # to it returns another type.
+    #   export function twoFer(name = "you") {  ->  signature: "function twoFer(name = "you")"
+    def check_for_return_type!
+      return unless twofer && !definition(twofer)[:return_type]
+
+      signature = signature(twofer)
+      actionable!("typescript.general.prefer_explicit_return_type", signature:) if signature
     end
 
     ### Questions ###

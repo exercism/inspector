@@ -13,6 +13,10 @@ Students no longer get these comments:
 - `typescript.general.no_method`, `typescript.general.no_named_export`, `typescript.general.no_parameter`, `typescript.generic.parse_error` and `typescript.general.error_captured_no_source`, which only fired on a failing solution. For example, `export const twoFer = (): string => 'One for you, one for me.';` used to get `typescript.general.no_parameter`, and now gets no comment. Students only see the analysis once their tests pass, so these never reached anyone.
 - `typescript.two-fer.redirect_incorrect_string_template`, which only explained a referral to a mentor. The website no longer reads the analysis's status, so there is no referral to explain.
 
+`typescript.general.prefer_explicit_return_type` now fires on fewer solutions. It fires if `twoFer` has no return type, which is what its text asks for. The original analyzer also gave it for any return type other than `string`. For example, `type Greeting = string;` followed by ``export function twoFer(name = 'you'): Greeting { return `One for ${name}, one for me.`; }`` used to get this comment, and now gets none.
+
+Its `signature` param now ends with the function's parameters, such as `const twoFer = (name = 'you')`, so its text shows `const twoFer = (name = 'you'): <return-type> {}`. The original analyzer added ` ...` for the body, such as `static twoFer(name?: string) ...`.
+
 ### Fixes
 
 The following comments now fire on more solutions:
@@ -45,10 +49,6 @@ The following comments now fire on more solutions:
 `typescript.general.unexpected_boxed_type` now fires on fewer solutions. It fires for `String`, `Number`, `Boolean` and `Object`, the boxed types named in its text. The original analyzer gave it for any named type. For example, `type Name = string;` followed by ``export function twoFer(name: Name = 'you'): string { return `One for ${name}, one for me.`; }`` used to get this comment, telling the student to use `name`, and now gets none.
 
 `typescript.general.unexpected_splat_args` now gives the type of one item in its `parameter.type` param. The original analyzer gave the type of the whole rest parameter, so its text showed `string[][]`. For example, `export function twoFer(...names: string[]): string` used to get the comment with `parameter.type: string[]`, and now gets `parameter.type: string`.
-
-### Regressions
-
-Students no longer get `typescript.general.prefer_explicit_return_type`, because its `signature` param quoted the source of the function's signature, which Rosetta's analysis doesn't keep. For example, ``export const twoFer = (name = 'you') => `One for ${name}, one for me.`;`` used to get this comment, and now gets none.
 
 ## Global changes
 
