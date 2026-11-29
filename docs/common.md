@@ -1,7 +1,7 @@
 # Common
 
 Rosetta turns a student's solution into a normal form, so that two solutions with the same approach give the same output.
-To do this for a language, it needs to know a few things that only a person who knows the language can say: which names the solution defines, which code does nothing (such as comments and imports), and which spellings mean the same thing.
+To do this for a language, it needs to know a few things that only a person who knows the language can say: which names the solution defines, which code does nothing (such as comments and imports), and which syntactic sugar means the same thing.
 A language says these things in a folder of small files of declarations, plus one file for each stage the language needs.
 This doc covers the folder's layout and its `common/` folder, which holds what every output shares: the declarations in `common/spec.rb`, `GenerateAST` and its declarations, and `common/normalise.rb`.
 Each output's own declarations and verbs are in [representation.md](./representation.md), [analysis.md](./analysis.md) and [snippets.md](./snippets.md), and [code-patterns.md](./code-patterns.md) explains the code patterns that all three use.
@@ -153,7 +153,7 @@ The analysis runs `GenerateAST`, the common `Normalise` and its own `analysis/no
 ## common/normalise.rb
 
 `common/normalise.rb` holds the `Normalise` rules that both the representation and the analysis need, written with the verbs in [representation.md](./representation.md#verbs-for-normalise).
-A rewrite goes in `common/normalise.rb` only if it hides no spelling that an analysis rule would need.
+A rewrite goes in `common/normalise.rb` only if no analysis rule needs to see the syntactic sugar that it hides.
 If you aren't sure, put it in `representation/normalise.rb`.
 Every `Reorder` goes in `representation/`, and so does dropping docstrings, as the analysis may read them.
 

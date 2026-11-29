@@ -1,8 +1,8 @@
 # Representations
 
 A representation is a normal form of a student's solution.
-Rosetta throws away everything that makes no difference to the solution working, gives one spelling to code that means the same thing, and replaces the names the solution defines with placeholders.
-Two solutions with the same approach then get the same representation, and the website groups them, so a mentor's feedback on one reaches every solution in the group.
+Rosetta throws away everything that makes no difference to the solution working, writes each piece of syntactic sugar in one form, and replaces the names the solution defines with placeholders.
+Two solutions with the same approach then generate the same representation, and the website groups them, so a mentor's feedback on one reaches every solution in the group.
 
 Every solution that Rosetta sees passes its tests.
 So it can throw away code such as comments, imports, brackets that only group, and the way a number or a string is written, because two solutions that differ only in such code would pass the same tests in the same way, and a mentor would give them the same feedback.
@@ -233,6 +233,6 @@ end
 
 ## Common mistakes
 
-- If a node type that defines a name is missing from `names_are_defined_by`, the engine won't rename that name. Two solutions that differ only in the spelling of that name will then give different output. Check that every kind of definition in the language is listed.
+- If a node type that defines a name is missing from `names_are_defined_by`, the engine won't rename that name. Two solutions that differ only in that name will then give different output. Check that every kind of definition in the language is listed.
 - Never list a block of statements in `sort`. Statements run in order, so sorting them changes what the program does. List only containers whose order makes no difference, such as a class's body or a hash.
 - If a pattern doesn't match, check its shape with `./bin/inspect <track> <file>` (see [code-patterns.md](./code-patterns.md)).
