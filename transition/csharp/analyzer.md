@@ -5,9 +5,9 @@ The original analyzer's tree had type information. Rosetta reads only the code, 
 
 ## Other exercises
 
-The original analyzer ran its general checks on every exercise. Rosetta runs them on the four exercises above, and another exercise will get them once it has an analysis of its own. For example, a lasagna solution that calls `Console.WriteLine` used to get `csharp.general.do_not_write_to_console`, and now gets no comment.
+Every other exercise gets the general checks, as it did with the original analyzer. For example, a lasagna solution that calls `Console.WriteLine` gets `csharp.general.do_not_write_to_console`. The changes to the general comments below apply to these exercises too.
 
-## General comments in all four exercises
+## General comments in every exercise
 
 There is one new comment:
 
@@ -19,7 +19,7 @@ The following comment now fires on more solutions:
 
 The following comments now fire on fewer solutions:
 
-- `csharp.general.use_string_interpolation_not_string_concatenation` fires on a `+` with a string literal on either side. The original analyzer knew the types, so it also gave it for two string variables. For example, `a + b`, with `a` and `b` strings, used to get this comment, and now gets no comment.
+- `csharp.general.use_string_interpolation_not_string_concatenation` fires on a `+` with a string literal on either side. The original analyzer knew the types, so it also gave it for two string variables. For example, `a + b`, with `a` and `b` strings, used to get this comment, and now gets no comment. Rosetta reads only the code, so it can't tell that two variables hold strings.
 - `csharp.general.property_better_use_initializer` fires if a constructor sets a property to a value that uses none of the constructor's parameters, because its text is about default values. The original analyzer also gave it for a value that uses a parameter. For example, `Name = name.Trim();` in a constructor used to get this comment, and now gets no comment.
 
 ## Gigasecond
