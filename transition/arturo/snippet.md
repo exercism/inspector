@@ -1,9 +1,12 @@
-Rosetta replaces `exercism/snippet-extractor` for Arturo.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Arturo
 
-- The snippet keeps a `;` inside a string.
+These are the Arturo-specific changes:
 
-## What the snippet keeps
+- **The snippet keeps a `;` inside a string.** The original snippet extractor cut the line at the first `;`, wherever it was. For example, `[home away result]: split.by: ";" line` used to show as `[home away result]: split.by: "`, and now shows in full.
 
-- The snippet keeps a `;` inside a string. Snippet-extractor cut the line at the first `;`, wherever it was.
-  `[home away result]: split.by: ";" line` showed as `[home away result]: split.by: "`. Now it shows in full.
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.
