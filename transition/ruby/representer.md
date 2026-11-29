@@ -5,7 +5,7 @@ These are the Ruby-specific changes:
 - **The order of methods in a class or module no longer matters.** For example, `class A; def a = 1; def b = 2; end` and `class A; def b = 2; def a = 1; end` used to get different representations, and now share one.
 - **The order of keys in a hash no longer matters.** For example, `x = {a: 1, b: 2}` and `x = {b: 2, a: 1}` now share a representation.
 - **`private def` and a `private` line are the same.** `private def a = 1` and `private` followed by `def a = 1` now share a representation, and the same goes for `protected` and `public`.
-- **Every Ruby file the student submits counts.** The original representer only read the files listed in the exercise's `.meta/config.json`, so a solution with an extra `helper.rb` used to share a representation with one without it. Now they're different.
+- **Every Ruby file the student submits counts.** The original representer only read the files listed in the exercise's `.meta/config.json`, so a solution with an extra `helper.rb` used to share a representation with one without it. Now they're different, because the code in the extra file is part of how the solution works.
 - **`|a,|` and `|a|` are now different**, because `|a,|` takes an array's first element. `pairs.map { |a,| a }` and `pairs.map { |a| a }` used to share a representation.
 - **Rare escapes keep their spelling.** We only read the escapes used in real solutions (`\n`, `\t`, `\s`, `\e`, `\0`, `\\`, `\"`, `\'` and `\#`), so `x = "\x41"` and `x = "A"` no longer share a representation.
 - **`f.(x)` now gets a representation**, the same as `f.call(x)`. The original representer crashed on it.
