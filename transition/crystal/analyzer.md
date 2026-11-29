@@ -5,7 +5,7 @@ Ten of them have changes of their own, listed below.
 
 ## Every exercise
 
-Students no longer get Ameba's linter messages. The original analyzer ran Ameba on every solution and gave `crystal.ameba.error`, `crystal.ameba.warning` and `crystal.ameba.convention`. For example, a solution with an unused variable used to get `crystal.ameba.warning`, and now gets no comment for it.
+Students no longer get Ameba's linter messages. The original analyzer ran Ameba on every solution and gave `crystal.ameba.error`, `crystal.ameba.warning` and `crystal.ameba.convention`. For example, a solution with an unused variable used to get `crystal.ameba.warning`, and now gets no comment for it. Students can run Ameba themselves.
 
 ## Castle-dinner
 
