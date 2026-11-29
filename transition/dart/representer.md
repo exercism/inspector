@@ -1,24 +1,21 @@
-Rosetta replaces Basic for Dart. Dart had no representer of its own, so the track used Basic.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Dart representer
 
-- Line breaks no longer make a difference.
-- Rosetta renames every name the solution defines, and Basic renamed none.
-- Strings and numbers are read as their values, so `'you'` and `"you"`, and `0x1F` and `31`, are the same.
-- `export` directives make no difference, as imports make none.
-- Every Dart solution will get a new representation.
+Dart had no representer of its own, so the track used Basic. These are the Dart-specific changes from Basic:
 
-## Solutions that now share a representation
+- **Line breaks no longer make a difference.** For example, `bool f(int y) { return y > 1; }` on one line and the same function with its `{` on a line of its own used to get different representations, and now share one.
+- **Rosetta renames every name the solution defines.** Basic renamed none.
+- **`export` directives make no difference, as imports make none.** Basic dropped only the imports. For example, `export 'src/a.dart';` followed by `int x = 1;` and `int x = 1;` on its own used to get different representations, and now share one.
+- **Braces around a name in a string make no difference.** For example, `'Hi $name'` and `'Hi ${name}'` now share a representation.
+- **Every Dart solution will get a new representation**, because Dart's version goes from Basic's 5 to 6.
 
-- Line breaks make no difference. Basic kept them.
-  `bool f(int y) { return y > 1; }` on one line and the same function with its `{` on a line of its own were two representations. Now they're one.
-- `export` directives make no difference, as imports make none. Basic dropped only the imports.
-  `export 'src/a.dart';` followed by `int x = 1;` and `int x = 1;` on its own were two representations. Now they're one.
-- Braces around a name in a string make no difference.
-  `'Hi $name'` and `'Hi ${name}'` were two representations. Now they're one.
+## Global changes
 
-## Other changes
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- Every Dart solution will get a new representation, because Dart's version goes from Basic's 5 to 6.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
