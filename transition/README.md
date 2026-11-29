@@ -28,64 +28,46 @@ Each language's files list only that language's own differences.
 
 As a reminder, the purpose of representations is to group solutions that are materially the same in approach and technique. These can then have comments written applied to anyone that submits something in this pattern, and the comments should be about the approach/techniques. Representations are **not** intended to suggest that two solutions are **identical**. There might be valid feedback a mentor would give to one but not the other (e.g. we might normalised `x == false`, which could be better written as `!x` in a language), but we do not care about that from the perspective of representations - we care about the bigger picture of a solution. Because all solutions that reach this point pass the tests, we know that the student's code is functional, even if not fully optimal.
 
-### Solutions that now share a representation
+#### Solutions that now share a representation
 
-- Comments and blank lines make no difference to the representation.
-  `x = 1 # the answer` and `x = 1` get one representation.
-- Imports make no difference, because a solution that passes its tests has already loaded everything it needs.
-  In Ruby, `require "set"` followed by `x = Set.new` and `x = Set.new` on its own were two representations. Now they're one.
-- The names that the student chooses make no difference. Rosetta replaces every name defined by the solution with a placeholder, wherever the name appears, and a name defined elsewhere, such as a library method, keeps its name.
-  `def f(a) = a` and `def g(b) = b` get one representation, and `xs.size` keeps `size`.
-- In a language with several ways to quote a string, the quotes make no difference, and nor does an escape that stands for an ordinary character.
-  In Ruby, `'you'` and `"you"` get one representation, and so do `"a\sb"` and `"a b"`.
-- In a language with several ways to write a number, the spelling makes no difference, as long as the language reads both spellings as the same value of the same type.
-  For example, in Ruby, `1_000`, `1000` and `0x3E8` get one representation, and `1000` and `1000.0` get two.
-- Brackets that only group make no difference.
-  In Ruby, `x = (a * b) + c` and `x = a * b + c` were two representations. Now they're one.
-- The names and order of the files make no difference. Rosetta reads every file with the language's extension, apart from test and config files, and joins them in an order set by their code.
-  A solution in `leap.rb` and `helper.rb` and the same code in `leap.rb` and `utils.rb` get one representation.
-- Windows line endings make no difference.
-  A file saved with `\r\n` line endings and the same file with `\n` line endings get one representation.
+- **Comments and blank lines.** We strip them, so `x = 1 # the answer` and `x = 1` are the same.
+- **Imports.** We strip these too. A solution that passes its tests has already loaded what it needs, so its imports don't tell us anything about its approach. In Ruby, `require "set"` followed by `x = Set.new` is the same as `x = Set.new` on its own.
+- **Names.** We replace every name the student defines with a placeholder, so `def f(a) = a` and `def g(b) = b` are the same. Names that come from the language or a library keep their names, so `xs.size` stays `xs.size`.
+- **Quote style.** If a language has several ways to quote a string, we treat them all the same. In Ruby, `'you'` and `"you"` are the same, and so are `"a\sb"` and `"a b"`.
+- **Number spelling.** If a language has several ways to write a number, we treat them the same, as long as the language reads them as the same value of the same type. In Ruby, `1_000`, `1000` and `0x3E8` are the same, but `1000` and `1000.0` are not (one is an integer and the other a float).
+- **Grouping brackets.** Brackets that only group make no difference, so in Ruby `x = (a * b) + c` and `x = a * b + c` are the same.
+- **File names and order.** We read every source file the student submits (apart from tests and config), and join them in an order based on their code. So the same code split into `leap.rb` and `helper.rb`, or into `leap.rb` and `utils.rb`, is the same.
+- **Line endings.** Windows (`\r\n`) and Unix (`\n`) line endings are the same.
 
-### Solutions that now get a representation
+#### Solutions that now get a representation
 
 - If a solution doesn't parse, it gets a representation from our "Basic" representation. This is a fallback in case our parsers are buggy or out of date. It's a rare case, as solutions pass the tests to get to this point.
 
-### Solutions that get no representation
+#### Solutions that get no representation
 
-- A solution gets no representation if its files hold more than 200 KB, its exercise files hold more than 500 KB, its code nests deeper than 1,000 levels, or none of its files is a source file of the language.
-  The website then marks the submission as unrepresentable.
+- We don't represent very large or unusual solutions: more than 200 KB of solution files, more than 500 KB of exercise files, code nested more than 1,000 levels deep, or no source files in the track's language. The website marks these as unrepresentable.
 
-## Analyzer
+### Analyzer
 
-### Comments students no longer get
+As a reminder, the analyzer comments on a student's solution. Every solution it sees has already passed the tests, so its comments are about making working code better.
 
-- No comment fires only on a solution that fails its tests, because every solution that Rosetta analyses passes them.
-  In JavaScript, a solution without the expected function got `javascript.general.no_method`. Now it gets no comment.
-  Ruby's two-fer still gives three of these comments (see [ruby/analyzer.md](./ruby/analyzer.md)).
-- No comment asks the student to match the exemplar or one expected shape.
-  In JavaScript, a lasagna function that didn't match its one expected expression got `javascript.general.function_not_optimal`. Now it gets no comment.
-- No comment celebrates a solution for matching the exemplar.
-  In JavaScript, a solution identical to the exemplar got `javascript.general.exemplar`. Now it gets no comment.
-- No comment passes on the output of a general linter that the student can run themselves.
-  In Go, a file that `gofmt` would change got `go.general.gofmt_not_used`. Now it gets no comment.
+#### Comments students no longer get
 
-### Comments that fire differently
+- **Comments on failing solutions.** Students only see the analysis once their tests pass, so a comment such as "the expected function is missing" never reached anyone. We've removed these, such as JavaScript's `javascript.general.no_method`. Ruby's two-fer still has three of them for now (see [ruby/analyzer.md](./ruby/analyzer.md)).
+- **Comments that compare a solution with one expected shape.** These flagged correct solutions that were written differently from what the analyzer expected. For example, JavaScript's `javascript.general.function_not_optimal` fired on any lasagna function that wasn't exactly the expected expression.
+- **Exemplar celebrations.** We'll do these on the website instead, for every track. This replaces comments such as JavaScript's `javascript.general.exemplar`.
+- **Linter output.** Students can run linters themselves, so we no longer pass their output on. For example, Go's `go.general.gofmt_not_used` is gone.
 
-- Every comment has a type: `essential`, `actionable`, `informative` or `celebratory`. If an old analyzer gave no types, the website showed every comment as informative.
-  In Ruby, `ruby.leap.std_lib` had no type. Now it is `actionable`.
-- A solution can get several comments. An essential comment ends the analysis, and the other types let it carry on.
-  In Ruby, a two-fer solution indented with four spaces that builds the string with `+` got only `ruby.general.incorrect_indentation`. Now it also gets `ruby.two-fer.string_concatenation`.
-- The analysis gives no status, such as approve, disapprove or refer to a mentor. The website no longer reads it.
-  In Ruby, the exemplar of two-fer got the status `approve`. Now it gets only its comment.
-- The analysis reads only the solution's main file. This is the first file listed in `files.solution` in the exercise's `.meta/config.json` that the student submitted, or else the student's first file.
-- If the main file doesn't parse, the analysis gives the error `parse_error` and no comments.
-  In Ruby, a two-fer solution with a syntax error got `ruby.general.no_target_module`. Now it gets `parse_error`.
-- If the exercise has no analysis, the student gets no comments. If the track has no analysis at all, the analysis gives the error `not_supported`.
+#### Comments that work differently
 
-## Snippet
+- **Every comment has a type** (`essential`, `actionable`, `informative` or `celebratory`). Some analyzers didn't set types, so the website showed all their comments as informative. For example, Ruby's `ruby.leap.std_lib` is now `actionable`.
+- **A solution can get several comments.** It gets either one essential comment, or any number of the other types. Once we give an essential comment, we stop. For example, a Ruby two-fer indented with four spaces that builds its string with `+` used to get only the indentation comment. Now it gets `ruby.two-fer.string_concatenation` as well.
+- **There's no status.** Analyzers used to approve, disapprove or refer a solution to a mentor. The website no longer uses this, so we've dropped it.
+- **We only analyse the main file.** That's the first file in the exercise's `files.solution` that the student submitted, or their first file if none of them match.
+- **Syntax errors give `parse_error`.** If the main file doesn't parse, we return the error `parse_error` and no comments. Ruby's two-fer used to give `ruby.general.no_target_module` here.
+- **Exercises without an analysis get no comments.** A track with no analysis at all returns the error `not_supported`.
 
-- The snippet leaves out every comment, wherever it is, including a comment at the end of a line of code. Snippet-extractor's rules for 25 of its 66 tracks only skipped the comments above the first line of code.
-  In Ruby, `"One for #{name}, one for me." # interpolation` inside a method kept its comment. Now the snippet shows `"One for #{name}, one for me."`.
-- A track with no rules of its own still loses its comments, which Rosetta finds with the track's Rouge lexer. Snippet-extractor showed the first lines of such a track's solutions unchanged.
-  In D, which had no rules in snippet-extractor, a snippet started with the solution's `// Leap years.` comment and `module leap;` line. Now it starts at the first function.
+### Snippet
+
+- **We remove every comment**, wherever it is, including at the end of a line. Snippet-extractor's rules for 25 of its 66 tracks only removed the comments above the first line of code. For example, in Ruby, `"One for #{name}, one for me." # interpolation` now shows as `"One for #{name}, one for me."`.
+- **Tracks without their own rules lose their comments too.** Snippet-extractor showed these tracks' first lines unchanged. For example, a D snippet used to start with `// Leap years.` and `module leap;`. Now it starts at the first function.
