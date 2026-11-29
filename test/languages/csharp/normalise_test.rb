@@ -1,6 +1,6 @@
 require_relative "stage_helper"
 
-# Tests C#'s Normalise stages, which give one form to spellings that C#
+# Tests C#'s Normalise stages, which give one form to syntactic sugar that C#
 # reads the same way.
 class CSharpNormaliseTest < Minitest::Test
   include CSharpStages

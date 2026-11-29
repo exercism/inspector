@@ -1,7 +1,7 @@
 require_relative "stage_helper"
 
-# Tests Java's Normalise stage, which gives one form to spellings that Java
-# reads the same way.
+# Tests Java's Normalise stage, which gives one form to syntactic sugar that
+# Java reads the same way.
 class JavaNormaliseTest < Minitest::Test
   include JavaStages
 

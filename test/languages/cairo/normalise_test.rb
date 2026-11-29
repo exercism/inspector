@@ -1,7 +1,7 @@
 require_relative "stage_helper"
 
-# Tests Cairo's Normalise stage, which gives one form to spellings that Cairo
-# reads the same way.
+# Tests Cairo's Normalise stage, which gives one form to syntactic sugar that
+# Cairo reads the same way.
 class CairoNormaliseTest < Minitest::Test
   include CairoStages
 

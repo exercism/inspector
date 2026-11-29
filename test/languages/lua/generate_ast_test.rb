@@ -1,7 +1,7 @@
 require_relative "stage_helper"
 
-# Tests Lua's GenerateAST stage, which gives one tree to code that differs
-# only in comments, layout, brackets that only group and the spellings that
+# Tests Lua's GenerateAST stage, which gives one tree to code that differs only
+# in comments, layout, brackets that only group and the syntactic sugar that
 # Lua's parser reads the same way.
 class LuaGenerateASTTest < Minitest::Test
   include LuaStages

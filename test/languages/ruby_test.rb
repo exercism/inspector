@@ -96,7 +96,7 @@ class RubyTest < RosettaTest
     assert_unrepresentable("[" * 2_000 + "]" * 2_000, "too_deep")
   end
 
-  ### Spellings ###
+  ### Syntactic sugar ###
 
   def test_spellings_that_ruby_reads_the_same_are_the_same
     assert_same_representation "def two_fer(name = 'you') = \"One for \#{name}\"",

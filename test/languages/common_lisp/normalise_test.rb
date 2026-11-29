@@ -1,8 +1,8 @@
 require_relative "stage_helper"
 
-# Tests Common Lisp's representation Normalise stage, and the imports that
-# the engine drops, which give one form to spellings that Common Lisp
-# treats the same way.
+# Tests Common Lisp's representation Normalise stage, and the imports that the
+# engine drops, which give one form to syntactic sugar that Common Lisp treats
+# the same way.
 class CommonLispNormaliseTest < Minitest::Test
   include CommonLispStages
 

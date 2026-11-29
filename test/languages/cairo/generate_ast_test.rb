@@ -1,8 +1,8 @@
 require_relative "stage_helper"
 
 # Tests Cairo's GenerateAST stage, which gives one tree to code that differs
-# only in comments, layout, brackets that only group and the spelling of
-# numbers.
+# only in comments, layout, brackets that only group and how numbers are
+# written.
 class CairoGenerateASTTest < Minitest::Test
   include CairoStages
 
