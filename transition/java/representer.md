@@ -1,20 +1,19 @@
-Rosetta replaces `exercism/java-representer` for Java.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Java representer
 
-- A solution with a syntax error, such as a missing semicolon, now gets Basic's representation.
-- A character literal keeps the escape it is written with.
+These are the Java-specific changes:
 
-## Solutions that no longer share a representation
+- **A solution with a syntax error, such as a missing semicolon, now gets Basic's representation.** The original representer's compiler repaired small errors and represented the result. Every solution that Rosetta sees passes its tests, so this only affects code that doesn't compile. For example, `class A { int x = 1 }` and `class A { int x = 1; }` used to share a representation, and now get different ones.
+- **A character literal keeps the escape it is written with.** The original representer read its value. No golden solution writes a character with a Unicode or octal escape. For example, `char c = 'A';` and `char c = 'A';` used to share a representation, and now get different ones.
+- **An `if` inside an `else` block and an `else if` still share a representation, but Rosetta writes both as an `else` whose block holds the `if`.** The original representer wrote both as an `else if`. For example, `else { if (a) b(); }` and `else if (a) b();` get one representation, as before.
 
-- A solution with a syntax error gets Basic's representation. The old representer's compiler repaired small errors, such as a missing semicolon, and represented the result. Every solution that Rosetta sees passes its tests, so this only affects code that doesn't compile.
-  `class A { int x = 1 }` and `class A { int x = 1; }` were one representation. Now they're two.
-- A character literal keeps the text it is written with. The old representer read its value. No golden solution writes a character with a Unicode or octal escape.
-  `char c = '\u0041';` and `char c = 'A';` were one representation. Now they're two.
+## Global changes
 
-## Other changes
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
 
-- An `if` inside an `else` block and an `else if` still share a representation, but Rosetta writes both as an `else` whose block holds the `if`. The old representer wrote both as an `else if`.
-  `else { if (a) b(); }` and `else if (a) b();` get one representation, as before.
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
