@@ -1,9 +1,12 @@
-Rosetta replaces `exercism/snippet-extractor` for Gleam.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Gleam
 
-- The snippet keeps `//` inside a string.
+This is the Gleam-specific change:
 
-## What the snippet keeps
+- **The snippet keeps `//` inside a string.** The original snippet extractor read it as the start of a comment, and cut the rest of the line. For example, `"https://exercism.org"` used to show as `"https:`, and now shows in full.
 
-- The snippet keeps a `//` inside a string. Snippet-extractor read it as the start of a comment, and cut the rest of the line.
-  `"https://exercism.org"` became `"https:` in the snippet. Now the snippet shows the whole string.
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

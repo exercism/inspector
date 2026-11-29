@@ -1,22 +1,24 @@
-Rosetta replaces Basic for Futhark, because Futhark had no representer of its own. Basic splits the code into words, keeps line breaks and renames nothing.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Futhark representer
+
+Futhark had no representer of its own, so the track used Basic, which splits the code into words, keeps line breaks and renames nothing.
 [suggestions.md](./suggestions.md) lists further changes for the maintainers to discuss.
 
-- A top-level `let` and `def` make no difference.
-- The `in` between two `let`s makes no difference.
-- A comma after the last item makes no difference.
-- A number keeps its type suffix, so `0x80u32` and `128u32` share a representation, and `1i32` and `1` stay apart.
+These are the Futhark-specific changes from Basic:
 
-## Solutions that now share a representation
+- **A top-level `let` and `def` are the same**, because Futhark's parser reads them the same way. `entry` and `local` stay as they are. For example, `let is_leap (y: i32): bool = ...` and `def is_leap (y: i32): bool = ...` used to get different representations, and now share one.
+- **The `in` between two `let`s no longer matters.** For example, `let a = 1 in let b = 2 in b` and `let a = 1 let b = 2 in b` now share a representation.
+- **A comma after the last item no longer matters.** For example, `[1, 2,]` and `[1, 2]` now share a representation, and so do `{a = 1,}` and `{a = 1}`.
+- **A number keeps its type suffix.** We write each number as its value, so `0x80u32` and `128u32` now share a representation, but `1i32`, `1i64` and `1` stay apart.
+- **Only `\n` escapes are read.** Any other escape keeps its spelling, and a character such as `'a'` stays apart from the string `"a"`.
 
-- Futhark's parser reads a top-level `let` as `def`, so the two share a representation. `entry` and `local` stay as they are.
-  `let is_leap (y: i32): bool = ...` and `def is_leap (y: i32): bool = ...` were two representations. Now they're one.
-- The `in` between two `let`s makes no difference.
-  `let a = 1 in let b = 2 in b` and `let a = 1 let b = 2 in b` were two representations. Now they're one.
-- A comma after the last item makes no difference.
-  `[1, 2,]` and `[1, 2]` were two representations, and so were `{a = 1,}` and `{a = 1}`. Now each pair is one.
-- A number with a type suffix shares a representation with the same value and suffix written another way. The suffix stays, so `1i32`, `1i64` and `1` stay apart.
-  `0x80u32` and `128u32` were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
@@ -28,4 +30,4 @@ Basic kept each of them as written.
 - Brackets that only group: `(a * b) + c` → `a * b + c`, `(g a) b` → `g a b`, `def f (x) = x` → `def f x = x` and `([]i32)` → `[]i32`.
 - An `in` between two `let`s: `let a = 1 in let b = 2 in b` → `let a = 1 let b = 2 in b`.
 - A comma after the last item: `[1, 2,]` → `[1, 2]`, and `{a = 1,}` → `{a = 1}`.
-- An escape and the character it stands for: `"a\nb"` → the string with a real line break. Any other escape keeps its spelling, and a character such as `'a'` stays apart from the string `"a"`.
+- An escape and the character it stands for: `"a\nb"` → the string with a real line break.

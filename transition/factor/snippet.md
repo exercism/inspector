@@ -1,15 +1,18 @@
-Rosetta replaces `exercism/snippet-extractor` for Factor.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for Factor
 
-- The snippet turns each run of blank lines into one.
+These are the Factor-specific changes:
 
-## What the snippet leaves out
-
-- The snippet turns each run of blank lines into one. Snippet-extractor had no rules for Factor, so it kept the first 15 lines exactly as written, blank lines included.
-  For this file, the old snippet kept both blank lines after `IN: leap`. Now it keeps one:
+- **The snippet turns each run of blank lines into one.** The original snippet extractor had no rules for Factor, so it kept the first 15 lines exactly as written, blank lines included. For example, the snippet for this file used to keep both blank lines after `IN: leap`, and now keeps one:
   ```factor
   IN: leap
 
 
   : leap-year? ( year -- ? ) dup 100 divisor? 400 4 ? divisor? ;
   ```
+
+## Global changes
+
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

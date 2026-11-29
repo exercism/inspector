@@ -1,20 +1,23 @@
-Rosetta replaces `exercism/gdscript-analyzer` for GDScript.
-[The README](../README.md#analyzer) lists the differences that apply to every language.
+# How Rosetta differs from the original GDScript analyzer
 
-- Students no longer get gdlint's findings as comments.
-- Rosetta has no GDScript analysis, so the analysis gives the error `not_supported`.
+The original analyzer ran gdlint on each solution file, and passed on each problem it found as a `gdscript.gdlint.finding` comment.
+Students can run gdlint themselves, so Rosetta no longer passes its findings on, and has no GDScript analysis yet.
 
-## Comments students no longer get
+For example, `func Foo():` used to get `gdscript.gdlint.finding` with the description `Function name "Foo" is not valid`, and this function used to get two of them (`Unnecessary "elif" after "return"` and `Unnecessary "else" after "return"`). Now neither gets a comment:
 
-- No comment passes on gdlint's findings. The old analyzer ran gdlint on each solution file and gave one `gdscript.gdlint.finding` comment for each problem it reported, such as a name in the wrong case or an `else` after a `return`.
-  `func Foo():` got `gdscript.gdlint.finding` with the description `Function name "Foo" is not valid`. Now it gets no comment.
-  This function got two `gdscript.gdlint.finding` comments, `Unnecessary "elif" after "return"` and `Unnecessary "else" after "return"`. Now it gets none:
-  ```gdscript
-  func foo(a):
-  	if a == 1:
-  		return "One"
-  	elif a == 2:
-  		return "Two"
-  	else:
-  		return "Three"
-  ```
+```gdscript
+func foo(a):
+	if a == 1:
+		return "One"
+	elif a == 2:
+		return "Two"
+	else:
+		return "Three"
+```
+
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#analyzer) for full details):
+
+- Linter output is removed.
+- A track with no analysis gets the error `not_supported`, which GDScript now does.

@@ -1,30 +1,27 @@
-Rosetta replaces `exercism/gdscript-representer` for GDScript.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original GDScript representer
+
 [suggestions.md](./suggestions.md) lists further changes for the maintainers to discuss.
 
-- The names of script-level variables, constants, classes, enums, enum values and signals are renamed.
-- Number spellings such as `1_000` and `1000` make no difference.
-- Single and double quotes make no difference.
-- `&&`, `||` and `!` share a representation with `and`, `or` and `not`.
-- A comma after the last item makes no difference.
+These are the GDScript-specific changes:
 
-## Solutions that now share a representation
+- **Script-level names are renamed.** We now rename script-level variables and constants, classes, `class_name`, enums, enum values and signals. The original representer only renamed functions and the variables and parameters inside functions. For example, `const LIMIT = 1000` and `const MAX = 1000` used to get different representations, and now share one.
+- **`&&`, `||` and `!` are the same as `and`, `or` and `not`**, because GDScript reads them the same way. For example, `return a && b` and `return a and b` used to get different representations, and now share one, and so do `return !x` and `return not x`.
+- **A comma after the last item no longer matters.** For example, `return [msg, 1.5,]` and `return [msg, 1.5]` now share a representation, and so do `g(n, b,)` and `g(n, b)`.
+- **An escaped quote is the same as the quote itself.** Every other escape keeps its spelling. For example, `var msg = 'it\'s '` and `var msg = "it's "` now share a representation.
 
-- Rosetta renames script-level variables and constants, classes, `class_name`, enums, enum values and signals. The old representer only renamed functions and the variables and parameters inside functions.
-  `const LIMIT = 1000` and `const MAX = 1000` were two representations. Now they're one.
-- Each number is written as its value.
-  `const LIMIT = 1_000` and `const LIMIT = 1000` were two representations, and so were `0x1F` and `31`. Now each pair is one.
-- Single and double quotes make no difference, and nor does an escaped quote. Every other escape keeps its spelling.
-  `var msg = 'it\'s '` and `var msg = "it's "` were two representations. Now they're one.
-- GDScript reads `&&`, `||` and `!` the same as `and`, `or` and `not`, so they share a representation.
-  `return year % 4 == 0 && y` and `return year % 4 == 0 and y` were two representations, and so were `return !x` and `return not x`. Now each pair is one.
-- A comma after the last item makes no difference.
-  `return [msg, 1.5,]` and `return [msg, 1.5]` were two representations, and so were `g(n, b,)` and `g(n, b)`. Now each pair is one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
 GDScript's parser reads each of these pairs as the same program, so Rosetta gives them one representation.
-The old representer did the same for `;`, a backslash at the end of a line and `#region` lines, and for the other pairs kept each spelling apart.
+The original representer did the same for `;`, a backslash at the end of a line and `#region` lines, and kept the other spellings apart.
 
 - Quote style: `'you'` → `"you"`, and `'''you'''` → `"""you"""`.
 - An escaped quote and the quote itself: `'it\'s'` → `"it's"`.

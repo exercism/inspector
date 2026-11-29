@@ -1,21 +1,19 @@
-Rosetta replaces `exercism/snippet-extractor` for F#.
-[The README](../README.md#snippet) lists the differences that apply to every language.
+# How Rosetta differs from the original snippet extractor for F#
 
-- The snippet skips the `module` and `namespace` lines at the top of the file, and shows the code inside them.
-- The snippet keeps `//` inside a string.
+These are the F#-specific changes:
 
-## What the snippet leaves out
-
-- The snippet skips the `module` and `namespace` declarations at the top of the file, and shows the code inside them. Snippet-extractor kept them.
-  For this file, the snippet started at `namespace Exercism`. Now it starts at `let twice x = x * 2`:
+- **The snippet skips the `module` and `namespace` lines at the top of the file, and shows the code inside them.** The original snippet extractor kept them. For example, the snippet for this file used to start at `namespace Exercism`, and now starts at `let twice x = x * 2`:
   ```fsharp
   namespace Exercism
 
   module Helpers =
       let twice x = x * 2
   ```
+- **The snippet keeps `//` inside a string.** The original snippet extractor read it as the start of a comment, and cut the rest of the line. For example, `let url = "https://exercism.org"` used to show as `let url = "https:`, and now shows in full.
 
-## What the snippet keeps
+## Global changes
 
-- The snippet keeps a `//` inside a string. Snippet-extractor read it as the start of a comment, and cut the rest of the line.
-  `let url = "https://exercism.org"` became `let url = "https:` in the snippet. Now the snippet shows the whole line.
+Additionally, there are global changes that apply (see the [transition README](../README.md#snippet) for full details):
+
+- Every comment is removed, wherever it is.
+- Tracks without their own rules lose their comments too.

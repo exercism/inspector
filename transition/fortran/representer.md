@@ -1,27 +1,25 @@
-Rosetta replaces Basic for Fortran, because Fortran had no representer of its own. Basic splits the code into tokens, keeps line breaks and renames nothing.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Fortran representer
+
+Fortran had no representer of its own, so the track used Basic, which splits the code into tokens, keeps line breaks and renames nothing.
 [suggestions.md](./suggestions.md) lists further changes for the maintainers to discuss.
 
-- The case of keywords and library names makes no difference.
-- Line breaks and `&` continuations make no difference.
-- The name after `end` and the spelling of an end statement make no difference.
-- `.eq.` and `==`, and the other pairs of relational operators, make no difference.
-- `(/ 1, 2 /)` and `[1, 2]` make no difference.
+These are the Fortran-specific changes from Basic:
 
-## Solutions that now share a representation
+- **The case of keywords and library names no longer matters**, because Fortran ignores it. We write them all in lower case, and strings keep their case. For example, `MOD(year, 4) == 0 .AND. x` and `mod(year, 4) == 0 .and. x` used to get different representations, and now share one.
+- **Line breaks and `&` continuations no longer matter.** For example, `r = a .and. &` with `b` on the next line used to get a different representation from `r = a .and. b`, and now they share one.
+- **The name after `end`, and the kind of unit it ends, no longer matter.** For example, `end function is_leap_year`, `end function` and `end` used to give three representations, and now give one.
+- **`.eq.` and `==` are the same**, and so are `.ne.`, `.lt.`, `.le.`, `.gt.` and `.ge.` and their symbols. For example, `mod(year, 400) .EQ. 0` and `mod(year, 400) == 0` now share a representation.
+- **`(/ 1, 2 /)` and `[1, 2]` are the same array.** For example, `x = (/ 1, 2 /)` and `x = [1, 2]` now share a representation.
+- **A keyword with or without its space is the same.** For example, `else if (x < 0) then` and `elseif (x < 0) then` now share a representation.
 
-- Fortran ignores the case of names and keywords, so Rosetta writes them all in lower case. Strings keep their case.
-  `MOD(year, 4) == 0 .AND. x` and `mod(year, 4) == 0 .and. x` were two representations. Now they're one.
-- Line breaks make no difference, so a statement split with `&` shares a representation with the same statement on one line.
-  `r = a .and. &` with `b` on the next line, and `r = a .and. b`, were two representations. Now they're one.
-- The name after `end` and the kind of unit it ends make no difference.
-  `end function is_leap_year`, `end function` and `end` were three representations. Now they're one.
-- Fortran's parser reads `.eq.` and `==` as the same operator, and the same goes for `.ne.`, `.lt.`, `.le.`, `.gt.` and `.ge.`.
-  `mod(year, 400) .EQ. 0` and `mod(year, 400) == 0` were two representations. Now they're one.
-- An array written with `(/ /)` shares a representation with the same array written with `[ ]`.
-  `x = (/ 1, 2 /)` and `x = [1, 2]` were two representations. Now they're one.
-- A keyword with or without its space makes no difference.
-  `else if (x < 0) then` and `elseif (x < 0) then` were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 

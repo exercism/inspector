@@ -1,22 +1,23 @@
-Rosetta replaces Basic for Free Pascal, because Free Pascal had no representer of its own. Basic splits the code into tokens, keeps line breaks and renames nothing.
-[The README](../README.md#representer) lists the differences that apply to every language.
+# How Rosetta differs from the original Free Pascal representer
+
+Free Pascal had no representer of its own, so the track used Basic, which splits the code into tokens, keeps line breaks and renames nothing.
 [suggestions.md](./suggestions.md) lists further changes for the maintainers to discuss.
 
-- The case of keywords and library names makes no difference.
-- `otherwise` and `else` in a `case` make no difference.
-- A `;` before `end` makes no difference.
-- A character code such as `#65` shares a representation with the character it stands for.
+These are the Free Pascal-specific changes from Basic:
 
-## Solutions that now share a representation
+- **The case of keywords and library names no longer matters**, because Free Pascal ignores it. We write them all in lower case, and strings keep their case. For example, `Result := IntToStr(Year)` and `result := inttostr(year)` used to get different representations, and now share one.
+- **`otherwise` and `else` in a `case` are the same.** For example, `case x of 1: a; otherwise b end` and `case x of 1: a; else b end` now share a representation.
+- **A `;` before `end` no longer matters.** For example, `begin a; b; end` and `begin a; b end` now share a representation.
+- **A character code is the same as the character it stands for**, and so is `''` inside a string. For example, `S := 'it''s' + #65` and `S := 'it'#39's' + 'A'` now share a representation. A code above 127, such as `#200`, keeps its spelling, because its value depends on the string type.
 
-- Free Pascal ignores the case of names and keywords, so Rosetta writes them all in lower case. Strings keep their case.
-  `Result := IntToStr(Year)` and `result := inttostr(year)` were two representations. Now they're one.
-- `otherwise` and `else` in a `case` share a representation.
-  `case x of 1: a; otherwise b end` and `case x of 1: a; else b end` were two representations. Now they're one.
-- A `;` before `end` makes no difference.
-  `begin a; b; end` and `begin a; b end` were two representations. Now they're one.
-- A character code shares a representation with the character it stands for, and the same goes for `''` inside a string.
-  `S := 'it''s' + #65` and `S := 'it'#39's' + 'A'` were two representations. Now they're one.
+## Global changes
+
+Additionally, there are several global changes that apply (see the [transition README](../README.md#representer) for full details):
+
+- We strip comments and imports.
+- We normalise names, quote style, number spelling and grouping brackets.
+- The names and order of files don't matter.
+- A solution that doesn't parse gets a representation from Basic.
 
 ## Spellings that share a representation
 
