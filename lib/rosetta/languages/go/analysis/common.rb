@@ -21,9 +21,7 @@ module Rosetta::Languages::Go::Analysis
       def guard_strings_compare! = guard_avoids!("strings.Compare({{...}})", comment: "go.general.strings_compare_used")
 
       # strings.TrimSpace(name)
-      def guard_trim_space!
-        guard_avoids!("strings.TrimSpace({{...}})", comment: "go.general.strings_trim_space_used", type: :informative)
-      end
+      def guard_trim_space! = guard_avoids!("strings.TrimSpace({{...}})", comment: "go.general.strings_trim_space_used")
 
       # A length can't be below zero, so `len(a) <= 0` means `len(a) == 0`.
       def guard_impossible_length!

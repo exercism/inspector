@@ -34,7 +34,7 @@ These changes apply to every comment:
 
 - The analysis gives no status. The old analyzer approved, disapproved or referred each solution, and the website no longer reads the status.
 - The old analyzer stopped at the first of many checks, so a solution often got one comment where it needed several. Each check now runs on its own, unless this list says otherwise.
-- An essential comment ends the analysis, and the essential comments of the old analyzer were about code that passes its tests. They are actionable.
+- Each comment has the type that the old analyzer gave it. An essential comment ends the analysis, so no other comment follows it.
 - The old analyzer celebrated a solution that matched the exemplar (`general.exemplar`). The website gives that comment. So the 16 exercises that only had that comment, and freelancer-rates and poetry-club-door-policy, have no analysis.
 - The old analyzer only gave many comments to a solution close to its one expected shape (such as a one-line two-fer with `'you'` as the default). Each comment now looks only for the code it talks about.
 
@@ -47,7 +47,7 @@ Each rule of the old analyzer, and what happened to it:
 - `resistor-color.signature_not_optimal`, `use_index_of`, `use_array_comprehensions`, `use_implicit_includes` and `dont_normalise_inputs`.
 - `resistor-color-duo.signature_not_optimal`, `use_array_comprehensions`, `prefer_number_over_parse` and `use_math_instead_of_type_juggling`.
 - `annalyns-infiltration.must_not_explicitly_cast` and `can_simplify_conditionals`.
-- `elyses-analytic-enchantments.must_avoid_imperative_loop`, which still ends the analysis.
+- `elyses-analytic-enchantments.must_avoid_imperative_loop`.
 - `general.prefer_built_in_method` (elyses-analytic-enchantments), which still names only the first missing method and ends the analysis.
 - `vehicle-purchase.unnecessary_if_statement`.
 
@@ -55,7 +55,7 @@ Each rule of the old analyzer, and what happened to it:
 
 - `general.prefer_strict_equality` (two-fer) holds for `==` or `!=` anywhere in `twoFer`. The old analyzer only looked at an `if` on the parameter.
 - `two-fer.optimise_default_value` holds if `twoFer` has one `if` or ternary and it tests the parameter. For a ternary, the old analyzer looked at its branches, and the analysis looks at its test, as for an `if`.
-- `general.remove_stub_throw` (two-fer) holds for the stub's `throw` at the top level of `twoFer`, such as after its `return`. It is actionable, so the analysis carries on.
+- `general.remove_stub_throw` (two-fer) holds for the stub's `throw` at the top level of `twoFer`, such as after its `return`.
 - `general.prefer_templated_strings` (two-fer) holds for `+` with a string anywhere in `twoFer`. The old analyzer only gave it to a one-line solution with `'you'` as the default.
 - `two-fer.optimise_explicity_default_value` also holds for `name ?? 'you'`, which does the same as `name || 'you'`.
 - `two-fer.export_inline` holds for any `export { }` list. The old analyzer only gave it to an approved solution.

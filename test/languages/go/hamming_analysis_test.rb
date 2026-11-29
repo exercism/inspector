@@ -24,21 +24,27 @@ class GoHammingAnalysisTest < Minitest::Test
   end
 
   def test_bytes_disguised_as_runes
-    assert_equal ["go.hamming.comparing_bytes_disguised_as_runes"],
-      analyse(loop("for i := 0; i < len(a); i++ {", "rune(a[i]) != rune(b[i])"))
+    body = loop("for i := 0; i < len(a); i++ {", "rune(a[i]) != rune(b[i])")
+    assert_equal ["go.hamming.comparing_bytes_disguised_as_runes"], analyse(body)
+    assert_equal ["informative"], types(body)
   end
 
   def test_a_rune_compared_with_a_byte
-    assert_equal ["go.hamming.mixture_of_runes_and_bytes"], analyse(loop("for i, r := range a {", "r != rune(b[i])"))
+    body = loop("for i, r := range a {", "r != rune(b[i])")
+    assert_equal ["go.hamming.mixture_of_runes_and_bytes"], analyse(body)
+    assert_equal ["informative"], types(body)
   end
 
   def test_a_rune_index_used_for_bytes
-    assert_equal ["go.hamming.rune_index_used_with_bytes"], analyse(loop("for i := range a {", "a[i] != b[i]"))
+    body = loop("for i := range a {", "a[i] != b[i]")
+    assert_equal ["go.hamming.rune_index_used_with_bytes"], analyse(body)
+    assert_equal ["informative"], types(body)
   end
 
   def test_a_rune_converted_to_a_byte
-    assert_equal ["go.hamming.lossy_rune_to_byte_conversion"],
-      analyse(loop("for i, r := range []rune(a) {\n\t_ = i\n}\nfor _, r := range a {", "byte(r) != 0"))
+    body = loop("for i, r := range []rune(a) {\n\t_ = i\n}\nfor _, r := range a {", "byte(r) != 0")
+    assert_equal ["go.hamming.lossy_rune_to_byte_conversion"], analyse(body)
+    assert_equal ["informative"], types(body)
   end
 
   def test_conversions_to_strings
@@ -85,8 +91,9 @@ class GoHammingAnalysisTest < Minitest::Test
   end
 
   def test_a_check_for_empty_strands
-    assert_equal ["go.hamming.extra_if_strings_empty"],
-      analyse(guarded('errors.New("strands differ")', extra: "if a == \"\" {\n\treturn 0, nil\n}\n"))
+    body = guarded('errors.New("strands differ")', extra: "if a == \"\" {\n\treturn 0, nil\n}\n")
+    assert_equal ["go.hamming.extra_if_strings_empty"], analyse(body)
+    assert_equal ["actionable"], types(body)
   end
 
   def test_counting_with_plus_one
@@ -109,7 +116,9 @@ class GoHammingAnalysisTest < Minitest::Test
   end
 
   def test_changing_the_case
-    assert_equal ["go.hamming.hamming_is_case_sensitive"], analyse("a = strings.ToUpper(a)\n_ = b\nreturn 0, nil")
+    body = "a = strings.ToUpper(a)\n_ = b\nreturn 0, nil"
+    assert_equal ["go.hamming.hamming_is_case_sensitive"], analyse(body)
+    assert_equal ["informative"], types(body)
   end
 
   def test_general_error_checks
@@ -128,7 +137,9 @@ class GoHammingAnalysisTest < Minitest::Test
   end
 
   def test_trim_space
-    assert_equal ["go.general.strings_trim_space_used"], analyse("a = strings.TrimSpace(a)\n_ = b\nreturn 0, nil")
+    body = "a = strings.TrimSpace(a)\n_ = b\nreturn 0, nil"
+    assert_equal ["go.general.strings_trim_space_used"], analyse(body)
+    assert_equal ["actionable"], types(body)
   end
 
   def test_an_impossible_length
@@ -150,9 +161,10 @@ class GoHammingAnalysisTest < Minitest::Test
   end
 
   private
-  def analyse(body)
-    comments("hamming", "package hamming\n\nfunc Distance(a, b string) (int, error) {\n#{body.gsub(/^(?=.)/, "\t")}\n}\n")
-  end
+  def analyse(body) = comments("hamming", solution(body))
+  def types(body) = comment_types("hamming", solution(body))
+
+  def solution(body) = "package hamming\n\nfunc Distance(a, b string) (int, error) {\n#{body.gsub(/^(?=.)/, "\t")}\n}\n"
 
   # A loop that counts the places where the condition holds.
   def loop(header, condition) = "count := 0\n#{header}\n\tif #{condition} {\n\t\tcount++\n\t}\n}\nreturn count, nil"

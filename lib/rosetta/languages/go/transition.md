@@ -32,7 +32,10 @@ Go's parser reads each of these pairs as the same program, so Rosetta gives them
 The analysis replaces the old Go analyzer (`exercism/go-analyzer`), for the three exercises it covered: two-fer, hamming and raindrops.
 It gives the same comment keys and params, apart from the differences listed below.
 The old analyzer gave its comments no type, and gave each one a severity.
-This analysis makes a comment with severity 0 informative, and every other comment actionable.
+This analysis gives each comment a type that fits its text.
+A comment that asks for a specific change is actionable.
+A comment that gives a tip the student can ignore is informative, such as a note that comparing bytes is safe for ASCII strands.
+The informative comments are `custom_error_created`, `section_about_comments`, two-fer's `plus_used_for_concatenation`, hamming's `comparing_bytes`, `comparing_bytes_disguised_as_runes`, `mixture_of_runes_and_bytes`, `rune_index_used_with_bytes`, `lossy_rune_to_byte_conversion` and `hamming_is_case_sensitive`, and raindrops' `plus_equal_comment`.
 
 ### Ported as they were
 

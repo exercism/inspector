@@ -10,7 +10,8 @@ module Rosetta::Languages::JavaScript::Analysis
     LARGE_NUMBER = /(?<![\w.])(1000000000000|1000000000 \* 1000|1000 \* 1000000000|1000 \* 1000 \* 1000)(?![\w.])/
 
     # new Date(date.valueOf() + GIGASECOND)
-    guard_avoids! "{{_}}.valueOf()", in: "gigasecond", comment: "javascript.gigasecond.dont_use_date_value"
+    guard_avoids! "{{_}}.valueOf()", in: "gigasecond", comment: "javascript.gigasecond.dont_use_date_value",
+                  type: :essential
 
     def call
       check_signature!
@@ -43,7 +44,7 @@ module Rosetta::Languages::JavaScript::Analysis
     def check_for_date_parse!
       return unless contains?(body(entry), "Date.parse({{...}})")
 
-      actionable!("javascript.gigasecond.dont_use_date_parse", "parameter.name": parameter_name(parameters(entry).first))
+      essential!("javascript.gigasecond.dont_use_date_parse", "parameter.name": parameter_name(parameters(entry).first))
     end
 
     # `setSeconds` changes the Date that the test passes in, and `getSeconds`
@@ -55,7 +56,7 @@ module Rosetta::Languages::JavaScript::Analysis
       if contains?(body(entry), "{{parameter}}.setSeconds({{...}})", bindings:)
         actionable!("javascript.gigasecond.prefer_side_effect_free_date")
       elsif contains?(body(entry), "{{parameter}}.getSeconds()", bindings:)
-        actionable!("javascript.gigasecond.dont_use_get_seconds")
+        essential!("javascript.gigasecond.dont_use_get_seconds")
       end
     end
 

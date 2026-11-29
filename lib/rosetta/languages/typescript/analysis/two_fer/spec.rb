@@ -35,7 +35,7 @@ module Rosetta::Languages::TypeScript::Analysis
       type = parameter_type(parameters(twofer).first)
       return unless type&.type == "type_identifier" && BOXED_TYPES.include?(type.text)
 
-      actionable!("typescript.general.unexpected_boxed_type", "boxed.type": type.text, "literal.type": type.text.downcase)
+      essential!("typescript.general.unexpected_boxed_type", "boxed.type": type.text, "literal.type": type.text.downcase)
     end
 
     ### Questions ###

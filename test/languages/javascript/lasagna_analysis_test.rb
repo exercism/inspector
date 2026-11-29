@@ -42,10 +42,12 @@ class JavaScriptLasagnaAnalysisTest < Minitest::Test
   def test_redoing_the_preparation_time
     must_call = ["javascript.lasagna.must_call_preparation_time_in_minutes",
                  { target: "totalTimeInMinutes", function: "preparationTimeInMinutes" }]
-    assert_equal [must_call],
-      analyse(EXEMPLAR.sub("preparationTimeInMinutes(numberOfLayers) +", "numberOfLayers * PREPARATION_MINUTES_PER_LAYER +"))
+    source = EXEMPLAR.sub("preparationTimeInMinutes(numberOfLayers) +", "numberOfLayers * PREPARATION_MINUTES_PER_LAYER +")
+    assert_equal [must_call], analyse(source)
+    assert_equal ["essential"], types(source)
   end
 
   private
   def analyse(source) = comments("lasagna", source)
+  def types(source) = comment_types("lasagna", source)
 end

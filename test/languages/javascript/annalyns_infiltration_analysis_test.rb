@@ -8,14 +8,16 @@ class JavaScriptAnnalynsInfiltrationAnalysisTest < Minitest::Test
                          "export const canSpy = (knight, archer, prisoner) => knight || archer || prisoner;")
   end
 
-  def test_boolean_literals
-    assert_equal ["javascript.annalyns-infiltration.must_not_use_literals"],
-      analyse("export const canExecuteFastAttack = (knightIsAwake) => knightIsAwake === false;")
+  def test_boolean_literals_end_the_analysis
+    source = "export const canExecuteFastAttack = (knightIsAwake) => Boolean(knightIsAwake === false);"
+    assert_equal ["javascript.annalyns-infiltration.must_not_use_literals"], analyse(source)
+    assert_equal ["essential"], types(source)
   end
 
   def test_boolean_casts
-    assert_equal ["javascript.annalyns-infiltration.must_not_explicitly_cast"],
-      analyse("export const canSpy = (knight, archer, prisoner) => Boolean(knight || archer || prisoner);")
+    source = "export const canSpy = (knight, archer, prisoner) => Boolean(knight || archer || prisoner);"
+    assert_equal ["javascript.annalyns-infiltration.must_not_explicitly_cast"], analyse(source)
+    assert_equal ["essential"], types(source)
   end
 
   def test_an_if
@@ -27,4 +29,5 @@ class JavaScriptAnnalynsInfiltrationAnalysisTest < Minitest::Test
 
   private
   def analyse(source) = comments("annalyns-infiltration", source)
+  def types(source) = comment_types("annalyns-infiltration", source)
 end

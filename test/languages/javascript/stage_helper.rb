@@ -20,7 +20,19 @@ end
 module JavaScriptAnalysis
   # Each comment as its key, with its params if it has any.
   def comments(slug, source, track: "javascript", file: "solution.js")
+    analysis_comments(slug, source, track:, file:).map do |comment|
+      comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment]
+    end
+  end
+
+  # Each comment's type, such as "essential".
+  def comment_types(slug, source, track: "javascript", file: "solution.js")
+    analysis_comments(slug, source, track:, file:).map { |comment| comment[:type] }
+  end
+
+  private
+  def analysis_comments(slug, source, track: "javascript", file: "solution.js")
     analysis = Rosetta::Generate.(track, { file => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]
-    analysis.fetch(:comments).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+    analysis.fetch(:comments)
   end
 end

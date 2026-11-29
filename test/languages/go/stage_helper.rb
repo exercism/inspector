@@ -23,9 +23,17 @@ end
 module GoAnalysis
   # Each comment as its key, with its params if it has any.
   def comments(slug, source)
+    analysis_comments(slug, source).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+  end
+
+  # Each comment's type, such as "essential".
+  def comment_types(slug, source) = analysis_comments(slug, source).map { |comment| comment[:type] }
+
+  private
+  def analysis_comments(slug, source)
     analysis = Rosetta::Generate.("go", { "solution.go" => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]
     raise analysis.inspect unless analysis[:comments]
 
-    analysis.fetch(:comments).map { |comment| comment[:params] ? [comment[:comment], comment[:params]] : comment[:comment] }
+    analysis.fetch(:comments)
   end
 end

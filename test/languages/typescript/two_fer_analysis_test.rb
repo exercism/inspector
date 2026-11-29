@@ -37,8 +37,9 @@ class TypeScriptTwoFerAnalysisTest < Minitest::Test
 
   def test_a_boxed_type
     boxed = ["typescript.general.unexpected_boxed_type", { "boxed.type": "String", "literal.type": "string" }]
-    assert_equal [boxed], analyse("export function twoFer(name: String = 'you'): string {\n" \
-                                  "  return `One for ${name}, one for me.`;\n}")
+    source = "export function twoFer(name: String = 'you'): string {\n  return `One for ${name}, one for me.`;\n}"
+    assert_equal [boxed], analyse(source)
+    assert_equal ["essential"], types(source)
     assert_empty analyse("type Name = string;\nexport function twoFer(name: Name = 'you'): string {\n" \
                          "  return `One for ${name}, one for me.`;\n}")
   end
@@ -56,4 +57,5 @@ class TypeScriptTwoFerAnalysisTest < Minitest::Test
 
   private
   def analyse(source) = comments("two-fer", source)
+  def types(source) = comment_types("two-fer", source)
 end

@@ -32,7 +32,7 @@ module Rosetta::Languages::JavaScript::Analysis
       total = function_named("totalTimeInMinutes")
       return if !total || contains?(total, "preparationTimeInMinutes({{...}})")
 
-      actionable!("javascript.lasagna.must_call_preparation_time_in_minutes",
+      essential!("javascript.lasagna.must_call_preparation_time_in_minutes",
         target: "totalTimeInMinutes", function: "preparationTimeInMinutes")
     end
   end

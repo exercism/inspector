@@ -19,7 +19,7 @@ module Rosetta::Languages::JavaScript::Analysis
 
     # The tests pass one list, so any other parameter will be undefined.
     def check_signature!
-      actionable!("javascript.resistor-color-duo.signature_not_optimal") if parameters(entry).size > 1
+      essential!("javascript.resistor-color-duo.signature_not_optimal") if parameters(entry).size > 1
     end
 
     def check_for_loop!

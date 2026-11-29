@@ -3,7 +3,8 @@
 module Rosetta::Languages::JavaScript::Analysis
   class ResistorColor < Common
     # if (COLORS.includes(color))
-    guard_avoids! "{{_}}.includes({{...}})", in: "colorCode", comment: "javascript.resistor-color.use_implicit_includes"
+    guard_avoids! "{{_}}.includes({{...}})", in: "colorCode", comment: "javascript.resistor-color.use_implicit_includes",
+                  type: :essential
 
     # The tests only pass colors in lower case.
     guard_avoids! "{{_}}.toLowerCase()", in: "colorCode", comment: "javascript.resistor-color.dont_normalise_inputs"
@@ -18,16 +19,16 @@ module Rosetta::Languages::JavaScript::Analysis
 
     # The tests pass one color, so any other parameter will be undefined.
     def check_signature!
-      actionable!("javascript.resistor-color.signature_not_optimal") if parameters(entry).size > 1
+      essential!("javascript.resistor-color.signature_not_optimal") if parameters(entry).size > 1
     end
 
     # `indexOf` finds the color's index, which is its code, so the function
     # needs no search of its own.
     def check_for_index_search!
       if contains?(body(entry), "{{_}}.findIndex({{...}})")
-        actionable!("javascript.resistor-color.use_index_of", current: ".findIndex(...)")
+        essential!("javascript.resistor-color.use_index_of", current: ".findIndex(...)")
       elsif (current = loop_in(body(entry)))
-        actionable!("javascript.resistor-color.use_array_comprehensions", current:)
+        essential!("javascript.resistor-color.use_array_comprehensions", current:)
       end
     end
 

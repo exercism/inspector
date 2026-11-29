@@ -8,10 +8,11 @@ class JavaScriptTwoFerAnalysisTest < Minitest::Test
     assert_empty analyse("export function twoFer(name = 'you') {\n  return `One for ${name}, one for me.`;\n}")
   end
 
-  def test_the_stub_throw_left_after_the_return
-    assert_equal ["javascript.general.remove_stub_throw"],
-      analyse("export function twoFer(name = 'you') {\n  return `One for ${name}, one for me.`;\n" \
-              "  throw new Error('Remove this line and implement the function');\n}")
+  def test_the_stub_throw_left_after_the_return_ends_the_analysis
+    source = "export function twoFer(name = 'you') {\n  return 'One for ' + name + ', one for me.';\n" \
+             "  throw new Error('Remove this line and implement the function');\n}"
+    assert_equal ["javascript.general.remove_stub_throw"], analyse(source)
+    assert_equal ["essential"], types(source)
     assert_empty analyse("export function twoFer(name = 'you') {\n" \
                          "  if (name.length > 99) throw new Error('Please implement a shorter name');\n" \
                          "  return `One for ${name}, one for me.`;\n}")
@@ -69,4 +70,5 @@ class JavaScriptTwoFerAnalysisTest < Minitest::Test
 
   private
   def analyse(source) = comments("two-fer", source)
+  def types(source) = comment_types("two-fer", source)
 end

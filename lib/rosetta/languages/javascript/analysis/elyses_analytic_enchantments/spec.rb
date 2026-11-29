@@ -25,8 +25,7 @@ module Rosetta::Languages::JavaScript::Analysis
     def check_for_loops!
       return unless loop_in(tree)
 
-      actionable!("javascript.elyses-analytic-enchantments.must_avoid_imperative_loop")
-      stop!
+      essential!("javascript.elyses-analytic-enchantments.must_avoid_imperative_loop")
     end
 
     # Name the first method that is missing, and leave the rest for later.

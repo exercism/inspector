@@ -13,13 +13,13 @@ module Rosetta::Languages::Go::Analysis
     guard_extra_variable!
 
     guard_avoids! "rune({{_}}[{{_}}]) == rune({{_}}[{{_}}])", "rune({{_}}[{{_}}]) != rune({{_}}[{{_}}])",
-                  comment: "go.hamming.comparing_bytes_disguised_as_runes"
+                  comment: "go.hamming.comparing_bytes_disguised_as_runes", type: :informative
     guard_avoids! "{{x}} += 1", "{{x}} = {{x}} + 1", "{{x}} = 1 + {{x}}", comment: "go.hamming.use_increase_operator"
     guard_avoids! "return", in: "Distance", comment: "go.hamming.use_of_naked_returns"
     guard_avoids! "strings.Split({{...}})", comment: "go.hamming.strings_split_used"
     guard_avoids! "error(nil)", comment: "go.hamming.defining_empty_error"
     guard_avoids! "strings.ToLower({{...}})", "strings.ToUpper({{...}})", "unicode.ToLower({{...}})", "unicode.ToUpper({{...}})",
-                  comment: "go.hamming.hamming_is_case_sensitive"
+                  comment: "go.hamming.hamming_is_case_sensitive", type: :informative
 
     def call
       check_for_bytes_and_runes!
@@ -45,9 +45,9 @@ module Rosetta::Languages::Go::Analysis
     #   if a[i] != b[i] { ... }                             compares bytes
     def check_for_bytes_and_runes!
       if range_loops.any? { |loop| compares_rune_with_byte?(loop) }
-        actionable!("go.hamming.mixture_of_runes_and_bytes")
+        informative!("go.hamming.mixture_of_runes_and_bytes")
       elsif range_loops.any? { |loop| indexes_by_rune_index?(loop) }
-        actionable!("go.hamming.rune_index_used_with_bytes")
+        informative!("go.hamming.rune_index_used_with_bytes")
       elsif compares_bytes?
         informative!("go.hamming.comparing_bytes")
       end
@@ -56,7 +56,7 @@ module Rosetta::Languages::Go::Analysis
     # for _, r := range a { ... byte(r) ... }
     def check_for_lossy_conversion!
       lossy = range_loops.any? { |loop| loop["value"] && contains?(loop["body"], "byte({{value}})", bindings: loop) }
-      actionable!("go.hamming.lossy_rune_to_byte_conversion") if lossy
+      informative!("go.hamming.lossy_rune_to_byte_conversion") if lossy
     end
 
     # for i, r := range a { if string(r) != string(b[i]) { ... } }
@@ -111,7 +111,7 @@ module Rosetta::Languages::Go::Analysis
         contains?(statement[:condition], '{{_}} == ""', '"" == {{_}}', "len({{_}}) == 0", "0 == len({{_}})") &&
           contains?(statement[:consequence], "return 0, nil")
       end
-      informative!("go.hamming.extra_if_strings_empty") if checks
+      actionable!("go.hamming.extra_if_strings_empty") if checks
     end
 
     ### Questions ###

@@ -11,7 +11,9 @@ class PythonTwoFerAnalysisTest < Minitest::Test
   end
 
   def test_a_solution_with_no_default_value
-    assert_equal ["python.two-fer.no_def_arg"], analyse("def two_fer(*names):", '    return f"One for {names[0]}, one for me."')
+    lines = ["def two_fer(*names):", '    return "One for " + names[0] + ", one for me."']
+    assert_equal ["python.two-fer.no_def_arg"], analyse(*lines)
+    assert_equal ["essential"], types(*lines)
   end
 
   def test_a_default_value_with_type_hints_or_after_other_parameters
@@ -52,4 +54,5 @@ class PythonTwoFerAnalysisTest < Minitest::Test
 
   private
   def analyse(*lines) = comments("two-fer", "#{lines.join("\n")}\n")
+  def types(*lines) = comment_types("two-fer", "#{lines.join("\n")}\n")
 end

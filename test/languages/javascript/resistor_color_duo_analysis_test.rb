@@ -15,8 +15,9 @@ class JavaScriptResistorColorDuoAnalysisTest < Minitest::Test
   end
 
   def test_extra_parameters
-    assert_equal ["javascript.resistor-color-duo.signature_not_optimal"],
-      analyse("export const decodedValue = ([tens, ones], base = 10) => colorCode(tens) * base + colorCode(ones);")
+    source = "export const decodedValue = ([tens, ones], base = 10) => colorCode(tens) * base + colorCode(ones);"
+    assert_equal ["javascript.resistor-color-duo.signature_not_optimal"], analyse(source)
+    assert_equal ["essential"], types(source)
   end
 
   def test_a_loop
@@ -39,4 +40,5 @@ class JavaScriptResistorColorDuoAnalysisTest < Minitest::Test
 
   private
   def analyse(source) = comments("resistor-color-duo", COLORS + source)
+  def types(source) = comment_types("resistor-color-duo", COLORS + source)
 end

@@ -44,7 +44,7 @@ module Rosetta::Languages::JavaScript::Analysis
     end
 
     def check_for_stub_throw!(names)
-      actionable!("#{track}.general.remove_stub_throw") if names.any? { |name| stub_throw?(function_named(name)) }
+      essential!("#{track}.general.remove_stub_throw") if names.any? { |name| stub_throw?(function_named(name)) }
     end
 
     ### Questions ###

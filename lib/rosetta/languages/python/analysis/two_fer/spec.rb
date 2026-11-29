@@ -9,7 +9,8 @@ module Rosetta::Languages::Python::Analysis
                     "def two_fer({{...}}, {{_}}: {{_}} = {{_}}, {{...}}):\n    {{...}}",
                     "def two_fer({{...}}, {{_}}: {{_}} = {{_}}, {{...}}) -> {{_}}:\n    {{...}}",
                     in: "two_fer",
-                    comment: "python.two-fer.no_def_arg"
+                    comment: "python.two-fer.no_def_arg",
+                    type: :essential
 
     # A default value for the name makes an `if` unnecessary. The pattern
     # matches any number of `elif` clauses, and an `if` with no `else`.

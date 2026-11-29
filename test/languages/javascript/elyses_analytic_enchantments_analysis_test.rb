@@ -17,9 +17,10 @@ class JavaScriptElysesAnalyticEnchantmentsAnalysisTest < Minitest::Test
   end
 
   def test_a_loop_ends_the_analysis
-    assert_equal ["javascript.elyses-analytic-enchantments.must_avoid_imperative_loop"],
-      analyse(EXEMPLAR.sub("stack.includes(card)", "{\n  for (const c of stack) if (c === card) return true;\n" \
-                                                   "  return false;\n}"))
+    source = EXEMPLAR.sub("stack.includes(card)", "{\n  for (const c of stack) if (c === card) return true;\n" \
+                                                  "  return false;\n}")
+    assert_equal ["javascript.elyses-analytic-enchantments.must_avoid_imperative_loop"], analyse(source)
+    assert_equal ["essential"], types(source)
   end
 
   def test_the_first_missing_method
@@ -30,4 +31,5 @@ class JavaScriptElysesAnalyticEnchantmentsAnalysisTest < Minitest::Test
 
   private
   def analyse(source) = comments("elyses-analytic-enchantments", source)
+  def types(source) = comment_types("elyses-analytic-enchantments", source)
 end

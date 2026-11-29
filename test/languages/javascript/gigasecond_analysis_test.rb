@@ -9,8 +9,9 @@ class JavaScriptGigasecondAnalysisTest < Minitest::Test
   end
 
   def test_value_of
-    assert_equal ["javascript.gigasecond.dont_use_date_value"],
-      analyse("const GIGASECOND = 1e12;\nexport const gigasecond = (date) => new Date(date.valueOf() + GIGASECOND);")
+    source = "const GIGASECOND = 1e12;\nexport const gigasecond = (date) => new Date(date.valueOf() + GIGASECOND);"
+    assert_equal ["javascript.gigasecond.dont_use_date_value"], analyse(source)
+    assert_equal ["essential"], types(source)
   end
 
   def test_extra_parameters
@@ -34,8 +35,9 @@ class JavaScriptGigasecondAnalysisTest < Minitest::Test
   end
 
   def test_date_parse
-    assert_equal [["javascript.gigasecond.dont_use_date_parse", { "parameter.name": "date" }]],
-      analyse("const GIGASECOND = 1e12;\nexport const gigasecond = (date) => new Date(Date.parse(date) + GIGASECOND);")
+    source = "const GIGASECOND = 1e12;\nexport const gigasecond = (date) => new Date(Date.parse(date) + GIGASECOND);"
+    assert_equal [["javascript.gigasecond.dont_use_date_parse", { "parameter.name": "date" }]], analyse(source)
+    assert_equal ["essential"], types(source)
   end
 
   def test_set_seconds_changes_the_input
@@ -46,11 +48,13 @@ class JavaScriptGigasecondAnalysisTest < Minitest::Test
   end
 
   def test_get_seconds
-    assert_equal ["javascript.gigasecond.dont_use_get_seconds"],
-      analyse("export function gigasecond(date) {\n  const later = new Date(date);\n" \
-              "  later.setSeconds(date.getSeconds() + 1e9);\n  return later;\n}")
+    source = "export function gigasecond(date) {\n  const later = new Date(date);\n" \
+             "  later.setSeconds(date.getSeconds() + 1e9);\n  return later;\n}"
+    assert_equal ["javascript.gigasecond.dont_use_get_seconds"], analyse(source)
+    assert_equal ["essential"], types(source)
   end
 
   private
   def analyse(source) = comments("gigasecond", source)
+  def types(source) = comment_types("gigasecond", source)
 end

@@ -31,7 +31,7 @@ TypeScript's parser reads each of these pairs as the same program, so Rosetta gi
 The analysis replaces the old TypeScript analyzer (`exercism/typescript-analyzer`), for two-fer, the one exercise it covered.
 It asks JavaScript's two-fer questions with TypeScript's keys, so JavaScript's `transition.md` describes most of the changes.
 It gives the same comment keys and params, and no status.
-An essential comment ends the analysis, and the old analyzer's essential comments on code that passes its tests are actionable.
+Each comment has the type that the old analyzer gave it, and an essential comment ends the analysis.
 
 Each rule of the old analyzer, and what happened to it:
 
@@ -44,7 +44,7 @@ Each rule of the old analyzer, and what happened to it:
 - `general.unexpected_splat_args` has a `parameter.type` that gives the type of one item, such as `string` for `...names: string[]`. The old analyzer gave `string[]`, so its text showed `string[][]`.
 - `general.prefer_strict_equality` holds for `==` or `!=` anywhere in `twoFer`. The old analyzer only looked at an `if` on the parameter.
 - `two-fer.optimise_default_value` holds if `twoFer` has one `if` or ternary and it tests the parameter. For a ternary, the old analyzer looked at its branches, and the analysis looks at its test, as for an `if`.
-- `general.unexpected_boxed_type` holds for `String`, `Number`, `Boolean` and `Object`, the boxed types named in its text. The old analyzer gave it for any named type, such as an alias `Name`. It is actionable.
+- `general.unexpected_boxed_type` holds for `String`, `Number`, `Boolean` and `Object`, the boxed types named in its text. The old analyzer gave it for any named type, such as an alias `Name`.
 - `general.prefer_templated_strings` holds for `+` with a string anywhere in `twoFer`.
 - `two-fer.optimise_explicitly_default_value` also holds for `name ?? 'you'`.
 - `two-fer.export_inline` holds for any `export { }` list.
