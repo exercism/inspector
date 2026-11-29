@@ -1,6 +1,6 @@
 # Suggestions for SQLite
 
-[`transition/sqlite/representer.md`](../../../transition/sqlite/representer.md) says how Rosetta treats SQLite differently from Basic, which the track used before.
+[`representer.md`](./representer.md) says how Rosetta treats SQLite differently from Basic, which the track used before.
 These are changes that could improve it.
 None of them is made, because a change to SQLite's own behaviour needs the maintainers to decide it.
 The counts come from the 328 golden solutions.
