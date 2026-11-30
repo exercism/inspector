@@ -93,7 +93,7 @@ extensions ".rb"
 ### comments_are
 
 A language lists the node types that are comments.
-The engine drops them before `GenerateAST`, and the snippet removes them.
+The engine takes them out of the tree before `GenerateAST`, and keeps the text of each one on the tree's root for the analysis (see `ExtractComments`). The snippet removes them too.
 
 ```ruby
 comments_are :line_comment, :block_comment

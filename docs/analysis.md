@@ -53,6 +53,7 @@ lib/rosetta/languages/ruby/analysis/
   normalise.rb          # optional: rewrites that only the analysis needs
   common.rb             # Ruby::Analysis::Common, the language's helpers and guards
   general_exercise.rb   # the analysis of every exercise without its own folder
+  type_of.rb            # any other file is a command that the checks call (here, C#'s)
   comments/             # the text of the comments shared by every exercise
     explicit_return.md
   lasagna/
@@ -66,6 +67,8 @@ lib/rosetta/languages/ruby/analysis/
 
 Each exercise with its own analysis has a folder named after its slug, such as `two_fer/` for two-fer, with its analysis in `spec.rb`.
 An exercise without a folder gets `GeneralExercise`, from `general_exercise.rb`, which holds the checks that suit any exercise.
+Any other file in `analysis/` holds a command that the checks call, such as C#'s `TypeOf` or Go's `VariableTypes`, which work out types from what the code states.
+Keep that machinery out of `Common`: give each job its own command and its own test, so `Common` stays small.
 
 A comment's key gives the path of its text. `ruby.two-fer.splat_args` is in `two_fer/comments/splat_args.md`, and `ruby.general.explicit_return` is in `comments/explicit_return.md`.
 The website still reads comment text from `exercism/website-copy`, so the text here has to match it until the website reads it from Rosetta.
@@ -73,7 +76,8 @@ The website still reads comment text from `exercism/website-copy`, so the text h
 The engine runs the common stages on the main file, and then the analysis's own `Normalise` stage, if the language has one.
 That stage only has to keep the code's meaning, such as Ruby's, which writes every way of defining a method on a class as `def self.name`, so one pattern finds it.
 It can use the same verbs as the representation's `Normalise` (see [representation.md](./representation.md#verbs-for-normalise)).
-The analysis keeps the imports and the student's names, and doesn't reorder the code.
+The analysis keeps the imports, the student's names and the brackets that only group, and doesn't reorder the code.
+The common stages take the comments out of the tree, but keep their text (see "Reading the source" below).
 
 ## Writing an exercise's analysis
 
@@ -139,6 +143,16 @@ Every pattern matches exactly, so `{{_}} + "{{_}}"` matches an addition of an it
 Each helper takes `bindings:`, and a word in the pattern must then match the same code as the same word in the bindings.
 So `contains?(body, "if {{name}}; {{...}}; else; {{...}}; end", bindings: default_parameter)` holds for a conditional on the method's parameter.
 A `{{_}}` or `{{...}}` never has to match another one.
+
+## Reading the source
+
+The tree holds the code's meaning, which isn't always how the student wrote it: numbers are values, and comments are gone. These helpers read the source itself:
+
+- `code_comments` gives the text of each comment in the main file, such as `"# TODO: tidy up"`. A check about comments reads these, so text inside a string never counts.
+- `source_of(node)` gives the node's code as the student wrote it, such as `1e12` where the tree holds the number's value, for a comment that quotes it.
+- `line_count(node)` gives how many lines of the source the node covers, such as a method's length.
+
+A node that a stage built has no place in the source, so `source_of` gives the tree's text for it, and `line_count` gives nil.
 
 ## Ruby's helpers
 

@@ -30,7 +30,7 @@ For every language, it does these things in order:
 
 1. It ignores files without one of the language's extensions, and test and config files.
 2. It turns Windows line endings into plain line breaks, then parses each file with the language's grammar. If a file doesn't parse, the solution gets Basic's representation instead (see "Basic" below).
-3. It drops the comments declared in `common/spec.rb`, and runs the language's common stages (`GenerateAST`, then `Normalise`) on each file.
+3. It takes out the comments declared in `common/spec.rb`, keeping their text for the analysis, and runs the language's common stages (`GenerateAST`, then `Normalise`) on each file.
 4. It unwraps the brackets that only group (see `unwrap` in [common.md](./common.md#unwrap)), and drops the representation's imports from each file. The analysis keeps the brackets, so a rule can comment on them.
 5. It runs the representation's `Normalise` stage on each file.
 6. It renames every name defined by the solution, wherever the name appears: in its definition, and in every use, call and symbol. A name that the solution doesn't define keeps its name, such as a call to a library method. The engine never reads the exercise's tests or stub for names.
@@ -48,9 +48,10 @@ Basic also represents a solution that its language's grammar can't parse, and it
 
 ## The analysis
 
-Ruby also has an analysis, which gives the student comments on their solution.
-It runs the stages in `common/` and the analysis's own `analysis/normalise.rb` on the main file, and then the exercise's analysis, one file per exercise in [`ruby/analysis/`](../lib/rosetta/languages/ruby/analysis/).
-The analysis keeps the imports and the student's names, and doesn't reorder the code.
+Thirteen tracks have an analysis, which gives the student comments on their solution.
+It runs the stages in `common/` and the language's `analysis/normalise.rb`, if it has one, on the main file, and then the exercise's analysis from `analysis/<exercise>/spec.rb`, or the language's `analysis/general_exercise.rb` for an exercise without its own.
+The analysis keeps the imports, the student's names and the brackets that only group, and doesn't reorder the code.
+The common stages take the comments out of the tree, but keep their text, so a check can still read them.
 [analysis.md](./analysis.md) explains how to write one.
 
 ## The snippet
