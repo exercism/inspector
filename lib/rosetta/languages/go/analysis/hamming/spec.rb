@@ -12,8 +12,6 @@ module Rosetta::Languages::Go::Analysis
     guard_variable_assignment!
     guard_extra_variable!
 
-    guard_avoids! "rune({{_}}[{{_}}]) == rune({{_}}[{{_}}])", "rune({{_}}[{{_}}]) != rune({{_}}[{{_}}])",
-                  comment: "go.hamming.comparing_bytes_disguised_as_runes", type: :actionable
     guard_avoids! "{{x}} += 1", "{{x}} = {{x}} + 1", "{{x}} = 1 + {{x}}", comment: "go.hamming.use_increase_operator"
     guard_avoids! "return", in: "Distance", comment: "go.hamming.use_of_naked_returns"
     guard_avoids! "strings.Split({{...}})", comment: "go.hamming.strings_split_used"
@@ -23,6 +21,7 @@ module Rosetta::Languages::Go::Analysis
 
     def call
       check_for_bytes_and_runes!
+      check_for_bytes_disguised_as_runes!
       check_for_lossy_conversion!
       check_for_string_conversions!
       check_for_repeated_rune_conversions!
@@ -44,18 +43,28 @@ module Rosetta::Languages::Go::Analysis
     #   for i := range a { if a[i] != b[i] { ... } }        indexes bytes by a rune's index
     #   if a[i] != b[i] { ... }                             compares bytes
     def check_for_bytes_and_runes!
-      if range_loops.any? { |loop| compares_rune_with_byte?(loop) }
+      if comparisons.any? { |comparison, function| mixes_runes_and_bytes?(comparison, function) }
         actionable!("go.hamming.mixture_of_runes_and_bytes")
-      elsif range_loops.any? { |loop| indexes_by_rune_index?(loop) }
+      elsif indexes_bytes_by_rune_index?
         actionable!("go.hamming.rune_index_used_with_bytes")
-      elsif compares_bytes?
+      elsif comparisons.any? { |comparison, function| type_of(comparison[:left], function) == "byte" }
         informative!("go.hamming.comparing_bytes")
       end
     end
 
-    # for _, r := range a { ... byte(r) ... }
+    # rune(a[i]) != rune(b[i]), where a and b are strings.
+    def check_for_bytes_disguised_as_runes!
+      disguised = comparisons.any? do |comparison, function|
+        [comparison[:left], comparison[:right]].all? { |side| converts?(side, ["rune", "int32"], "byte", function) }
+      end
+      actionable!("go.hamming.comparing_bytes_disguised_as_runes") if disguised
+    end
+
+    # byte(r), where r is a rune.
     def check_for_lossy_conversion!
-      lossy = range_loops.any? { |loop| loop["value"] && contains?(loop["body"], "byte({{value}})", bindings: loop) }
+      lossy = all_functions.any? do |function|
+        nodes_of_type(function, "call_expression").any? { |call| converts?(call, ["byte", "uint8"], "rune", function) }
+      end
       actionable!("go.hamming.lossy_rune_to_byte_conversion") if lossy
     end
 
@@ -119,44 +128,72 @@ module Rosetta::Languages::Go::Analysis
     memoize
     def distance = function_named("Distance")
 
-    # The names of Distance's two strands, as `a` and `b`.
-    memoize
-    def strands
-      names = distance ? string_parameters(distance) : []
-      names.size == 2 ? { "a" => names[0], "b" => names[1] } : {}
-    end
+    CONVERSIONS = ["byte", "rune", "string", "uint8", "int32"].freeze
 
-    def strand?(node) = strands.values.any? { |strand| text_of(strand) == text_of(node) }
-
-    # The bindings of each loop that ranges over a strand: its `index`, its
-    # `value` (if it has one) and its `body`.
+    # Each `==` and `!=` inside a loop, with the function it's in.
     memoize
-    def range_loops
-      codes = ["for {{index}}, {{value}} := range {{strand}} { {{...}} }", "for {{index}} := range {{strand}} { {{...}} }"]
-      all_matches(tree, codes, {}).filter_map do |loop|
-        found = match(loop, *codes)
-        found.merge("body" => loop[:body]) if strand?(found["strand"])
+    def comparisons
+      all_functions.flat_map do |function|
+        found = nodes_of_type(function, "for_statement").flat_map { |loop| nodes_of_type(loop[:body], "binary_expression") }
+        comparisons = found.uniq.select { |comparison| ["==", "!="].include?(comparison[:operator]&.type) }
+        comparisons.map { |comparison| [comparison, function] }
       end
     end
 
-    # r != rune(b[i]), either way round.
-    def compares_rune_with_byte?(loop)
-      return false unless loop["value"]
-
-      contains?(loop["body"], "{{value}} == rune({{_}}[{{index}}])", "{{value}} != rune({{_}}[{{index}}])",
-                "rune({{_}}[{{index}}]) == {{value}}", "rune({{_}}[{{index}}]) != {{value}}", bindings: loop.slice("value", "index"))
+    # r != rune(b[i]), where r is a rune and b is a string.
+    def mixes_runes_and_bytes?(comparison, function)
+      left = character(comparison[:left], function)
+      right = character(comparison[:right], function)
+      left && right && left != right
     end
 
-    def indexes_by_rune_index?(loop)
-      all_matches(loop["body"], ["{{strand}}[{{index}}]"], loop.slice("index")).any? { |indexed| strand?(indexed.children.first) }
+    # for i := range a { ... b[i] ... }, where a is a string and b is a
+    # []rune or a string. Ranging over a string gives the byte index where
+    # each rune starts, and ranging over a []rune gives each rune's index,
+    # so the index only fits values of the same kind:
+    #   for i, r := range a { if r != rb[i] { ... } }  where rb is a []rune
+    #   for i := range ra { if a[i] != b[i] { ... } }  where ra is a []rune
+    def indexes_bytes_by_rune_index?
+      all_functions.any? do |function|
+        nodes_of_type(function, "for_statement").any? do |loop|
+          index, wrong = ranged_index(loop, function)
+          index && nodes_of_type(loop[:body], "index_expression").any? do |indexed|
+            indexed[:index]&.text == index && wrong.include?(type_of(indexed[:operand], function))
+          end
+        end
+      end
     end
 
-    # a[i] != b[i]
-    def compares_bytes?
-      return false if strands.empty?
+    MISFITTING_INDEXES = { "string" => ["string", "[]rune"], "[]rune" => ["string", "[]byte"], "[]byte" => ["[]rune"] }.freeze
 
-      contains?(body(distance), "{{a}}[{{_}}] != {{b}}[{{_}}]", "{{a}}[{{_}}] == {{b}}[{{_}}]",
-                "{{b}}[{{_}}] != {{a}}[{{_}}]", "{{b}}[{{_}}] == {{a}}[{{_}}]", bindings: strands)
+    # The name of the index in `for i := range a` or `for i, r := range a`,
+    # with the types of value it doesn't fit, if a is a string, a []rune or
+    # a []byte.
+    def ranged_index(loop, function)
+      clause = loop.children.find { |child| child.type == "range_clause" }
+      index = clause && clause[:left]&.type == "identifier_list" && clause[:left].named_children.first
+      wrong = index&.type == "identifier" && MISFITTING_INDEXES[type_of(clause[:right], function)]
+      [index.text, wrong] if wrong
+    end
+
+    # What a side of a comparison holds: "byte", "rune" or "string". A
+    # conversion holds what it converts, so `rune(b[i])` holds a byte. A
+    # constant such as 'A' takes the type of the other side, so it gives nil.
+    def character(node, function)
+      node = node[:arguments].named_children.first while converts?(node, CONVERSIONS, nil, function)
+      return if TypeOf::LITERALS.key?(node.type)
+
+      type = type_of(node, function)
+      type if ["byte", "rune", "string"].include?(type)
+    end
+
+    # Whether the node converts a value to one of the types, such as
+    # `byte(r)`, and the value has the type `from`, if one is given.
+    def converts?(node, types, from, function)
+      arguments = node[:arguments]&.named_children.to_a if node.type == "call_expression"
+      return false unless arguments&.one? && types.include?(node[:function]&.text)
+
+      from.nil? || type_of(arguments.first, function) == from
     end
 
     def non_zero_number?(node)

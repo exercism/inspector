@@ -37,20 +37,19 @@ module Rosetta::Languages::Go::Analysis
     private
     ### Checks ###
 
-    STRING_LENGTH_CHECKS = ["len({{x}}) == 0", "len({{x}}) != 0", "len({{x}}) > 0", "len({{x}}) >= 1",
-                            "0 == len({{x}})", "0 != len({{x}})", "0 < len({{x}})", "1 <= len({{x}})"].freeze
+    STRING_LENGTH_CHECKS = ["len({{x}}) == 0", "len({{x}}) != 0", "len({{x}}) > 0", "len({{x}}) >= 1", "len({{x}}) <= 0",
+                            "0 == len({{x}})", "0 != len({{x}})", "0 < len({{x}})", "1 <= len({{x}})", "0 >= len({{x}})"].freeze
 
     # `name == ""` says more plainly than `len(name) == 0` that a string is
-    # empty. Only a parameter declared as a `string` counts, because the
-    # analysis doesn't know the type of anything else.
+    # empty. Only a value that the code shows is a string counts. The
+    # comment names the last variable in it, such as `name` in
+    # `len(strings.TrimSpace(name)) == 0`.
     def check_string_length!
-      all_functions.each do |function|
-        string_parameters(function).each do |name|
-          next unless contains?(body(function), *STRING_LENGTH_CHECKS, bindings: { "x" => name })
-
-          actionable!("go.general.taking_length_of_string_to_check_empty", name:)
-        end
+      names = all_functions.flat_map do |function|
+        checks = all_matches(body(function), STRING_LENGTH_CHECKS, {}).map { |check| match(check, *STRING_LENGTH_CHECKS)["x"] }
+        checks.select { |value| type_of(value, function) == "string" }.filter_map { |value| nodes_of_type(value, "identifier").last }
       end
+      names.map(&:text).uniq.each { |name| actionable!("go.general.taking_length_of_string_to_check_empty", name:) }
     end
 
     # A variable declared with `var` and given a value straight away can
@@ -87,12 +86,12 @@ module Rosetta::Languages::Go::Analysis
 
     def body(function) = function&.[](:body)
 
-    # The names of the function's parameters declared as `string`, such as
-    # `a` and `b` in `func Distance(a, b string) (int, error)`.
-    def string_parameters(function)
-      declarations = function[:parameters]&.children.to_a.select { |parameter| parameter[:type]&.text == "string" }
-      declarations.flat_map { |declaration| declaration[:name]&.children.to_a }
-    end
+    # The type of each variable in the function, by name (see VariableTypes).
+    def variable_types(function) = (@variable_types ||= {}.compare_by_identity)[function] ||= VariableTypes.(function, tree)
+
+    # The expression's type inside the function, or nil if the code doesn't
+    # show it (see TypeOf).
+    def type_of(node, function) = TypeOf.(node, variable_types(function))
 
     def nodes_of_type(node, *types)
       found = []

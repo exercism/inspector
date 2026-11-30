@@ -74,6 +74,17 @@ class GoRaindropsAnalysisTest < Minitest::Test
     assert_empty analyse("s := \"\"\nfor _, f := range []int{3} {\n\tif number%f == 0 {\n\t\ts += \"Pling\"\n\t}\n}\nreturn s")
   end
 
+  def test_a_loop_over_a_package_level_map
+    loop = "func Convert(number int) string {\n\ts := \"\"\n\tfor f, sound := range sounds {\n\t\tif number%f == 0 {\n" \
+           "\t\t\ts += sound\n\t\t}\n\t}\n\treturn s\n}\n"
+    assert_equal ["go.raindrops.loop_over_a_map"],
+      comments("raindrops", "package raindrops\n\nvar sounds = map[int]string{3: \"Pling\"}\n\n#{loop}")
+    assert_equal ["go.raindrops.loop_over_a_map"],
+      comments("raindrops", "package raindrops\n\nvar sounds map[int]string\n\n#{loop}")
+    assert_empty comments("raindrops", "package raindrops\n\nvar sounds = makeSounds()\n\n#{loop}")
+    assert_empty comments("raindrops", "package raindrops\n\nvar sounds = []string{\"Pling\"}\n\n#{loop}")
+  end
+
   def test_a_loop_up_to_the_number
     assert_equal ["go.raindrops.extensive_for_loop"],
       analyse("s := \"\"\nfor i := 1; i <= number; i++ {\n\tif i == 3 && number%i == 0 {\n\t\ts += \"Pling\"\n\t}\n}\nreturn s")

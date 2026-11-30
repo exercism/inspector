@@ -81,17 +81,11 @@ module Rosetta::Languages::Go::Analysis
     memoize
     def loops = nodes_of_type(tree, "for_statement")
 
-    # The names given a map literal, such as `sounds` in
-    # `var sounds = map[int]string{3: "Pling"}`.
-    memoize
-    def map_names
-      patterns = ["{{m}} := map[{{_}}]{{_}}{ {{...}} }", "var {{m}} = map[{{_}}]{{_}}{ {{...}} }"]
-      all_matches(tree, patterns, {}).map { |declaration| text_of(match(declaration, *patterns)["m"]) }
-    end
-
+    # for f, sound := range sounds, where sounds is a map.
     def over_a_map?(loop)
-      ranged = match(loop, "for {{...}} := range {{m}} { {{...}} }", "for range {{m}} { {{...}} }")
-      ranged && (map_names.include?(text_of(ranged["m"])) || ranged["m"][:type]&.type == "map_type")
+      clause = loop.children.find { |child| child.type == "range_clause" }
+      function = all_functions.find { |candidate| inside?(loop, candidate) }
+      clause && type_of(clause[:right], function)&.start_with?("map[")
     end
 
     # for i := 1; i <= number; i++
