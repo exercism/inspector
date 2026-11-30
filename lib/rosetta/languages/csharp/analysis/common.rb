@@ -183,6 +183,7 @@ module Rosetta::Languages::CSharp::Analysis
 
     def names_declared_by(declaration)
       names = []
+
       # A tuple such as `var (row, column) = ...` has no single name.
       each_of_type(declaration, "variable_declarator") do |declarator|
         names << declarator[:name].text if declarator[:name]
