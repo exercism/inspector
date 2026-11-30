@@ -450,6 +450,8 @@ It takes its inputs with `initialize_with`, and code calls it with `.()`, as in 
 Each command has a unit test file of its own, named after it, such as `test/engine/rename_user_defined_nodes_test.rb`.
 The tests check the command on small trees, apart from any language where they can.
 
+A language's analysis follows the same rule. When a check needs a piece of machinery of its own, such as working out a variable's type or finding a method by name, that machinery is its own command in the language's `analysis/` folder, with its own test, and `Common` calls it. `Common` holds the guards and short questions, so it stays small.
+
 Every file uses the compact module form, such as `module Rosetta::Engine` or `module Rosetta::Languages::Ruby::Common`, and never nested modules.
 
 Write new code this way, and convert older code to it when you change that code.
