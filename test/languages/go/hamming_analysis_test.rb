@@ -172,7 +172,7 @@ class GoHammingAnalysisTest < Minitest::Test
   end
 
   def test_an_impossible_length
-    assert_equal ["go.general.length_smaller_zero_impossible"],
+    assert_equal ["go.general.length_smaller_zero_impossible", ["go.general.taking_length_of_string_to_check_empty", { name: "a" }]],
       analyse("if len(a) <= 0 {\n\treturn 0, nil\n}\n_ = b\nreturn 1, nil")
     assert_empty analyse("if 1 < len(a) {\n\treturn 0, nil\n}\n_ = b\nreturn 1, nil")
   end

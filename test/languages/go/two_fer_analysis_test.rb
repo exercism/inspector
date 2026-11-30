@@ -85,6 +85,9 @@ class GoTwoFerAnalysisTest < Minitest::Test
       }
       return fmt.Sprintf("One for %s, one for me.", who)
     GO
+    trimmed = "if len(strings.TrimSpace(name)) == 0 {\n\treturn \"One for you, one for me.\"\n}\nreturn name"
+    assert_includes analyse(trimmed),
+      ["go.general.taking_length_of_string_to_check_empty", { name: "name" }]
     refute_includes analyse(<<~GO).map { |comment| Array(comment).first }, "go.general.taking_length_of_string_to_check_empty"
       who := pick(name)
       if len(who) == 0 {

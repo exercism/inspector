@@ -37,15 +37,17 @@ module Rosetta::Languages::Go::Analysis
     private
     ### Checks ###
 
-    STRING_LENGTH_CHECKS = ["len({{x}}) == 0", "len({{x}}) != 0", "len({{x}}) > 0", "len({{x}}) >= 1",
-                            "0 == len({{x}})", "0 != len({{x}})", "0 < len({{x}})", "1 <= len({{x}})"].freeze
+    STRING_LENGTH_CHECKS = ["len({{x}}) == 0", "len({{x}}) != 0", "len({{x}}) > 0", "len({{x}}) >= 1", "len({{x}}) <= 0",
+                            "0 == len({{x}})", "0 != len({{x}})", "0 < len({{x}})", "1 <= len({{x}})", "0 >= len({{x}})"].freeze
 
     # `name == ""` says more plainly than `len(name) == 0` that a string is
-    # empty. Only a variable that the code shows is a string counts.
+    # empty. Only a value that the code shows is a string counts. The
+    # comment names the last variable in it, such as `name` in
+    # `len(strings.TrimSpace(name)) == 0`.
     def check_string_length!
       names = all_functions.flat_map do |function|
         checks = all_matches(body(function), STRING_LENGTH_CHECKS, {}).map { |check| match(check, *STRING_LENGTH_CHECKS)["x"] }
-        checks.select { |name| name.type == "identifier" && type_of(name, function) == "string" }
+        checks.select { |value| type_of(value, function) == "string" }.filter_map { |value| nodes_of_type(value, "identifier").last }
       end
       names.map(&:text).uniq.each { |name| actionable!("go.general.taking_length_of_string_to_check_empty", name:) }
     end
