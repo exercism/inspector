@@ -23,6 +23,10 @@ class CSharpGeneralAnalysisTest < Minitest::Test
       "csharp.general.do_not_assign_and_return"
   end
 
+  def test_a_tuple_declaration_is_not_assigning_and_returning
+    assert_empty analyse("public static (int, int) F()\n{\n    var (a, b) = (1, 2);\n    return (a, b);\n}")
+  end
+
   def test_writing_to_the_console
     assert_equal ["csharp.general.do_not_write_to_console"],
       analyse('public static string Speak(string name = "you") { Console.WriteLine(name); return $"One for {name}, one for me."; }')
