@@ -36,9 +36,16 @@ class CSharpGeneralAnalysisTest < Minitest::Test
   end
 
   def test_string_concatenation
-    assert_equal ["csharp.general.use_string_interpolation_not_string_concatenation"],
-      analyse('public static string Speak(string name = "you") => "One for " + name + ", one for me.";')
+    concatenation = ["csharp.general.use_string_interpolation_not_string_concatenation"]
+    assert_equal concatenation, analyse('public static string Speak(string name = "you") => "One for " + name + ", one for me.";')
+    assert_equal concatenation, analyse("public static string Join(string first, string second) => first + second;\n#{SPEAK}")
+    assert_equal concatenation, analyse("public static string Join(int count) => count.ToString() + Unit();\n" \
+                                        "private static string Unit() => \"kg\";\n#{SPEAK}")
     assert_empty analyse("public static int Twice(int x) => x + x;\n#{SPEAK}")
+    assert_empty analyse("public static string Count(int count) => \"Count: \" + count;\n#{SPEAK}"),
+      "a `+` of a string and an int gives no comment, as in the original analyzer"
+    assert_empty analyse("public static string Shout(string name) => name.ToUpper() + \"!\";\n#{SPEAK}"),
+      "the solution doesn't say what ToUpper returns"
   end
 
   def test_a_null_check
