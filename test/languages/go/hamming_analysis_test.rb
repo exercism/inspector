@@ -41,14 +41,43 @@ class GoHammingAnalysisTest < Minitest::Test
     assert_equal ["actionable"], types(body)
   end
 
+  def test_a_rune_mixed_with_a_byte_through_variables
+    body = "ra := []rune(a)\n#{loop('for i := 0; i < len(a); i++ {', 'ra[i] != rune(b[i])')}"
+    assert_equal ["go.hamming.mixture_of_runes_and_bytes"], analyse(body)
+  end
+
+  def test_a_rune_index_used_on_a_copy_of_a_strand
+    assert_equal ["go.hamming.rune_index_used_with_bytes"], analyse("s := a\n#{loop('for i := range s {', 's[i] != b[i]')}")
+    assert_equal ["go.hamming.rune_index_used_with_bytes"], analyse(loop("for i := range []rune(a) {", "a[i] != b[i]"))
+    assert_equal ["go.hamming.rune_index_used_with_bytes"], analyse("rb := []rune(b)\n#{loop('for i, r := range a {', 'r != rb[i]')}")
+  end
+
+  def test_bytes_compared_through_a_variable
+    assert_equal ["go.hamming.comparing_bytes"], analyse(loop("for i := 0; i < len(a); i++ {\n\tc := a[i]", "c != b[i]"))
+  end
+
+  def test_bytes_disguised_as_runes_through_variables
+    body = loop("for i := 0; i < len(a); i++ {\n\tx, y := a[i], b[i]", "rune(x) != rune(y)")
+    assert_equal ["go.hamming.comparing_bytes_disguised_as_runes"], analyse(body)
+    assert_empty analyse("ra, rb := []rune(a), []rune(b)\n#{loop('for i := 0; i < len(ra); i++ {', 'rune(ra[i]) != rune(rb[i])')}")
+  end
+
   def test_a_rune_converted_to_a_byte
-    body = loop("for i, r := range []rune(a) {\n\t_ = i\n}\nfor _, r := range a {", "byte(r) != 0")
+    body = "for _, r := range a {\n\tc := byte(r)\n\t_ = c\n}\n_ = b\nreturn 0, nil"
     assert_equal ["go.hamming.lossy_rune_to_byte_conversion"], analyse(body)
     assert_equal ["actionable"], types(body)
+    assert_equal ["go.hamming.lossy_rune_to_byte_conversion"],
+      analyse("ra := []rune(a)\nc := byte(ra[0])\n_, _ = b, c\nreturn 0, nil")
+  end
+
+  def test_values_of_unknown_types_get_no_comment
+    assert_empty analyse("x := f(a)\n#{loop('for i := range x {', 'x[i] != b[i]')}")
+    assert_empty analyse("x := f(a)\nc := byte(x)\n_, _ = b, c\nreturn 0, nil")
+    assert_empty analyse(loop("for i := 0; i < len(a); i++ {\n\tx, y := f(a, i)", "rune(x) != rune(y)"))
   end
 
   def test_conversions_to_strings
-    assert_equal ["go.hamming.rune_or_byte_to_string_conversion"],
+    assert_equal ["go.hamming.rune_index_used_with_bytes", "go.hamming.rune_or_byte_to_string_conversion"],
       analyse(loop("for i := range []rune(a) {", 'string(a[i]) != string(b[i])'))
   end
 
@@ -152,6 +181,9 @@ class GoHammingAnalysisTest < Minitest::Test
     assert_equal [["go.general.taking_length_of_string_to_check_empty", { name: "a" }]],
       analyse("if len(a) == 0 {\n\treturn len(b), nil\n}\nreturn 1, nil")
     assert_empty analyse("ra := []rune(a)\nif len(ra) == 0 {\n\treturn len(b), nil\n}\nreturn 1, nil")
+    assert_equal [["go.general.taking_length_of_string_to_check_empty", { name: "s" }]],
+      analyse("s := a[1:]\nif len(s) == 0 {\n\treturn len(b), nil\n}\nreturn 1, nil")
+    assert_empty analyse("s := f(a)\nif len(s) == 0 {\n\treturn len(b), nil\n}\nreturn 1, nil")
   end
 
   def test_a_declaration_then_an_assignment
