@@ -19,6 +19,22 @@ end
 
 # Runs C#'s analysis for an exercise, for the tests of its checks.
 module CSharpAnalysis
+  # The analysis's tree of the source (see Engine::Analyse).
+  def analysis_tree(source)
+    language = CSharpStages::CSharp::Common::Spec
+    tree = Rosetta::Engine::Grammar[language.grammar].parse(Rosetta::Engine.clean(source), spans: true, **language.parse_options)
+    language.run_stage(:Normalise, language.run_stage(:GenerateAST, tree))
+  end
+
+  # The value of the last `return` or `=>` in the tree.
+  def last_returned(tree)
+    found = nil
+    tree.each_descendant do |node|
+      found = node.named_children.first if %w[return_statement arrow_expression_clause].include?(node.type)
+    end
+    found
+  end
+
   # Each comment as its key, with its params if it has any.
   def comments(slug, source)
     analysis = Rosetta::Generate.("csharp", { "Solution.cs" => source }, outputs: %i[analysis], exercise_slug: slug)[:analysis]

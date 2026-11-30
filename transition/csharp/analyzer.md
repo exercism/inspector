@@ -11,6 +11,12 @@ Every other exercise gets the general checks, as it did with the original analyz
 
 ## General comments in every exercise
 
+### Changes
+
+`csharp.general.use_string_interpolation_not_string_concatenation` fires on a `+` if Rosetta can tell that both sides are strings.
+Rosetta has no type checker, so it reads the types from the code. A side counts as a string if it is a string literal, a name declared `string` in the solution, a `var` set to a string, a call to a method in the solution declared to return `string`, a call to `ToString()`, or another `+` with a string on one side.
+The original analyzer knew every type, so it also gave the comment for strings from the standard library. For example, `"Failed: " + exception.Message` used to get this comment, and now gets no comment.
+
 ### Fixes
 
 There is one new comment:
@@ -24,10 +30,6 @@ The following comment now fires on more solutions:
 The following comment now fires on fewer solutions:
 
 - `csharp.general.property_better_use_initializer` fires if a constructor sets a property to a value that uses none of the constructor's parameters, because its text is about default values. The original analyzer also gave it for a value that uses a parameter. For example, `Name = name.Trim();` in a constructor used to get this comment, and now gets no comment.
-
-### Regressions
-
-`csharp.general.use_string_interpolation_not_string_concatenation` now fires on fewer solutions. It fires on a `+` with a string literal on either side. The original analyzer knew the types, so it also gave it for two string variables. For example, `a + b`, with `a` and `b` strings, used to get this comment, and now gets no comment. Rosetta reads only the code, so it can't tell that two variables hold strings.
 
 ## Gigasecond
 

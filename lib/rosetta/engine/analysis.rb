@@ -10,7 +10,9 @@ module Rosetta::Engine
   # (see ExerciseAnalysis), and its `comments/` folder holds the text of
   # each comment. An exercise without a folder gets the language's
   # GeneralExercise, in `analysis/general_exercise.rb`, which holds the
-  # checks that suit any exercise.
+  # checks that suit any exercise. Any other file in `analysis/` holds a
+  # command that the checks call, such as C#'s `type_of.rb` for
+  # CSharp::Analysis::TypeOf.
   class Analysis
     SHARED_FILES = { Normalise: "normalise", Common: "common", GeneralExercise: "general_exercise" }.freeze
 
@@ -23,8 +25,10 @@ module Rosetta::Engine
         folder = File.join(Rosetta::Engine.folder_of(Rosetta::Engine.language_module(spec)), "analysis")
         exercises = Dir[File.join(folder, "*", "spec.rb")].map { |path| File.basename(File.dirname(path)) }
         exercises.each { |exercise| spec.exercises[exercise.tr("_", "-")] = class_name(exercise) }
+        commands = Dir[File.join(folder, "*.rb")].map { |path| File.basename(path, ".rb") } - SHARED_FILES.values - ["spec"]
         AutoloadFiles.(Rosetta::Engine.output_module(spec), folder,
-          SHARED_FILES.merge(exercises.to_h { |exercise| [class_name(exercise), "#{exercise}/spec"] }))
+          SHARED_FILES.merge(commands.to_h { |command| [class_name(command), command] }).
+            merge(exercises.to_h { |exercise| [class_name(exercise), "#{exercise}/spec"] }))
       end
 
       # The Spec of the language, such as Ruby::Common::Spec.

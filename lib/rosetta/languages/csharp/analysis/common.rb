@@ -13,6 +13,7 @@ module Rosetta::Languages::CSharp::Analysis
       def guard_private_fields! = guards << [:check_for_fields_that_are_not_private!]
       def guard_auto_properties!(*names) = guards << [:check_for_properties_with_bodies!, names]
       def guard_getter_only!(*names) = guards << [:check_for_properties_with_setters!, names]
+      def guard_string_concatenation! = guards << [:check_for_string_concatenation!]
 
       # The tests only read what a method returns, so a solution can drop
       # any output that it writes.
@@ -27,13 +28,6 @@ module Rosetta::Languages::CSharp::Analysis
       def guard_string_format!
         guard_avoids! "string.Format({{_}}, {{...}})", "String.Format({{_}}, {{...}})",
                       comment: "csharp.general.use_string_interpolation_not_string_format"
-      end
-
-      # "One for " + name
-      def guard_string_concatenation!
-        guard_avoids! '{{_}} + "{{_}}"', '"{{_}}" + {{_}}',
-                      comment: "csharp.general.use_string_interpolation_not_string_concatenation",
-                      type: :informative
       end
 
       # name == null ? "you" : name
@@ -59,6 +53,14 @@ module Rosetta::Languages::CSharp::Analysis
 
     private
     ### Checks ###
+
+    # A `+` joins strings if both its sides are strings (see TypeOf).
+    # "One for " + name  ->  $"One for {name}"
+    def check_for_string_concatenation!
+      found = false
+      each_of_type(tree, "binary_expression") { |sum| found ||= joins_strings?(sum) }
+      informative!("csharp.general.use_string_interpolation_not_string_concatenation") if found
+    end
 
     # int Twice(int x) { return x * 2; }  ->  int Twice(int x) => x * 2;
     def check_for_methods_that_only_return!
@@ -194,6 +196,10 @@ module Rosetta::Languages::CSharp::Analysis
       names = names_declared_by(declaration)
       value = returned.named_children
       names.one? && value.one? && value.first.type == "identifier" && value.first.text == names.first
+    end
+
+    def joins_strings?(sum)
+      sum[:operator]&.type == "+" && [sum[:left], sum[:right]].all? { |side| side && TypeOf.(tree, side) == "string" }
     end
 
     def names_in(node) = leaves(node).select { |leaf| leaf.type == "identifier" }.map(&:text)
